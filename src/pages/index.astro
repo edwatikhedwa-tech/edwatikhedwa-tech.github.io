@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SideRays from '../components/SideRays.astro';
 import ScenarioTabs from '../components/ScenarioTabs.astro';
 import FeeCalculator from '../components/FeeCalculator.astro';
 import TeamSection from '../components/TeamSection.astro';
@@ -165,8 +166,20 @@ const steps = [
   jsonLd={jsonLd}
 >
   <!-- Блок 1: Hero (Editorial Legal Pivot v2) -->
-  <section class="border-b border-[#D6DAE2] bg-[#F7F8FA] py-14 sm:py-20 lg:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <section class="relative overflow-hidden border-b border-[#D6DAE2] bg-[#F7F8FA] py-14 sm:py-20 lg:py-24">
+    <SideRays
+      rayColor1="#FFC46B"
+      rayColor2="#96c8ff"
+      origin="top-right"
+      speed={4.3}
+      intensity={2}
+      spread={2}
+      density={5}
+      followMouse={true}
+      blend={0.88}
+      class="pointer-events-none opacity-80"
+    />
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="hero-animate lg:col-span-7">
           <h1 class="text-[2.35rem] font-semibold tracking-tight text-[#121519] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
