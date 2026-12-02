@@ -54,9 +54,12 @@ export default defineConfig({
     plugins: [v0PreviewProxy, tailwindcss()],
     server: {
       // The v0 proxy assigns a new vercel.run subdomain when a sandbox is replaced.
-      allowedHosts: existsSync('/tmp/v0-workspace/run/runtime.sock')
-        ? ['.vercel.run', 'workspace-p6orkobr-19f0196db443e9ea.v0.build']
-        : [],
+      allowedHosts: [
+        'sb-1nj2x0yqh6b6.vercel.run',
+        ...(existsSync('/tmp/v0-workspace/run/runtime.sock')
+          ? ['.vercel.run', 'workspace-p6orkobr-19f0196db443e9ea.v0.build']
+          : []),
+      ],
       cors: {
         origin: 'https://v0.app',
       },
