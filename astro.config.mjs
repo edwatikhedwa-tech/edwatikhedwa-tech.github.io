@@ -43,7 +43,11 @@ export default defineConfig({
   vite: {
     plugins: [v0PreviewProxy, tailwindcss()],
     server: {
-      allowedHosts: ['sb-3ej1vs0m6fby.vercel.run', 'sb-7es9l6dherh5.vercel.run'],
+      allowedHosts: [
+        'sb-3ej1vs0m6fby.vercel.run',
+        'sb-7es9l6dherh5.vercel.run',
+        'workspace-p6orkobr-19f0196db443e9ea.v0.build',
+      ],
       cors: {
         origin: 'https://v0.app',
       },
