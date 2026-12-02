@@ -46,6 +46,7 @@ export default defineConfig({
       allowedHosts: [
         'sb-3ej1vs0m6fby.vercel.run',
         'sb-7es9l6dherh5.vercel.run',
+        'sb-1nj2x0yqh6b6.vercel.run',
         'workspace-p6orkobr-19f0196db443e9ea.v0.build',
       ],
       cors: {
