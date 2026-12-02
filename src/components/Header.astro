@@ -119,14 +119,16 @@ const services = [
     </nav>
 
     <div class="hidden lg:flex lg:items-center lg:gap-5">
-      <div class="text-right leading-tight">
-        <a
-          href={`tel:${siteConfig.contacts.phoneHref}`}
-          data-ym-goal="goal_click_phone"
-          class="block text-sm font-semibold text-[#121519] hover:text-[#9E1B1E] no-underline tabular-nums transition-colors"
-        >
-          {siteConfig.contacts.phoneDisplay}
-        </a>
+      <div class="text-right leading-tight whitespace-nowrap">
+        {['+7(909)-981-55-02', '+7(903)-097-86-52'].map((phone) => (
+          <a
+            href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+            data-ym-goal="goal_click_phone"
+            class="block text-sm font-semibold text-[#121519] hover:text-[#9E1B1E] no-underline tabular-nums transition-colors"
+          >
+            {phone}
+          </a>
+        ))}
         <span class="block text-[11px] text-[#4E5560]">Пн–Пт 09:00–18:00</span>
       </div>
       <button
