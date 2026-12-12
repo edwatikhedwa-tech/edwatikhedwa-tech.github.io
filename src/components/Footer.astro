@@ -17,7 +17,7 @@ import siteConfig from '../data/site-config.json';
           </div>
         </div>
         <p class="mt-4 text-sm leading-relaxed text-[#B8BFC9]">
-          Региональный офис федеральной сети патентных бюро BeBrand в Санкт-Петербурге и Ленинградской области.
+          BeBrand в Санкт-Петербурге. Работаем дистанционно.
         </p>
         <dl class="mt-4 space-y-1.5 text-xs text-[#9CA3AF]">
           <div>
@@ -29,8 +29,8 @@ import siteConfig from '../data/site-config.json';
             <dd class="inline tabular-nums"> {siteConfig.legal.inn}</dd>
           </div>
           <div>
-            <dt class="inline font-medium text-[#D6DAE2]">ОГРН:</dt>
-            <dd class="inline tabular-nums"> {siteConfig.legal.ogrn}</dd>
+            <dt class="inline font-medium text-[#D6DAE2]">ОГРНИП:</dt>
+            <dd class="inline tabular-nums"> {siteConfig.legal.ogrnip}</dd>
           </div>
         </dl>
       </div>
@@ -49,9 +49,9 @@ import siteConfig from '../data/site-config.json';
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-white">Информация</p>
         <ul class="mt-4 space-y-2.5 text-sm">
-          <li><a href="/tseny-i-poshliny/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Цены и пошлины 2026</a></li>
+          <li><a href="/tseny-i-poshliny/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Условия и пошлины</a></li>
           <li><a href="/o-kompanii/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">О компании и поверенных</a></li>
-          <li><a href="/kontakty/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Контакты офиса СПб</a></li>
+          <li><a href="/kontakty/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Контакты СПб</a></li>
           <li><a href="/privacy/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Политика обработки ПДн</a></li>
         </ul>
       </div>
@@ -59,18 +59,20 @@ import siteConfig from '../data/site-config.json';
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-white">Контакты</p>
         <address class="mt-4 space-y-2.5 text-sm not-italic text-[#D6DAE2]">
-          <p>{siteConfig.contacts.postalCode}, г. {siteConfig.contacts.city}, {siteConfig.contacts.streetAddress}</p>
-          <p>
-            <a href={`tel:${siteConfig.contacts.phoneHref}`} data-ym-goal="goal_click_phone" class="font-semibold text-white hover:underline no-underline tabular-nums">
-              {siteConfig.contacts.phoneDisplay}
-            </a>
-          </p>
+          <p>г. {siteConfig.contacts.city}, {siteConfig.contacts.streetAddress}</p>
+          {siteConfig.contacts.phones.map((phone) => (
+            <p>
+              <a href={`tel:${phone.href}`} data-ym-goal="goal_click_phone" class="font-semibold text-white hover:underline no-underline tabular-nums">
+                {phone.display}
+              </a>
+            </p>
+          ))}
           <p>
             <a href={`mailto:${siteConfig.contacts.email}`} data-ym-goal="goal_click_email" class="hover:text-white no-underline">
               {siteConfig.contacts.email}
             </a>
           </p>
-          <p class="text-xs text-[#9CA3AF]">{siteConfig.contacts.workingHours}</p>
+          <p class="text-xs text-[#9CA3AF]">Работаем дистанционно</p>
         </address>
       </div>
     </div>

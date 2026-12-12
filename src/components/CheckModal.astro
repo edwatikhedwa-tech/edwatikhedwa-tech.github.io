@@ -1,16 +1,21 @@
 ---
 import LeadForm from './LeadForm.astro';
+import siteConfig from '../data/site-config.json';
+
+const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 ---
 
-<dialog id="check-modal" closedby="any" aria-labelledby="check-modal-title">
+<dialog id="check-modal" closedby="any" aria-labelledby="check-modal-title" aria-describedby="check-modal-description" data-lead-ready={leadReady ? 'true' : 'false'}>
   <div class="p-6 sm:p-8">
     <div class="flex items-start justify-between gap-4 border-b border-[#D6DAE2] pb-4">
       <div>
-        <h2 id="check-modal-title" class="text-xl font-bold text-[#121519]">
-          Запросить проверку или консультацию
+        <h2 id="check-modal-title" class="font-sans text-xl font-bold text-[#121519]">
+          {leadReady ? 'Запросить проверку или консультацию' : 'Обращения пока не принимаются'}
         </h2>
-        <p class="mt-1 text-sm text-[#4E5560]">
-          Специалист офиса в Санкт-Петербурге оценит базовые риски и подготовит смету с разбивкой пошлин 2026 года.
+        <p id="check-modal-description" class="mt-1 text-sm text-[#4E5560]">
+          {leadReady
+            ? 'Специалист BeBrand дистанционно оценит базовые риски и подготовит индивидуальный расчёт под вашу задачу.'
+            : 'На сайте пока не настроена отправка заявок. Не вводите личные данные.'}
         </p>
       </div>
       <button
@@ -27,6 +32,13 @@ import LeadForm from './LeadForm.astro';
       </button>
     </div>
 
+    {!leadReady && (
+      <div id="quiz-summary-preview" hidden class="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[#FFC46B]">Ответы квиза</p>
+        <p id="quiz-summary-preview-text" class="mt-2 text-sm leading-relaxed text-white/85"></p>
+      </div>
+    )}
+
     <div class="mt-5">
       <LeadForm
         formId="modal-lead-form"
@@ -37,6 +49,113 @@ import LeadForm from './LeadForm.astro';
     </div>
   </div>
 </dialog>
+
+<style is:global>
+  #check-modal[data-context='quiz'] {
+    background: #0e1117;
+    border-color: rgb(255 255 255 / 0.14);
+    border-radius: 1rem;
+    color: #fff;
+    color-scheme: dark;
+    box-shadow: 0 25px 60px -16px rgb(0 0 0 / 0.72);
+  }
+
+  #check-modal[data-context='quiz'] .border-b {
+    border-color: rgb(255 255 255 / 0.12);
+  }
+
+  #check-modal[data-context='quiz'] h2,
+  #check-modal[data-context='quiz'] legend,
+  #check-modal[data-context='quiz'] label {
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  #check-modal[data-context='quiz'] p {
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  #check-modal[data-context='quiz'] .field-input {
+    border-color: rgb(255 255 255 / 0.2);
+    background: #171c25;
+    color: #fff;
+  }
+
+  #check-modal[data-context='quiz'] .field-input::placeholder {
+    color: rgb(255 255 255 / 0.5);
+  }
+
+  #check-modal[data-context='quiz'] [data-form-unavailable] {
+    border-color: rgb(255 196 107 / 0.32);
+    border-radius: 0.75rem;
+    background: rgb(255 196 107 / 0.08);
+    color: #ffe4b4;
+  }
+
+  #check-modal[data-context='quiz'] textarea[name='task'] {
+    min-height: 8rem;
+  }
+
+  @media (max-width: 640px) {
+    #check-modal[data-context='quiz'] textarea[name='task'] {
+      min-height: 11.5rem;
+    }
+  }
+
+  #check-modal[data-context='quiz'] .field-input:focus {
+    border-color: #ffc46b;
+    box-shadow: 0 0 0 3px rgb(255 196 107 / 0.18);
+  }
+
+  #check-modal[data-context='quiz'] .field-input:user-invalid,
+  #check-modal[data-context='quiz'] .field-input.user-invalid-fallback {
+    border-color: #ff9a9d;
+    background: rgb(158 27 30 / 0.18);
+  }
+
+  #check-modal[data-context='quiz'] .pill-radio-label {
+    border-color: rgb(255 255 255 / 0.2);
+    border-radius: 0.5rem;
+    background: rgb(255 255 255 / 0.05);
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  #check-modal[data-context='quiz'] input:checked + .pill-radio-label {
+    border-color: #9e1b1e;
+    background: #9e1b1e;
+    color: #fff;
+  }
+
+  #check-modal[data-context='quiz'] input:focus-visible + .pill-radio-label {
+    outline-color: #ffc46b;
+  }
+
+  #check-modal[data-context='quiz'] button[data-close-modal] {
+    border-color: rgb(255 255 255 / 0.16);
+    background: rgb(255 255 255 / 0.05);
+    color: rgb(255 255 255 / 0.82);
+  }
+
+  #check-modal[data-context='quiz'] button[data-close-modal]:hover {
+    background: rgb(255 255 255 / 0.12);
+    color: #fff;
+  }
+
+  #check-modal[data-context='quiz'] button[type='submit'] {
+    border-radius: 0.75rem;
+  }
+
+  #check-modal[data-context='quiz'] a {
+    color: #ffc46b;
+  }
+
+  #check-modal[data-context='quiz'] [data-form-success] a {
+    color: #166534;
+  }
+
+  #check-modal[data-context='quiz'] .error-msg {
+    color: #ffb4b6;
+  }
+</style>
 
 <script>
   const dialog = document.getElementById('check-modal') as HTMLDialogElement | null;
@@ -78,6 +197,29 @@ import LeadForm from './LeadForm.astro';
 
     window.addEventListener('open-check-modal', ((e: CustomEvent) => {
       const detail = e.detail || {};
+      const isQuizRequest = detail.source === 'quiz';
+      const titleEl = dialog.querySelector('#check-modal-title');
+      const descriptionEl = dialog.querySelector('#check-modal-description');
+      dialog.dataset.context = isQuizRequest ? 'quiz' : 'general';
+      const leadReady = dialog.dataset.leadReady === 'true';
+      if (titleEl) {
+        titleEl.textContent = isQuizRequest
+          ? (dialog.dataset.leadReady === 'true' ? 'Обсудить задачу со специалистом' : 'Предварительный маршрут')
+          : 'Запросить проверку или консультацию';
+      }
+      if (descriptionEl) {
+        descriptionEl.textContent = isQuizRequest
+          ? leadReady
+            ? `Предварительное направление — «${detail.direction || 'не указано'}». Ответы из квиза уже подставлены ниже. Проверьте детали перед отправкой.`
+            : 'Это предварительный ориентир, не заключение специалиста. Ответы квиза показаны ниже.'
+          : leadReady
+            ? 'Специалист BeBrand дистанционно оценит базовые риски и подготовит индивидуальный расчёт под вашу задачу.'
+            : 'Форма на сайте пока не подключена.';
+      }
+      const summaryPreview = dialog.querySelector('#quiz-summary-preview') as HTMLDivElement | null;
+      const summaryPreviewText = dialog.querySelector('#quiz-summary-preview-text');
+      if (summaryPreview) summaryPreview.hidden = !isQuizRequest;
+      if (summaryPreviewText) summaryPreviewText.textContent = isQuizRequest ? (detail.prefillTask || '') : '';
       const form = dialog.querySelector('form') as HTMLFormElement | null;
       if (form) {
         if (detail.goalId) form.dataset.goalId = detail.goalId;

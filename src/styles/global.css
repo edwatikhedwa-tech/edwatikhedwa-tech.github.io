@@ -11,7 +11,7 @@
     --accent-crimson: #9E1B1E;
     --accent-crimson-hover: #7E1417;
     --accent-crimson-soft: #F9ECEC;
-    --border-hairline: #D8D3C8;
+    --border-hairline: #D6DAE2;
     --border-strong: #B8B1A3;
     --status-success: #166534;
     --status-error: #9E1B1E;
@@ -91,12 +91,56 @@
 }
 
 .hero-animate {
-  animation: hero-reveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-reveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 40ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 120ms;
+}
+
+/* Tactile light sheen for primary CTA */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(110%) skewX(-18deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-animate {
+  .hero-animate,
+  .hero-delay-1,
+  .hero-delay-2,
+  .hero-delay-3 {
     animation: none;
+    animation-delay: 0ms;
+  }
+  .btn-sheen::after {
+    display: none;
   }
 }
 
