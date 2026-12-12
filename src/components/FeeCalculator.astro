@@ -28,14 +28,16 @@ const initial = calculateTrademarkBudget({
   data-bureau-acc={siteConfig.prices.trademarkAccelerated}
 >
   <div class="border-b border-[#D6DAE2] bg-[#ECEEF2]/60 px-6 py-6 sm:px-8 lg:px-10">
-    <div class="max-w-xl">
-      <h2 id={headingId} class="text-2xl font-semibold tracking-tight text-[#121519] sm:text-3xl">
-        Калькулятор пошлин Роспатента и стоимости регистрации товарного знака (2026)
-      </h2>
-      <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#9E1B1E]">
-        Актуально на ноябрь 2026 года
-      </p>
-      <p class="mt-2.5 text-sm sm:text-base text-[#4E5560]">
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <h2 id={headingId} class="text-2xl font-semibold tracking-tight text-[#121519] sm:text-3xl">
+          Калькулятор госпошлин Роспатента (2026)
+        </h2>
+        <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#9E1B1E]">
+          Актуально на ноябрь 2026 года
+        </p>
+      </div>
+      <p class="text-sm sm:text-base text-[#4E5560] lg:col-span-6">
         Государственные пошлины оплачиваются напрямую в бюджет в два этапа: при подаче заявки и после положительного решения
         экспертизы (через 6–9 месяцев). С 4 октября 2025 года по ПП РФ № 1459 за каждую позицию сверх 10 в одном классе МКТУ
         взимается доплата 500 ₽.
@@ -166,18 +168,14 @@ const initial = calculateTrademarkBudget({
             <dt class="text-[#4E5560]">Тариф ФИПС за ускорение (вкл. НДС 22%)</dt>
             <dd id="out-fips" class="font-semibold text-[#9E1B1E] tabular-nums">0 ₽</dd>
           </div>
-          <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[#4E5560]">
-              Услуги BeBrand СПб
-              <span class="block text-xs text-[#4E5560]">({siteConfig.prices.isReference ? 'федеральный ориентир' : 'тариф СПб'})</span>
-            </dt>
-            <dd id="out-bureau" class="font-semibold text-[#121519] tabular-nums">от {formatRub(initial.bureauFee)}</dd>
-          </div>
           <div class="flex items-baseline justify-between gap-4 pt-4">
-            <dt class="text-base font-bold text-[#121519]">Итого (пошлины + услуги)</dt>
-            <dd id="out-total" class="font-display text-3xl font-bold text-[#9E1B1E] tabular-nums">от {formatRub(initial.grandTotal)}</dd>
+            <dt class="text-base font-bold text-[#121519]">Итого госплатежи</dt>
+            <dd id="out-total" class="font-display text-3xl font-bold text-[#9E1B1E] tabular-nums">{formatRub(initial.totalStateFee + initial.fipsAccelerationFee)}</dd>
           </div>
         </dl>
+        <p class="mt-4 rounded-sm border border-[#D6DAE2] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#4E5560]">
+          Стоимость сопровождения под ключ рассчитаем индивидуально после бесплатной проверки знака и подбора классов МКТУ.
+        </p>
       </div>
 
       <div class="mt-6">
@@ -214,7 +212,6 @@ const initial = calculateTrademarkBudget({
     const outStage2 = document.getElementById('out-stage2')!;
     const rowFips = document.getElementById('row-fips')!;
     const outFips = document.getElementById('out-fips')!;
-    const outBureau = document.getElementById('out-bureau')!;
     const outTotal = document.getElementById('out-total')!;
     const submitBtn = document.getElementById('calc-submit-btn')!;
 
@@ -247,8 +244,7 @@ const initial = calculateTrademarkBudget({
         rowFips.hidden = true;
       }
 
-      outBureau.textContent = 'от ' + formatRub(res.bureauFee);
-      outTotal.textContent = 'от ' + formatRub(res.grandTotal);
+      outTotal.textContent = formatRub(res.totalStateFee + res.fipsAccelerationFee);
     };
 
     const markInteracted = () => {

@@ -34,6 +34,8 @@ const {
   taskLabel = 'Название бренда или краткое описание задачи',
   taskPlaceholder = 'Например: регистрация названия кофейни в СПб по 43 классу МКТУ',
 } = Astro.props;
+
+const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 ---
 
 <form
@@ -42,6 +44,7 @@ const {
   method="POST"
   data-goal-id={goalId}
   data-lead-form
+  data-submission-ready={leadReady ? 'true' : 'false'}
   novalidate
   class="space-y-4"
 >
@@ -52,6 +55,15 @@ const {
     <label for={`${formId}-company-site`}>Оставьте это поле пустым</label>
     <input type="text" id={`${formId}-company-site`} name="website_hp" tabindex="-1" autocomplete="off" />
   </div>
+
+  {!leadReady && (
+    <div data-form-unavailable role="status" class="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+      Форма пока не подключена: обращения не отправляются. Не вводите здесь личные данные.
+    </div>
+  )}
+
+  {leadReady && (
+    <fieldset class="min-w-0 space-y-4 border-0 p-0">
 
   {showDirectionSelector && (
     <fieldset>
@@ -79,7 +91,7 @@ const {
     <fieldset>
       <legend class="block text-sm font-semibold text-[#121519]">Формат консультации</legend>
       <div class="mt-2 flex flex-wrap gap-2">
-        {['В офисе в СПб', 'Видеозвонок', 'Телефон'].map((fmt, idx) => (
+        {['Видеозвонок', 'Телефон'].map((fmt, idx) => (
           <label class="cursor-pointer">
             <input type="radio" name="meeting_format" value={fmt} checked={idx === 0} class="peer visually-hidden" />
             <span class="pill-radio-label">
@@ -169,6 +181,8 @@ const {
   >
     {submitLabel}
   </button>
+    </fieldset>
+  )}
 
   <div
     data-form-success
@@ -178,10 +192,10 @@ const {
   >
     <p class="font-semibold">Запрос принят.</p>
     <p class="mt-1">
-      Специалист офиса BeBrand в Санкт-Петербурге свяжется с вами в ближайшее рабочее время. Если вопрос срочный,
+      Специалист BeBrand свяжется с вами по указанным контактам. Если вопрос срочный,
       позвоните нам по номеру{' '}
-      <a href={`tel:${siteConfig.contacts.phoneHref}`} class="font-semibold underline">
-        {siteConfig.contacts.phoneDisplay}
+      <a href={`tel:${siteConfig.contacts.phones[0].href}`} class="font-semibold underline">
+        {siteConfig.contacts.phones[0].display}
       </a>.
     </p>
   </div>

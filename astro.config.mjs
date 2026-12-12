@@ -9,5 +9,8 @@ export default defineConfig({
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      allowedHosts: ['edwa.tail158d46.ts.net'],
+    },
   },
 });

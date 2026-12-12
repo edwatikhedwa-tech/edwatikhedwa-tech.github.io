@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
 import YandexMapLazy from '../../components/YandexMapLazy.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
@@ -8,9 +8,9 @@ import siteConfig from '../../data/site-config.json';
 
 const faqItems: FaqItem[] = [
   {
-    question: 'Нужно ли приезжать в офис лично для подачи заявки в Роспатент?',
+    question: 'Нужно ли приезжать лично для работы по заявке?',
     answer:
-      'Нет. Подача в ФИПС полностью электронная, а договор и закрывающие документы можно подписать как при личной встрече в Санкт-Петербурге, так и удалённо через ЭДО.',
+      'Нет. Работу по заявке можно вести дистанционно. Формат подписания документов согласуем до заключения договора.',
   },
   {
     question: 'Что подготовить к первой консультации?',
@@ -33,17 +33,8 @@ const jsonLd = {
       '@type': 'LegalService',
       name: siteConfig.fullBrandTitle,
       url: `${siteConfig.siteUrl}/`,
-      telephone: siteConfig.contacts.phoneHref,
+      telephone: siteConfig.contacts.phones[0].href,
       email: siteConfig.contacts.email,
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'RU',
-        addressRegion: 'Санкт-Петербург',
-        addressLocality: siteConfig.contacts.city,
-        postalCode: siteConfig.contacts.postalCode,
-        streetAddress: siteConfig.contacts.streetAddress,
-      },
-      openingHours: siteConfig.contacts.openingHoursIso,
     },
     {
       '@type': 'FAQPage',
@@ -58,38 +49,34 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Контакты офиса BeBrand в Санкт-Петербурге — адрес, телефон, схема проезда"
-  description="Адрес, телефон, время работы и реквизиты офиса патентного бюро BeBrand в Санкт-Петербурге. Запись на очную или онлайн-консультацию по защите интеллектуальной собственности."
+  title="Контакты BeBrand в Санкт-Петербурге — телефон и email"
+  description="Телефоны, email и адрес BeBrand в Санкт-Петербурге. Работаем дистанционно, личное посещение не требуется."
   canonicalPath="/kontakty/"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <Breadcrumbs items={[{ label: 'Контакты' }]} />
+  <PageHero
+    breadcrumbLabel="Контакты"
+    title="Контакты BeBrand в Санкт-Петербурге"
+    lead="Работаем дистанционно. Связаться с нами можно по телефону, электронной почте или в Telegram."
+    ctaLabel="Обсудить задачу"
+    direction="Товарный знак"
+  />
 
-    <h1 class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl lg:text-5xl">
-      Контакты офиса BeBrand в Санкт-Петербурге
-    </h1>
-
-    <div class="mt-8 grid items-start gap-8 lg:grid-cols-12">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid items-start gap-8 lg:grid-cols-12">
       <div class="border border-[#D6DAE2] bg-white p-6 sm:p-8 lg:col-span-5">
         <address class="space-y-4 text-base not-italic text-[#121519]">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Адрес офиса</p>
-            <p class="mt-1 font-medium text-[#121519]">
-              {siteConfig.contacts.postalCode}, Россия, г. {siteConfig.contacts.city}, {siteConfig.contacts.streetAddress}
-            </p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Как добраться</p>
-            <p class="mt-1 text-[#4E5560]">Ближайшая станция метро: {siteConfig.contacts.metro}</p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Телефон</p>
-            <p class="mt-1">
-              <a href={`tel:${siteConfig.contacts.phoneHref}`} data-ym-goal="goal_click_phone" class="text-lg font-bold text-[#9E1B1E] hover:underline no-underline tabular-nums">
-                {siteConfig.contacts.phoneDisplay}
-              </a>
-            </p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Телефоны</p>
+            <div class="mt-1 space-y-1">
+              {siteConfig.contacts.phones.map((phone) => (
+                <p>
+                  <a href={`tel:${phone.href}`} data-ym-goal="goal_click_phone" class="text-lg font-bold text-[#9E1B1E] hover:underline no-underline tabular-nums">
+                    {phone.display}
+                  </a>
+                </p>
+              ))}
+            </div>
           </div>
           <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Email</p>
@@ -100,17 +87,16 @@ const jsonLd = {
             </p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Мессенджеры</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Мессенджер</p>
             <p class="mt-1">
               <a href={siteConfig.contacts.telegramUrl} target="_blank" rel="noopener noreferrer" data-ym-goal="goal_click_messenger" class="font-medium text-[#9E1B1E] hover:underline no-underline">
-                Telegram офиса в Санкт-Петербурге
+                Telegram
               </a>
             </p>
           </div>
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Режим работы</p>
-            <p class="mt-1 text-sm">{siteConfig.contacts.workingHours}</p>
-            <p class="mt-1 text-xs text-[#4E5560]">Сб, Вс — выходной (онлайн-заявки принимаем круглосуточно).</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Формат работы</p>
+            <p class="mt-1 text-sm">Работаем дистанционно, личное посещение не требуется.</p>
           </div>
         </address>
       </div>
@@ -125,14 +111,14 @@ const jsonLd = {
         <LeadForm
           formId="contacts-lead-form"
           goalId="goal_form_contacts_submit"
-          title="Записаться на встречу в офисе или онлайн-консультацию"
-          showMeetingFormat={true}
-          submitLabel="Записаться на консультацию"
+          title="Получить консультацию"
+          showMeetingFormat={false}
+          submitLabel="Отправить запрос"
         />
       </div>
 
       <div class="border border-[#D6DAE2] bg-white p-6 sm:p-8 lg:col-span-5">
-        <h2 class="text-xl font-bold text-[#121519]">Юридические реквизиты для договоров и ЭДО</h2>
+        <h2 class="text-xl font-bold text-[#121519]">Реквизиты для договора</h2>
         <dl class="mt-4 divide-y divide-[#D6DAE2] text-sm text-[#4E5560]">
           <div class="py-2.5">
             <dt class="text-xs text-[#4E5560]">Наименование</dt>
@@ -143,16 +129,12 @@ const jsonLd = {
             <dd class="font-medium text-[#121519] tabular-nums">{siteConfig.legal.inn}</dd>
           </div>
           <div class="py-2.5">
-            <dt class="text-xs text-[#4E5560]">ОГРН / ОГРНИП</dt>
-            <dd class="font-medium text-[#121519] tabular-nums">{siteConfig.legal.ogrn}</dd>
-          </div>
-          <div class="py-2.5">
-            <dt class="text-xs text-[#4E5560]">Юридический адрес</dt>
-            <dd class="text-[#121519]">{siteConfig.legal.legalAddress}</dd>
+            <dt class="text-xs text-[#4E5560]">ОГРНИП</dt>
+            <dd class="font-medium text-[#121519] tabular-nums">{siteConfig.legal.ogrnip}</dd>
           </div>
           <div class="pt-2.5">
-            <dt class="text-xs text-[#4E5560]">Оператор ЭДО</dt>
-            <dd class="text-[#121519]">{siteConfig.legal.edoOperator}</dd>
+            <dt class="text-xs text-[#4E5560]">Сторона по договору</dt>
+            <dd class="text-[#121519]">{siteConfig.legal.contractModel}</dd>
           </div>
         </dl>
       </div>

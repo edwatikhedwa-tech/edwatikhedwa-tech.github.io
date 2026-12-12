@@ -1,17 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import FeeCalculator from '../../components/FeeCalculator.astro';
+import PageHero from '../../components/PageHero.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import siteConfig from '../../data/site-config.json';
-import { formatRub } from '../../data/calculator';
 
 const faqItems: FaqItem[] = [
   {
     question: 'Возвращаются ли госпошлины, если Роспатент откажет в регистрации?',
     answer:
-      'Нет. Роспатент взимает пошлины за рассмотрение заявки и проведение экспертизы, поэтому при отказе бюджетные средства не возвращаются. Качественная предварительная проверка до подачи защищает именно этот бюджет.',
+      'Нет. Роспатент взимает пошлины за рассмотрение заявки и проведение экспертизы, поэтому при отказе бюджетные средства не возвращаются. Предварительная проверка до подачи защищает именно этот бюджет.',
   },
   {
     question: 'Почему на некоторых сайтах до сих пор обещают скидку 30% на пошлины?',
@@ -21,7 +19,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Кому положены льготы по пошлинам в 2026 году?',
     answer:
-      'По Приложению № 2 к Положению о пошлинах субъекты малого предпринимательства (выписка из реестра МСП ФНС) платят 35% базовой ставки по основным патентным действиям, а единственные авторы — 25%. На товарные знаки льготы малого бизнеса не распространяются.',
+      'Субъекты малого предпринимательства (выписка из реестра МСП ФНС) платят 35% базовой ставки по основным патентным действиям (−65%), а единственные авторы — 25% (−75%). На товарные знаки льготы малого бизнеса не распространяются.',
   },
 ];
 
@@ -32,7 +30,7 @@ const jsonLd = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteConfig.siteUrl}/` },
-        { '@type': 'ListItem', position: 2, name: 'Цены и пошлины 2026', item: `${siteConfig.siteUrl}/tseny-i-poshliny/` },
+        { '@type': 'ListItem', position: 2, name: 'Условия и пошлины', item: `${siteConfig.siteUrl}/tseny-i-poshliny/` },
       ],
     },
     {
@@ -46,130 +44,52 @@ const jsonLd = {
   ],
 };
 
-const priceRows = [
+const factors = [
   {
-    action: 'Регистрация товарного знака (стандарт, 1 кл., ≤10 поз.)',
-    fee: '35 000 ₽ (17 000 ₽ при подаче + 18 000 ₽ после решения; +3 500 ₽/доп. кл.; +500 ₽/поз. >10; +3 000 ₽ бумажное свид.)',
-    bureau: `от ${formatRub(siteConfig.prices.trademarkStandard)}`,
+    title: '1. Количество классов МКТУ и позиций',
+    desc: 'По ПП РФ № 1459 государственная пошлина напрямую зависит от числа классов и количества товаров/услуг (свыше 10 позиций в классе идёт доплата). Мы подбираем перечень так, чтобы защитить бизнес без раздувания классов.',
   },
   {
-    action: 'Ускоренная регистрация ТЗ (2–3 мес.)',
-    fee: 'Пошлины от 35 000 ₽ + тариф ФИПС 104 000 ₽ (слово/лого) или 208 000 ₽ (комбинир., вкл. НДС 22%)',
-    bureau: `от ${formatRub(siteConfig.prices.trademarkAccelerated)}`,
+    title: '2. Этапность оплаты госпошлин',
+    desc: 'Государственные пошлины за товарный знак платятся в бюджет в два этапа: первая часть при подаче заявки, вторая — только через 6–9 месяцев после положительного решения экспертизы.',
   },
   {
-    action: 'Продление ТЗ на 10 лет',
-    fee: '22 000 ₽ (до 5 кл., ≤10 поз./кл.) + 2 000 ₽/кл. >5 + 500 ₽/поз. >10',
-    bureau: `от ${formatRub(siteConfig.prices.trademarkRenewal)}`,
+    title: '3. Статус заявителя и льготы МСП',
+    desc: 'Для патентования изобретений, полезных моделей и промышленных образцов оформляем законные льготы по пошлинам: −65% для малого бизнеса из реестра ФНС и −75% для единственного автора.',
   },
   {
-    action: 'Международная регистрация ТЗ',
-    fee: 'От 5 000 ₽ (Роспатент, до 3 кл.) + сборы ВОИС от 653 CHF',
-    bureau: `от ${formatRub(siteConfig.prices.trademarkInternational)}`,
-  },
-  {
-    action: 'Патент на изобретение (1 незав. пункт, ≤10 п.)',
-    fee: 'Общая: 28 000 ₽ · Малый бизнес: 9 800 ₽ · 1 автор: 7 000 ₽ (эл. патент + 1–5 годы)',
-    bureau: 'По расчёту сложности',
-  },
-  {
-    action: 'Патент на полезную модель (≤10 п.)',
-    fee: 'Общая: 15 000 ₽ · Малый бизнес: 5 250 ₽ · 1 автор: 3 750 ₽ (эл. патент + 1–5 годы)',
-    bureau: `от ${formatRub(siteConfig.prices.utilityModel)}`,
-  },
-  {
-    action: 'Патент на промышленный образец (1 вариант)',
-    fee: 'Общая: 15 000 ₽ · Малый бизнес: 5 250 ₽ · 1 автор: 3 750 ₽ (эл. патент + 1–5 годы)',
-    bureau: `от ${formatRub(siteConfig.prices.industrialDesign)}`,
-  },
-  {
-    action: 'Регистрация программы для ЭВМ / БД',
-    fee: '5 000 ₽ (единая ставка для юрлиц и физлиц, ст. 333.30 НК РФ)',
-    bureau: `от ${formatRub(siteConfig.prices.softwareEvm)}`,
-  },
-  {
-    action: 'Включение в Реестр российского ПО Минцифры',
-    fee: 'Не взимается',
-    bureau: 'По расчёту состава ПО',
-  },
-  {
-    action: 'Договор коммерческой концессии (франшиза)',
-    fee: '4 000 ₽ + 13 000 ₽ за ТЗ + 4 000 ₽ за патент (17 000 ₽ за 1 ТЗ)',
-    bureau: `от ${formatRub(siteConfig.prices.franchiseContract)}`,
-  },
-  {
-    action: 'Лицензионный договор / Отчуждение ТЗ',
-    fee: '15 000 ₽ (+13 000 ₽ за каждый доп. ТЗ; +3 000 ₽ бум. свид. при отчуждении)',
-    bureau: `от ${formatRub(siteConfig.prices.licenseContract)}`,
-  },
-  {
-    action: 'Аннулирование ТЗ (ликвидация / неиспользование)',
-    fee: 'Пошлина ППС / суда по категории спора',
-    bureau: `от ${formatRub(siteConfig.prices.annulment)}`,
+    title: '4. Срок рассмотрения (стандарт или ускоренно)',
+    desc: 'Стандартная регистрация товарного знака занимает 6–9 месяцев. Если свидетельство нужно срочно (например, под запуск на маркетплейсах или франшизу), доступна ускоренная процедура за 2–3 месяца.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Цены на патентные услуги и пошлины Роспатента 2026 | BeBrand СПб"
-  description="Прозрачный прайс-лист офиса BeBrand в Санкт-Петербурге и актуальная таблица государственных пошлин Роспатента на 2026 год: товарные знаки, патенты (льготы малого бизнеса), программы ЭВМ, договоры."
+  title="Условия работы и расчёт пошлин Роспатента 2026 | BeBrand СПб"
+  description="Как формируется бюджет регистрации товарного знака и патента в 2026 году: подбор классов МКТУ без переплаты, льготы МСП −65%, этапность госпошлин."
   canonicalPath="/tseny-i-poshliny/"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <Breadcrumbs items={[{ label: 'Цены и пошлины 2026' }]} />
+  <PageHero
+    breadcrumbLabel="Условия и пошлины"
+    title="Как формируются условия и пошлины Роспатента в 2026 году"
+    lead="Итоговый бюджет зависит от вашей задачи, числа классов МКТУ и статуса компании. Мы проверяем бренд бесплатно и называем точные условия до подписания договора."
+    ctaLabel="Получить расчёт под задачу"
+    direction="Товарный знак"
+  />
 
-    <section class="max-w-4xl">
-      <h1 class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl lg:text-5xl">
-        Цены на услуги и государственные пошлины Роспатента (2026)
-      </h1>
-      <p class="mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#9E1B1E]">
-        Актуально на ноябрь 2026 года
-      </p>
-      <p class="mt-4 max-w-[68ch] text-lg leading-relaxed text-[#4E5560]">
-        Мы работаем по модели открытой сметы: фиксированный гонорар за этап + официальные пошлины по закону, которые
-        оплачиваются напрямую в бюджет по реквизитам Роспатента (ФИПС). Смета фиксируется до подписания договора.
-      </p>
-    </section>
-
-    <section class="mt-10">
-      <h2 class="text-2xl font-semibold text-[#121519] sm:text-3xl">Сводная таблица стоимости и пошлин 2026 года</h2>
-      <div tabindex="0" role="region" aria-label="Прайс-лист и пошлины 2026" class="table-wrapper mt-5">
-        <table class="data-table data-table--stack">
-          <thead>
-            <tr>
-              <th>Юридическое действие / Услуга</th>
-              <th>Государственная пошлина / Тариф ФИПС (2026)</th>
-              <th>Фиксированный гонорар за этап*</th>
-            </tr>
-          </thead>
-          <tbody>
-            {priceRows.map((row) => (
-              <tr>
-                <th scope="row">{row.action}</th>
-                <td data-label="Госпошлина / Тариф ФИПС" class="tabular-nums text-[#4E5560]">{row.fee}</td>
-                <td data-label="Гонорар бюро" class="font-semibold text-[#121519] tabular-nums whitespace-nowrap">{row.bureau}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-3 text-xs text-[#4E5560]">
-        * {siteConfig.prices.note}.
-      </p>
-    </section>
-
-    <div class="mt-12">
-      <FeeCalculator headingId="price-calc-heading" />
-    </div>
-
-    <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
-      <h2 class="text-xl font-bold text-[#121519]">Порядок оплаты и закрывающие документы</h2>
-      <p class="mt-3 max-w-xl text-sm leading-relaxed text-[#4E5560]">
-        Работаем по официальному договору с безналичным расчётом для ООО и ИП (договор, счёт, акт выполненных работ) и
-        оплатой для физических лиц. Государственные пошлины оплачиваются поэтапно по платёжным поручениям с точными
-        реквизитами Роспатента, которые готовит наш специалист.
-      </p>
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="grid divide-y divide-[#D6DAE2] border border-[#D6DAE2] bg-white md:grid-cols-2 md:divide-y-0">
+      {factors.map((item, idx) => (
+        <article class:list={[
+          'p-6 sm:p-8',
+          idx >= 2 ? 'md:border-t md:border-[#D6DAE2]' : '',
+          idx % 2 === 1 ? 'md:border-l md:border-[#D6DAE2]' : '',
+        ]}>
+          <h2 class="text-lg font-bold text-[#121519]">{item.title}</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#4E5560]">{item.desc}</p>
+        </article>
+      ))}
     </section>
 
     <div class="mt-12">
@@ -178,11 +98,12 @@ const priceRows = [
 
     <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
       <LeadForm
-        formId="price-lead-form"
-        goalId="goal_form_price_submit"
-        title="Запросить точную смету под вашу задачу"
+        formId="prices-lead-form"
+        goalId="goal_form_main_submit"
+        title="Запросить индивидуальный расчёт"
+        subtitle="Укажите задачу — подберём классы МКТУ, проверим доступность льгот и назовём точные условия работы."
         showDirectionSelector={true}
-        submitLabel="Получить смету"
+        submitLabel="Получить расчёт"
       />
     </section>
   </div>

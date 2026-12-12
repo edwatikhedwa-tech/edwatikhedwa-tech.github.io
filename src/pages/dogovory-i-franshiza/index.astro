@@ -1,10 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageHero from '../../components/PageHero.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import siteConfig from '../../data/site-config.json';
-import { formatRub } from '../../data/calculator';
 
 const faqItems: FaqItem[] = [
   {
@@ -20,7 +19,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Сколько времени занимает регистрация лицензионного договора или концессии в Роспатенте?',
     answer:
-      'Средний срок государственной регистрации распоряжения правом в Роспатенте составляет около 2 месяцев с момента подачи комплектного пакета документов и оплаты пошлины.',
+      'Средний срок государственной регистрации распоряжения правом в Роспатенте составляет около 2 месяцев с момента подачи комплектного пакета документов.',
   },
   {
     question: 'Почему оплаты счёта дизайнеру недостаточно для владения логотипом или фото?',
@@ -44,12 +43,6 @@ const jsonLd = {
       serviceType: 'Разработка и регистрация договоров с интеллектуальной собственностью',
       provider: { '@type': 'LegalService', name: siteConfig.fullBrandTitle, url: `${siteConfig.siteUrl}/` },
       areaServed: ['Санкт-Петербург', 'Ленинградская область'],
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'RUB',
-        price: siteConfig.prices.franchiseContract,
-        description: 'Стоимость услуг без учёта государственных пошлин Роспатента',
-      },
     },
     {
       '@type': 'FAQPage',
@@ -69,34 +62,25 @@ const jsonLd = {
   canonicalPath="/dogovory-i-franshiza/"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <Breadcrumbs items={[{ label: 'Договоры и франшиза' }]} />
+  <PageHero
+    breadcrumbLabel="Договоры и франшиза"
+    title="Договоры на интеллектуальную собственность: франшиза, лицензии и передача прав"
+    lead="Упаковываем франшизы, наводим порядок в правах между юрлицами холдинга, регистрируем распоряжение правом в Роспатенте и защищаем авторские права на дизайн и контент."
+    ctaLabel="Обсудить договор"
+    direction="Договор / Франшиза"
+  />
 
-    <section class="max-w-4xl">
-      <h1 class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl lg:text-5xl">
-        Договоры на интеллектуальную собственность: франшиза, лицензии и передача прав
-      </h1>
-      <p class="mt-4 text-lg leading-relaxed text-[#4E5560]">
-        Составляем договоры распоряжения исключительными правами и регистрируем предоставление или переход прав в
-        Роспатенте. Помогаем петербургским сетям юридически корректно упаковывать франшизы, наводить порядок в правах
-        между юрлицами холдинга и фиксировать авторские права на контент, рецептуры и дизайн.
-      </p>
-      <a href="#contracts-form" class="mt-6 inline-flex min-h-[48px] items-center rounded-sm bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white hover:bg-[#7E1417] no-underline">
-        Обсудить договор или аудит франшизы
-      </a>
-    </section>
-
-    <section class="mt-12">
-      <h2 class="text-2xl font-bold text-slate-900">Пять ключевых видов сделок и государственные пошлины 2026 года</h2>
-      <div tabindex="0" role="region" aria-label="Виды договоров и пошлины 2026" class="table-wrapper mt-5">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section>
+      <h2 class="text-2xl font-bold text-[#121519]">Пять ключевых видов сделок</h2>
+      <div tabindex="0" role="region" aria-label="Виды договоров" class="table-wrapper mt-5">
         <table class="data-table data-table--stack">
           <thead>
             <tr>
               <th>Вид договора / услуги</th>
               <th>Когда требуется бизнесу</th>
               <th>Регистрация в ФИПС</th>
-              <th>Госпошлина Роспатента (2026)</th>
-              <th>Ориентир услуг бюро*</th>
+              <th>Условия</th>
             </tr>
           </thead>
           <tbody>
@@ -104,36 +88,31 @@ const jsonLd = {
               <th scope="row">Коммерческая концессия (франшиза)</th>
               <td data-label="Когда требуется">Передача партнёру комплекса прав: товарного знака, коммерческого опыта и ноу-хау за паушальный взнос и роялти (ст. 1027 ГК РФ).</td>
               <td data-label="В ФИПС">Обязательно</td>
-              <td data-label="Пошлина" class="tabular-nums">4 000 ₽ + 13 000 ₽ за каждый ТЗ + 4 000 ₽ за каждый патент (17 000 ₽ за 1 ТЗ, п. 3.17)</td>
-              <td data-label="Услуги бюро" class="font-semibold tabular-nums">от {formatRub(siteConfig.prices.franchiseContract)}</td>
+              <td data-label="Условия" class="font-semibold">Расчёт по задаче</td>
             </tr>
             <tr>
               <th scope="row">Лицензионный / сублицензионный договор</th>
               <td data-label="Когда требуется">Предоставление права использовать ТЗ, патент или ПО (включая связку «ИП учредителя — операционное ООО»).</td>
               <td data-label="В ФИПС">Обязательно для ТЗ и патентов</td>
-              <td data-label="Пошлина" class="tabular-nums">ТЗ: 15 000 ₽ (+13 000 ₽/доп. ТЗ); Патент: 4 000 ₽ (+2 000 ₽/доп.)</td>
-              <td data-label="Услуги бюро" class="font-semibold tabular-nums">от {formatRub(siteConfig.prices.licenseContract)} (ТЗ) / от 35 000 ₽ (патент)</td>
+              <td data-label="Условия" class="font-semibold">Расчёт по задаче</td>
             </tr>
             <tr>
               <th scope="row">Договор отчуждения (продажа прав)</th>
               <td data-label="Когда требуется">Полная передача прав на ТЗ, патент или зарегистрированную программу другому лицу (перенос знака со старого ООО).</td>
               <td data-label="В ФИПС">Обязательно</td>
-              <td data-label="Пошлина" class="tabular-nums">ТЗ: 15 000 ₽ (+13 000 ₽/доп. ТЗ, +3 000 ₽ бум.); Патент: 4 000 ₽; ПО: 5 000 ₽ (+2 500 ₽/доп.)</td>
-              <td data-label="Услуги бюро" class="font-semibold">По расчёту</td>
+              <td data-label="Условия" class="font-semibold">Расчёт по задаче</td>
             </tr>
             <tr>
               <th scope="row">Авторский договор / договор заказа</th>
               <td data-label="Когда требуется">Переход исключительных прав от дизайнеров, фотографов, копирайтеров, разработчиков и агентств к бизнесу.</td>
               <td data-label="В ФИПС">Не требуется</td>
-              <td data-label="Пошлина">Не взимается</td>
-              <td data-label="Услуги бюро" class="font-semibold">По расчёту</td>
+              <td data-label="Условия" class="font-semibold">Расчёт по задаче</td>
             </tr>
             <tr>
               <th scope="row">Депонирование авторских прав</th>
               <td data-label="Когда требуется">Фиксация временного приоритета на тексты, курсы, фотографии карточек, макеты упаковки, рецептуры и брендбуки.</td>
               <td data-label="В ФИПС">Реестр депонирования</td>
-              <td data-label="Пошлина">По тарифу депозитария</td>
-              <td data-label="Услуги бюро" class="font-semibold">По расчёту</td>
+              <td data-label="Условия" class="font-semibold">Расчёт по задаче</td>
             </tr>
           </tbody>
         </table>
@@ -141,21 +120,19 @@ const jsonLd = {
     </section>
 
     <section class="mt-12 grid border border-[#D6DAE2] bg-white md:grid-cols-2">
-      <div class="border-l-4 border-l-[#9E1B1E] bg-[#F9ECEC]/40 p-6 sm:p-8">
+      <div class="bg-[#F9ECEC]/40 p-6 sm:p-8">
         <h2 class="text-xl font-bold text-[#121519]">Почему опасно держать знак на одном юрлице, а работать через другое</h2>
         <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
-          В петербургском бизнесе регулярно встречается разрыв правообладателя: товарный знак зарегистрирован на старое ООО
-          или учредителя-ИП, а фактическая выручка, аренда точек и поставки идут через новое операционное ООО без
-          зарегистрированного лицензионного договора. В случае конфликта оппонент вправе инициировать досрочное
-          прекращение охраны знака вследствие неиспользования правообладателем (ст. 1486 ГК РФ).
+          В бизнесе часто встречается разрыв правообладателя: товарный знак зарегистрирован на старое ООО
+          или учредителя-ИП, а выручка и поставки идут через новое операционное ООО без зарегистрированного лицензионного
+          договора. В случае конфликта оппонент вправе инициировать досрочное прекращение охраны знака (ст. 1486 ГК РФ).
         </p>
       </div>
       <div class="border-t border-[#D6DAE2] p-6 sm:p-8 md:border-t-0 md:border-l">
         <h2 class="text-xl font-bold text-[#121519]">Ключевые условия договора коммерческой концессии</h2>
         <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
           Закрепляем все существенные блоки: состав передаваемого комплекса прав (товарный знак, стандарты, коммерческий
-          опыт и секреты производства), права и обязанности сторон, структуру паушального взноса и роялти, срок и
-          территориальные границы, условия расторжения, защиту коммерческой тайны, требования к маркетингу и обучению.
+          опыт и секреты производства), структуру паушального взноса и роялти, срок и границы, условия расторжения и защиту коммерческой тайны.
         </p>
       </div>
     </section>
@@ -178,7 +155,6 @@ const jsonLd = {
         <a href="/patentovanie/" class="font-semibold text-[#9E1B1E] hover:underline">Патентование →</a>
         <a href="/programmy-evm-i-reestr-po/" class="font-semibold text-[#9E1B1E] hover:underline">Программы ЭВМ →</a>
         <a href="/zashchita-i-spory/" class="font-semibold text-[#9E1B1E] hover:underline">Защита и споры →</a>
-        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline">Цены и пошлины →</a>
       </div>
     </section>
   </div>

@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import FeeCalculator from '../../components/FeeCalculator.astro';
+import PageHero from '../../components/PageHero.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import siteConfig from '../../data/site-config.json';
-import { formatRub } from '../../data/calculator';
 
 const faqItems: FaqItem[] = [
   {
@@ -26,7 +24,7 @@ const faqItems: FaqItem[] = [
   {
     question: 'Нужно ли заказывать бумажное свидетельство?',
     answer:
-      'Электронное свидетельство с усиленной квалифицированной подписью Роспатента имеет полную юридическую силу для судов, маркетплейсов и контрагентов и не требует доплаты. Бумажный бланк выдаётся по желанию за дополнительную пошлину 3 000 ₽.',
+      'Электронное свидетельство с усиленной квалифицированной подписью Роспатента имеет полную юридическую силу для судов, маркетплейсов и контрагентов и не требует дополнительной пошлины. Бумажный бланк выдаётся по желанию за доплату в бюджет.',
   },
   {
     question: 'Действует ли сейчас скидка 30% на пошлины за электронную подачу?',
@@ -50,12 +48,6 @@ const jsonLd = {
       serviceType: 'Регистрация товарного знака в Роспатенте',
       provider: { '@type': 'LegalService', name: siteConfig.fullBrandTitle, url: `${siteConfig.siteUrl}/` },
       areaServed: ['Санкт-Петербург', 'Ленинградская область'],
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'RUB',
-        price: siteConfig.prices.trademarkStandard,
-        description: 'Стоимость услуг без учёта государственных пошлин Роспатента',
-      },
     },
     {
       '@type': 'FAQPage',
@@ -70,34 +62,21 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="Регистрация товарного знака в Санкт-Петербурге — цены и пошлины 2026 | BeBrand"
-  description="Регистрация товарного знака в Роспатенте через офис BeBrand в СПб: проверка по базам ФИПС, подбор классов МКТУ без переплаты по ПП № 1459, подача и сопровождение до свидетельства. Топ-2 IRPA 2026."
+  title="Регистрация товарного знака в Санкт-Петербурге | BeBrand"
+  description="Регистрация товарного знака в Роспатенте с BeBrand в Санкт-Петербурге: проверка по базам ФИПС, подбор классов МКТУ без переплаты по ПП № 1459, подача и сопровождение до свидетельства."
   canonicalPath="/tovarnye-znaki/"
   jsonLd={jsonLd}
 >
-  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-    <Breadcrumbs items={[{ label: 'Товарные знаки' }]} />
+  <PageHero
+    breadcrumbLabel="Товарные знаки"
+    title="Регистрация товарного знака в Санкт-Петербурге"
+    lead="Проверяем название и логотип по базам ФИПС, подбираем классы МКТУ без лишних переплат и доводим заявку до свидетельства Роспатента."
+    ctaLabel="Проверить товарный знак"
+    direction="Товарный знак"
+  />
 
-    <section class="max-w-4xl">
-      <h1 class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl lg:text-5xl">
-        Регистрация товарного знака в Санкт-Петербурге
-      </h1>
-      <p class="mt-4 text-lg leading-relaxed text-[#4E5560]">
-        Сопровождаем государственную регистрацию словесных, изобразительных и комбинированных обозначений в Роспатенте для
-        ООО, ИП и физических лиц (включая самозанятых). Проверяем бренд по открытым и закрытым базам заявок ФИПС,
-        оптимизируем перечень товаров и услуг МКТУ под актуальные пошлины 2026 года и ведём делопроизводство до выдачи свидетельства.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="#tm-form" class="inline-flex min-h-[48px] items-center rounded-sm bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white hover:bg-[#7E1417] no-underline">
-          Проверить название и рассчитать бюджет
-        </a>
-        <a href="#calculator" class="inline-flex min-h-[48px] items-center rounded-sm border border-[#121519] bg-white px-5 py-3 text-sm font-semibold text-[#121519] hover:bg-[#ECEEF2] no-underline">
-          Калькулятор пошлин 2026 ↓
-        </a>
-      </div>
-    </section>
-
-    <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="border border-[#D6DAE2] bg-white p-6 sm:p-8">
       <h2 class="text-2xl font-semibold text-[#121519] sm:text-3xl">Какие задачи бизнеса закрывает свидетельство в 2026 году</h2>
       <div class="mt-6 grid divide-y divide-[#D6DAE2] border-t border-[#D6DAE2] sm:grid-cols-2 sm:divide-y-0">
         <div class="py-5 sm:pr-6">
@@ -115,10 +94,10 @@ const jsonLd = {
           </p>
         </div>
         <div class="py-5 sm:border-t sm:border-[#D6DAE2] sm:pr-6">
-          <h3 class="font-bold text-[#121519]">3. Компенсация до 10 млн ₽ (ст. 1252.1 ГК РФ)</h3>
+          <h3 class="font-bold text-[#121519]">3. Компенсация до 10 млн руб. (ст. 1252.1 ГК РФ)</h3>
           <p class="mt-2 text-sm text-[#4E5560]">
             Закон № 214-ФЗ с 4 января 2026 года увеличил предельный размер твёрдой компенсации за нарушение исключительного
-            права на товарный знак до 10 000 000 ₽.
+            права на товарный знак до 10 000 000 руб.
           </p>
         </div>
         <div class="py-5 sm:border-t sm:border-l sm:border-[#D6DAE2] sm:pl-6">
@@ -132,62 +111,49 @@ const jsonLd = {
     </section>
 
     <section class="mt-12">
-      <h2 class="text-2xl font-semibold text-[#121519] sm:text-3xl">Форматы регистрации и государственные пошлины в 2026 году</h2>
+      <h2 class="text-2xl font-semibold text-[#121519] sm:text-3xl">Форматы регистрации товарного знака</h2>
       <div tabindex="0" role="region" aria-label="Форматы регистрации товарного знака" class="table-wrapper mt-5">
         <table class="data-table data-table--stack">
           <thead>
             <tr>
               <th>Формат работы</th>
-              <th>Состав услуг бюро</th>
-              <th>Срок / регламент</th>
-              <th>Услуги бюро (ориентир)*</th>
-              <th>Госпошлины (1 кл., ≤10 поз., эл. свид.)</th>
+              <th>Что входит в сопровождение</th>
+              <th>Срок</th>
+              <th>Условия</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Стандартная регистрация под ключ</th>
-              <td data-label="Состав услуг">Проверка по базам ФИПС, подбор МКТУ, электронная подача заявки, ответы на запросы экспертизы, получение свидетельства.</td>
+              <td data-label="Что входит">Проверка по базам ФИПС, подбор МКТУ, электронная подача заявки, ответы на запросы экспертизы, получение свидетельства.</td>
               <td data-label="Срок">6–9 месяцев</td>
-              <td data-label="Услуги бюро" class="font-semibold tabular-nums">от {formatRub(siteConfig.prices.trademarkStandard)}</td>
-              <td data-label="Госпошлины" class="tabular-nums">35 000 ₽ (17 000 ₽ при подаче + 18 000 ₽ после решения)</td>
+              <td data-label="Условия" class="font-semibold">Расчёт после проверки</td>
             </tr>
             <tr>
               <th scope="row">Ускоренная регистрация</th>
-              <td data-label="Состав услуг">Всё из стандарта + организация 10-дневного поиска ФИПС по 45 классам и ходатайство об ускорении рассмотрения.</td>
+              <td data-label="Что входит">Всё из стандарта + организация 10-дневного поиска ФИПС по 45 классам и ходатайство об ускорении рассмотрения.</td>
               <td data-label="Срок">2–3 месяца</td>
-              <td data-label="Услуги бюро" class="font-semibold tabular-nums">от {formatRub(siteConfig.prices.trademarkAccelerated)}</td>
-              <td data-label="Госпошлины" class="tabular-nums">35 000 ₽ пошлины + 104 000 ₽ (слово/лого) или 208 000 ₽ (комбинир.) тариф ФИПС с НДС 22%</td>
+              <td data-label="Условия" class="font-semibold">Расчёт после проверки</td>
             </tr>
             <tr>
               <th scope="row">Международная регистрация</th>
-              <td data-label="Состав услуг">Подача по Мадридской системе (на базе российской заявки/знака) либо через зарубежных поверенных по национальной процедуре.</td>
-              <td data-label="Срок">12–18 мес. (Мадрид) / 4–18 мес. (нац.)</td>
-              <td data-label="Услуги бюро" class="font-semibold tabular-nums">от {formatRub(siteConfig.prices.trademarkInternational)}</td>
-              <td data-label="Госпошлины" class="tabular-nums">Пошлина Роспатента (от 5 000 ₽) + сборы ВОИС (от 653 CHF) / нац. ведомств</td>
+              <td data-label="Что входит">Подача по Мадридской системе (на базе российской заявки/знака) либо через зарубежных поверенных по национальной процедуре.</td>
+              <td data-label="Срок">12–18 мес. (Мадрид)</td>
+              <td data-label="Условия" class="font-semibold">Индивидуально по странам</td>
             </tr>
             <tr>
               <th scope="row">Продление знака (на 10 лет)</th>
-              <td data-label="Состав услуг">Аудит перечня МКТУ (удаление неиспользуемых позиций ради экономии по ПП № 1459), подача заявления о продлении и контроль реестра.</td>
-              <td data-label="Срок">Подача в последний год (или 6 мес. доп. срок)</td>
-              <td data-label="Услуги бюро" class="font-semibold tabular-nums">от {formatRub(siteConfig.prices.trademarkRenewal)}</td>
-              <td data-label="Госпошлины" class="tabular-nums">22 000 ₽ (до 5 кл., ≤10 поз./кл.) + 2 000 ₽/кл. &gt;5 + 500 ₽/поз. &gt;10</td>
+              <td data-label="Что входит">Аудит перечня МКТУ (удаление неиспользуемых позиций ради экономии по ПП № 1459), подача заявления о продлении и контроль реестра.</td>
+              <td data-label="Срок">В последний год действия</td>
+              <td data-label="Условия" class="font-semibold">Расчёт после аудита</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="mt-3 text-sm text-slate-600">
-        Доплата за каждый дополнительный класс МКТУ при подаче — 3 500 ₽, а за каждое наименование товара или услуги
-        сверх 10 в одном классе — 500 ₽. При включении 50 позиций в один класс госпошлина возрастает с 35 000 ₽ до 55 000 ₽.
-      </p>
     </section>
 
-    <div class="mt-12">
-      <FeeCalculator headingId="tm-calc-heading" />
-    </div>
-
     <section class="mt-12">
-      <h2 class="text-2xl font-bold text-slate-900">На чём бизнес теряет деньги при самостоятельной подаче</h2>
+      <h2 class="text-2xl font-bold text-[#121519]">На чём бизнес теряет бюджет при самостоятельной подаче</h2>
       <div tabindex="0" role="region" aria-label="Сравнение самостоятельной подачи и работы с BeBrand" class="table-wrapper mt-5">
         <table class="data-table data-table--stack">
           <thead>
@@ -200,7 +166,7 @@ const jsonLd = {
           <tbody>
             <tr>
               <th scope="row">Проверка сходства</th>
-              <td data-label="Самостоятельно">Открытые сервисы часто не охватывают поданные, но ещё не зарегистрированные заявки и фонетическое/семантическое сходство.</td>
+              <td data-label="Самостоятельно">Открытые сервисы часто не охватывают поданные, но ещё не зарегистрированные заявки и фонетическое сходство.</td>
               <td data-label="С BeBrand СПб">Экспертная проверка по зарегистрированным знакам и поданным заявкам с правовым анализом по ст. 1483 ГК РФ.</td>
             </tr>
             <tr>
@@ -210,20 +176,12 @@ const jsonLd = {
             </tr>
             <tr>
               <th scope="row">Уведомление экспертизы (предотказ)</th>
-              <td data-label="Самостоятельно">Пропуск процессуального срока или слабый ответ приводят к отказу; уплаченные пошлины (от 17 000 ₽) не возвращаются.</td>
+              <td data-label="Самостоятельно">Пропуск процессуального срока или слабый ответ приводят к отказу; уплаченные госпошлины не возвращаются.</td>
               <td data-label="С BeBrand СПб">Профильный отдел готовит мотивированный ответ, письма-согласия или правовую позицию для преодоления отказа.</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
-      <h2 class="text-xl font-bold text-[#121519]">Ответственный руководитель практики</h2>
-      <p class="mt-2 text-base text-[#4E5560]">
-        <strong class="text-[#121519]">Екатерина Каранаева</strong> — Патентный поверенный РФ № 2149, руководитель подразделения по регистрации
-        товарных знаков и программ для ЭВМ федерального центра BeBrand (в связке с координатором офиса в Санкт-Петербурге).
-      </p>
     </section>
 
     <div class="mt-12">
@@ -241,7 +199,7 @@ const jsonLd = {
       />
       <hr class="my-6 border-[#D6DAE2]" />
       <div class="flex flex-wrap gap-4 text-sm">
-        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline">Цены и пошлины 2026 →</a>
+        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline">Условия и пошлины →</a>
         <a href="/dogovory-i-franshiza/" class="font-semibold text-[#9E1B1E] hover:underline">Договоры и франшиза →</a>
         <a href="/zashchita-i-spory/" class="font-semibold text-[#9E1B1E] hover:underline">Защита и споры →</a>
         <a href="/patentovanie/" class="font-semibold text-[#9E1B1E] hover:underline">Патентование →</a>

@@ -30,12 +30,14 @@ const federalAttorneys = [
 ---
 
 <section aria-labelledby="team-heading" class="py-14 sm:py-16">
-  <div class="max-w-[68ch]">
-    <h2 id="team-heading" class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl">
-      Кто отвечает за ваш проект
-    </h2>
-    <p class="mt-3 text-base text-[#4E5560]">
-      Офис в Санкт-Петербурге лично отвечает за стратегию, договор и итоговый результат проекта. К узкоспециализированным задачам в ФИПС, ППС и судах подключаются профильные аттестованные патентные поверенные РФ.
+  <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+    <div class="lg:col-span-6">
+      <h2 id="team-heading" class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl">
+        Кто отвечает за ваш проект
+      </h2>
+    </div>
+    <p class="text-base text-[#4E5560] lg:col-span-6">
+      Договоры с клиентами заключаются с ИП Тихомировым Эдуардом Юрьевичем. Работать по проекту можно дистанционно.
     </p>
   </div>
 
@@ -43,7 +45,7 @@ const federalAttorneys = [
     <article class="flex flex-col justify-between border-b border-[#D6DAE2] border-l-4 border-l-[#9E1B1E] bg-[#F7F8FA] p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
       <div>
         <span class="inline-block bg-[#9E1B1E] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
-          Офис в Санкт-Петербурге
+          Договоры с ИП
         </span>
         <h3 class="mt-4 text-xl font-bold text-[#121519]">{siteConfig.spbLead.name}</h3>
         <p class="mt-1 text-sm font-semibold text-[#9E1B1E]">{siteConfig.spbLead.role}</p>
@@ -51,8 +53,8 @@ const federalAttorneys = [
       </div>
       <hr class="my-5 border-[#D6DAE2]" />
       <div class="text-xs text-[#4E5560]">
-        Очные встречи в СПб и сопровождение по СЗФО ·{' '}
-        <a href="/kontakty/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">Записаться на встречу →</a>
+        Работаем дистанционно ·{' '}
+        <a href="/kontakty/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">Контакты →</a>
       </div>
     </article>
 
@@ -81,6 +83,6 @@ const federalAttorneys = [
   <p class="mt-6 max-w-xl text-sm text-[#4E5560]">
     Квалификация аттестованных патентных поверенных РФ открыта для проверки по фамилии в официальном Реестре
     на сайте Роспатента.{' '}
-    <a href="/o-kompanii/" class="font-semibold text-[#9E1B1E] hover:underline">Подробнее о структуре работы офиса →</a>
+    <a href="/o-kompanii/" class="font-semibold text-[#9E1B1E] hover:underline">Подробнее о компании →</a>
   </p>
 </section>

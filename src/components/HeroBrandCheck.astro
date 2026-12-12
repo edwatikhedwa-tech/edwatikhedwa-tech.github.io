@@ -1,0 +1,271 @@
+---
+---
+
+<div
+  id="hero-brand-check"
+  class="hero-tilt relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+>
+  <!-- Динамический световой блик за курсором -->
+  <div
+    class="hero-spotlight pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Шапка инструмента -->
+  <div class="relative z-10 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-white/10 pb-4">
+    <div>
+      <h2 class="font-sans text-xl font-semibold text-white sm:text-2xl">Проверка бренда</h2>
+      <p class="mt-1 text-sm text-white/75">Бесплатно, по базам ФИПС</p>
+    </div>
+    <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+      Без визита
+    </span>
+  </div>
+
+  <!-- Поле ввода бренда -->
+  <form id="hero-check-form" class="relative z-10 mt-5 space-y-4 md:max-lg:mt-4 md:max-lg:space-y-3">
+    <div>
+      <label for="hero-brand-input" class="block text-sm font-medium text-white/90">
+        Название или описание
+      </label>
+      <input
+        id="hero-brand-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Например, Северная"
+        class="mt-2 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/65 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12]"
+      />
+    </div>
+
+    <details class="check-options border-y border-white/15">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-2 text-sm font-medium text-white/85 transition-colors hover:text-[#FFC46B]">
+        Уточнить заявку
+        <span class="check-options-arrow me-1 h-2 w-2 shrink-0 rotate-45 border-r border-b border-current" aria-hidden="true"></span>
+      </summary>
+      <div class="grid gap-3 pt-1 pb-3 sm:grid-cols-2">
+        <div>
+          <label for="hero-check-type" class="block text-sm font-medium text-white/85">Что проверяем</label>
+          <select id="hero-check-type" name="check-type" class="check-select mt-1 min-h-11 w-full rounded-xl border border-white/20 bg-white/[0.08] px-3 py-2 text-base text-white">
+            <option value="Словесный знак" data-direction="Товарный знак">Название</option>
+            <option value="Логотип и название" data-direction="Товарный знак">Логотип и название</option>
+            <option value="Патент / ПО" data-direction="Патентование">Патент / ПО</option>
+          </select>
+        </div>
+        <div>
+          <label for="hero-check-applicant" class="block text-sm font-medium text-white/85">На кого оформляем</label>
+          <select id="hero-check-applicant" name="check-applicant" class="check-select mt-1 min-h-11 w-full rounded-xl border border-white/20 bg-white/[0.08] px-3 py-2 text-base text-white">
+            <option value="">Укажу позже</option>
+            <option value="ООО">ООО</option>
+            <option value="ИП">ИП</option>
+            <option value="Самозанятый / Физлицо">Физлицо / самозанятый</option>
+          </select>
+        </div>
+        <p id="hero-check-hint" aria-live="polite" class="text-xs leading-relaxed text-white/80 sm:col-span-2">
+          Оценим риски отказа по ст. 1483 ГК РФ, изучим заявки и подберём классы МКТУ (ПП № 1459).
+        </p>
+      </div>
+    </details>
+
+    <!-- CTA -->
+    <button
+      type="submit"
+      class="btn-sheen inline-flex min-h-[50px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-transform duration-150 hover:bg-[#B22226] active:scale-[0.98] cursor-pointer"
+    >
+      Оставить заявку
+    </button>
+  </form>
+</div>
+
+<style>
+  .hero-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .hero-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 196, 107, 0.16),
+      transparent 65%
+    );
+  }
+
+  .hero-tilt:hover .hero-spotlight {
+    opacity: 1;
+  }
+
+  .check-options summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .check-options[open] .check-options-arrow {
+    rotate: 225deg;
+  }
+
+  .check-select {
+    color-scheme: dark;
+    cursor: pointer;
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    .check-select,
+    .check-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .check-select {
+      align-items: center;
+    }
+
+    .check-select::picker-icon {
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      margin-inline-end: 0.125rem;
+      border-inline-end: 1px solid currentColor;
+      border-block-end: 1px solid currentColor;
+      color: rgb(255 255 255 / 72%);
+      content: '';
+      rotate: 45deg;
+    }
+
+    .check-select:open::picker-icon {
+      color: #ffc46b;
+      rotate: 225deg;
+    }
+
+    .check-select:open {
+      border-color: rgb(255 196 107 / 72%);
+      outline: none;
+    }
+
+    .check-select::picker(select) {
+      inline-size: anchor-size(width);
+      margin-block: 0.375rem;
+      padding: 0.25rem;
+      border: 1px solid rgb(255 255 255 / 20%);
+      border-radius: 0.75rem;
+      background: #22242b;
+      color: #fff;
+      box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 44%);
+    }
+
+    @media (min-width: 48rem) and (min-height: 48rem) {
+      .check-select::picker(select) {
+        position-try-order: normal;
+      }
+    }
+
+    .check-select option {
+      align-items: center;
+      gap: 0.5rem;
+      min-block-size: 2.75rem;
+      padding: 0.5rem 0.625rem;
+      border-radius: 0.5rem;
+      background: transparent;
+      color: inherit;
+      font-size: 0.875rem;
+      line-height: 1.3;
+      white-space: normal;
+      cursor: pointer;
+    }
+
+    .check-select option:is(:hover, :focus-visible) {
+      background: #353943;
+    }
+
+    .check-select option:checked {
+      background: #393029;
+      color: #ffd294;
+    }
+
+    .check-select option:focus-visible {
+      outline: 1px solid #ffc46b;
+      outline-offset: -1px;
+    }
+
+    .check-select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+    }
+  }
+
+  #hero-brand-check :focus-visible {
+    outline-color: #ffc46b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-tilt {
+      transition: none;
+      transform: none !important;
+    }
+    .hero-spotlight {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const card = document.getElementById('hero-brand-check');
+  if (card) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReduced) {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = (x / rect.width - 0.5) * 2;
+        const py = (y / rect.height - 0.5) * 2;
+        card.style.setProperty('--spot-x', `${x}px`);
+        card.style.setProperty('--spot-y', `${y}px`);
+        card.style.transform = `perspective(1000px) rotateX(${(-py * 2.5).toFixed(2)}deg) rotateY(${(px * 2.5).toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    const form = card.querySelector<HTMLFormElement>('#hero-check-form');
+    const brandInput = form?.querySelector<HTMLInputElement>('#hero-brand-input');
+    const checkType = form?.querySelector<HTMLSelectElement>('#hero-check-type');
+    const applicant = form?.querySelector<HTMLSelectElement>('#hero-check-applicant');
+    const hint = form?.querySelector('#hero-check-hint');
+    const defaultHint = hint?.textContent?.trim() ?? '';
+
+    function updateHint() {
+      if (!hint) return;
+      const individual = applicant?.value === 'Самозанятый / Физлицо';
+      if (checkType?.value === 'Патент / ПО') {
+        hint.textContent = individual
+          ? 'Для авторов предусмотрена льгота −75% на патентные пошлины. До передачи материалов оформим соглашение о конфиденциальности.'
+          : 'Проверим патентную чистоту и уточним, подходит ли льгота МСП −65% на пошлины.';
+      } else {
+        hint.textContent = individual
+          ? 'Товарный знак можно зарегистрировать на физлицо или самозанятого без открытия ИП.'
+          : defaultHint;
+      }
+    }
+
+    checkType?.addEventListener('change', updateHint);
+    applicant?.addEventListener('change', updateHint);
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const brand = brandInput?.value.trim() || 'Не указано (нужна консультация)';
+      const target = checkType?.selectedOptions[0];
+      const description = [`Проверка в ФИПС: «${brand}»`, `Объект: ${target?.value || 'Словесный знак'}`];
+      if (applicant?.value) description.push(`Заявитель: ${applicant.value}`);
+      window.dispatchEvent(
+        new CustomEvent('open-check-modal', {
+          detail: {
+            direction: target?.dataset.direction || 'Товарный знак',
+            goalId: 'goal_open_check_modal',
+            prefillTask: description.join(' | '),
+          },
+        }),
+      );
+    });
+  }
+</script>

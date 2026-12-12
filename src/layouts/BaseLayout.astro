@@ -11,6 +11,7 @@ interface Props {
   description: string;
   canonicalPath: string;
   robots?: string;
+  minimalChrome?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -19,6 +20,7 @@ const {
   description,
   canonicalPath,
   robots = 'index, follow',
+  minimalChrome = false,
   jsonLd,
 } = Astro.props;
 
@@ -67,19 +69,55 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
         ym(ymId, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
       </script>
     )}
+    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   </head>
   <body>
     <a href="#main-content" class="visually-hidden focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-[#9E1B1E] focus:px-4 focus:py-2 focus:text-white">
       Перейти к основному содержанию
     </a>
 
-    <Header currentPath={canonicalPath} />
+    {minimalChrome ? (
+      <header class="border-b border-white/10 bg-[#0E1117] text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+          <a href="/" class="flex items-center gap-3 text-white no-underline shrink-0">
+            <svg class="h-8 w-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M5 4.5h26v15.4c0 6.8-5.4 11.7-13 14.1C10.4 31.6 5 26.7 5 19.9V4.5Z" fill="#9E1B1E" />
+              <path d="M12.5 10.5h7.2a3.8 3.8 0 0 1 0 7.6H12.5v-7.6Zm0 7.6h5.6l4.4 6.4h-3.1l-4.1-6h-2.8v6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="leading-none">
+              <span class="block text-sm font-bold tracking-[0.12em] text-white uppercase">BEBRAND</span>
+              <span class="mt-0.5 block text-[11px] font-medium text-white/65">Санкт-Петербург</span>
+            </div>
+          </a>
+          <a
+            href={`tel:${siteConfig.contacts.phones[0].href}`}
+            data-ym-goal="goal_click_phone"
+            class="text-sm font-semibold text-white/90 hover:text-[#FFC46B] no-underline tabular-nums transition-colors"
+          >
+            {siteConfig.contacts.phones[0].display}
+          </a>
+        </div>
+      </header>
+    ) : (
+      <Header currentPath={canonicalPath} />
+    )}
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Footer />
+    {minimalChrome ? (
+      <footer class="border-t border-white/10 bg-[#0E1117] py-6 text-xs text-white/55">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <span>© 2026 Патентное бюро BeBrand · Санкт-Петербург</span>
+          <a href="/privacy/" class="text-white/70 hover:text-white underline">
+            Политика обработки персональных данных (152-ФЗ)
+          </a>
+        </div>
+      </footer>
+    ) : (
+      <Footer />
+    )}
     <CheckModal />
     <CookieNotice />
 
@@ -184,6 +222,13 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
 
+          const action = form.getAttribute('action') || '#lead-submit';
+          if (action === '#lead-submit') {
+            const unavailable = form.querySelector<HTMLElement>('[data-form-unavailable]');
+            if (unavailable) unavailable.hidden = false;
+            return;
+          }
+
           // Honeypot check
           const hp = form.querySelector<HTMLInputElement>('input[name="website_hp"]');
           if (hp && hp.value.trim() !== '') return;
@@ -217,23 +262,15 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
           const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
           if (submitBtn) submitBtn.disabled = true;
 
-          const action = form.getAttribute('action') || '#lead-submit';
           let ok = false;
-
-          if (action === '#lead-submit') {
-            // Pre-release prototype mode until real leadEndpoint is connected in site-config.json
-            await new Promise((r) => setTimeout(r, 250));
-            ok = true;
-          } else {
-            try {
-              const res = await fetch(action, {
-                method: 'POST',
-                body: new FormData(form),
-              });
-              ok = res.ok;
-            } catch {
-              ok = false;
-            }
+          try {
+            const res = await fetch(action, {
+              method: 'POST',
+              body: new FormData(form),
+            });
+            ok = res.ok;
+          } catch {
+            ok = false;
           }
 
           if (submitBtn) submitBtn.disabled = false;
