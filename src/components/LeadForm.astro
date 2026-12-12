@@ -48,8 +48,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   novalidate
   class="space-y-4"
 >
-  {title && <h3 class="text-xl font-bold text-[#121519]">{title}</h3>}
-  {subtitle && <p class="text-sm text-[#4E5560]">{subtitle}</p>}
+  {title && <h3 class="text-xl font-bold text-white">{title}</h3>}
+  {subtitle && <p class="text-sm text-[#9CA3AF]">{subtitle}</p>}
 
   <div class="visually-hidden" aria-hidden="true">
     <label for={`${formId}-company-site`}>Оставьте это поле пустым</label>
@@ -57,8 +57,41 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   </div>
 
   {!leadReady && (
-    <div data-form-unavailable role="status" class="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-      Форма пока не подключена: обращения не отправляются. Не вводите здесь личные данные.
+    <div data-form-unavailable role="status" class="space-y-4">
+      <p class="text-sm leading-relaxed text-[#FFC46B]">
+        Форма пока не подключена: обращения не отправляются. Не вводите здесь личные данные.
+      </p>
+      <div class="flex flex-wrap gap-3 border-t border-white/10 pt-4">
+        {siteConfig.contacts.telegramUrl && (
+          <a
+            href={siteConfig.contacts.telegramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-ym-goal="goal_click_messenger"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B22226] no-underline"
+          >
+            Написать в Telegram →
+          </a>
+        )}
+        {siteConfig.contacts.phones[0] && (
+          <a
+            href={`tel:${siteConfig.contacts.phones[0].href}`}
+            data-ym-goal="goal_click_phone"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#FFC46B] hover:text-[#FFC46B] no-underline tabular-nums"
+          >
+            {siteConfig.contacts.phones[0].display}
+          </a>
+        )}
+        {siteConfig.contacts.email && (
+          <a
+            href={`mailto:${siteConfig.contacts.email}`}
+            data-ym-goal="goal_click_email"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#B8BFC9] transition-colors hover:border-[#FFC46B] hover:text-white no-underline"
+          >
+            {siteConfig.contacts.email}
+          </a>
+        )}
+      </div>
     </div>
   )}
 
@@ -67,7 +100,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
   {showDirectionSelector && (
     <fieldset>
-      <legend class="block text-sm font-semibold text-[#121519]">Направление задачи</legend>
+      <legend class="block text-sm font-semibold text-white">Направление задачи</legend>
       <div class="mt-2 flex flex-wrap gap-2">
         {directions.map((dir) => (
           <label class="cursor-pointer">
@@ -89,7 +122,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
   {showMeetingFormat && (
     <fieldset>
-      <legend class="block text-sm font-semibold text-[#121519]">Формат консультации</legend>
+      <legend class="block text-sm font-semibold text-white">Формат консультации</legend>
       <div class="mt-2 flex flex-wrap gap-2">
         {['Видеозвонок', 'Телефон'].map((fmt, idx) => (
           <label class="cursor-pointer">
@@ -104,7 +137,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   )}
 
   <div>
-    <label for={`${formId}-task`} class="block text-sm font-semibold text-[#121519]">
+    <label for={`${formId}-task`} class="block text-sm font-semibold text-white">
       {taskLabel}
     </label>
     <textarea
@@ -118,8 +151,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
   <div class="grid gap-4 sm:grid-cols-2">
     <div>
-      <label for={`${formId}-name`} class="block text-sm font-semibold text-[#121519]">
-        Ваше имя <span class="text-[#9E1B1E]" aria-hidden="true">*</span>
+      <label for={`${formId}-name`} class="block text-sm font-semibold text-white">
+        Ваше имя <span class="text-[#FFC46B]" aria-hidden="true">*</span>
       </label>
       <input
         id={`${formId}-name`}
@@ -136,8 +169,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     </div>
 
     <div>
-      <label for={`${formId}-contact`} class="block text-sm font-semibold text-[#121519]">
-        Телефон или Telegram <span class="text-[#9E1B1E]" aria-hidden="true">*</span>
+      <label for={`${formId}-contact`} class="block text-sm font-semibold text-white">
+        Телефон или Telegram <span class="text-[#FFC46B]" aria-hidden="true">*</span>
       </label>
       <input
         id={`${formId}-contact`}
@@ -166,8 +199,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
         data-error={`${formId}-consent-error`}
         class="mt-1 h-5 w-5 shrink-0 rounded-sm border-[#B8B1A3] accent-[#9E1B1E] cursor-pointer"
       />
-      <label for={`${formId}-consent`} class="text-xs leading-relaxed text-[#4E5560] cursor-pointer">
-        Соглашаюсь с <a href="/privacy/" class="text-[#9E1B1E] underline hover:text-[#7E1417]">Политикой обработки персональных данных</a> (152-ФЗ)
+      <label for={`${formId}-consent`} class="text-xs leading-relaxed text-[#9CA3AF] cursor-pointer">
+        Соглашаюсь с <a href="/privacy/" class="text-[#FFC46B] underline hover:text-[#FFD58A]">Политикой обработки персональных данных</a> (152-ФЗ)
       </label>
     </div>
     <div id={`${formId}-consent-error`} class="error-msg">
@@ -177,7 +210,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
   <button
     type="submit"
-    class="w-full min-h-[48px] rounded-sm bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7E1417] disabled:opacity-60 cursor-pointer"
+    class="w-full min-h-[48px] rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B22226] disabled:opacity-60 cursor-pointer"
   >
     {submitLabel}
   </button>
@@ -188,7 +221,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     data-form-success
     hidden
     role="status"
-    class="border border-emerald-700/30 bg-emerald-50 p-4 text-sm text-emerald-950"
+    class="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-200"
   >
     <p class="font-semibold">Запрос принят.</p>
     <p class="mt-1">

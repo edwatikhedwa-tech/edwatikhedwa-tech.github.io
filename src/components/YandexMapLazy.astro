@@ -2,10 +2,35 @@
 import siteConfig from '../data/site-config.json';
 ---
 
-<div class="flex min-h-[320px] flex-col justify-center border border-[#D6DAE2] bg-[#ECEEF2] p-8 sm:min-h-[360px]">
-  <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Адрес</p>
-  <p class="mt-2 text-xl font-semibold text-[#121519]">
-    г. {siteConfig.contacts.city}, {siteConfig.contacts.streetAddress}
-  </p>
-  <p class="mt-4 text-sm text-[#4E5560]">Работаем дистанционно — личный визит не требуется.</p>
+<div class="rounded-2xl border border-white/12 bg-[#151A23] p-6 sm:p-8">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#B8BFC9]">Офис в Санкт-Петербурге</p>
+      <p class="mt-2 text-lg font-semibold text-white sm:text-xl">
+        г. {siteConfig.contacts.city}, {siteConfig.contacts.streetAddress}
+      </p>
+      <p class="mt-2 text-sm text-[#B8BFC9]">Работаем дистанционно — личный визит не требуется.</p>
+    </div>
+    <a
+      href={`https://yandex.ru/maps/?text=${encodeURIComponent(`г. ${siteConfig.contacts.city}, ${siteConfig.contacts.streetAddress}`)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 text-sm font-semibold text-[#FFC46B] transition-colors hover:border-[#FFC46B] hover:bg-white/[0.08] no-underline"
+    >
+      Открыть на карте →
+    </a>
+  </div>
+
+  <dl class="mt-6 grid gap-3 border-t border-white/10 pt-5 text-sm sm:grid-cols-2">
+    <div>
+      <dt class="text-xs uppercase tracking-wider text-[#9CA3AF]">Исполнитель по договору</dt>
+      <dd class="mt-1 font-medium text-white">ИП Тихомиров Э. Ю.</dd>
+    </div>
+    <div>
+      <dt class="text-xs uppercase tracking-wider text-[#9CA3AF]">ИНН / ОГРНИП</dt>
+      <dd class="mt-1 font-medium text-white tabular-nums">
+        {siteConfig.legal.inn} / {siteConfig.legal.ogrnip}
+      </dd>
+    </div>
+  </dl>
 </div>

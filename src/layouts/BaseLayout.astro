@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CheckModal from '../components/CheckModal.astro';
 import CookieNotice from '../components/CookieNotice.astro';
+import SideRays from '../components/SideRays.astro';
 
 interface Props {
   title: string;
@@ -72,12 +73,32 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
     <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   </head>
   <body>
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <SideRays
+        rayColor1="#FFC46B"
+        rayColor2="#C83236"
+        origin="top-right"
+        speed={3.6}
+        intensity={2.0}
+        spread={2.1}
+        density={5.5}
+        sharpness={0.55}
+        glow={1.1}
+        dust={0.32}
+        followMouse={true}
+        mouseInfluence={0.55}
+        blend={0.85}
+        class="opacity-85"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0E1117]/88 via-[#0E1117]/50 to-transparent"></div>
+    </div>
+
     <a href="#main-content" class="visually-hidden focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-[#9E1B1E] focus:px-4 focus:py-2 focus:text-white">
       Перейти к основному содержанию
     </a>
 
     {minimalChrome ? (
-      <header class="border-b border-white/10 bg-[#0E1117] text-white">
+      <header class="relative z-10 border-b border-white/10 bg-[#0E1117]/80 text-white backdrop-blur-sm">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <a href="/" class="flex items-center gap-3 text-white no-underline shrink-0">
             <svg class="h-8 w-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
@@ -86,7 +107,7 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
             </svg>
             <div class="leading-none">
               <span class="block text-sm font-bold tracking-[0.12em] text-white uppercase">BEBRAND</span>
-              <span class="mt-0.5 block text-[11px] font-medium text-white/65">Санкт-Петербург</span>
+              <span class="mt-0.5 block text-xs font-medium text-white/65">Санкт-Петербург</span>
             </div>
           </a>
           <a
@@ -102,12 +123,12 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
       <Header currentPath={canonicalPath} />
     )}
 
-    <main id="main-content">
+    <main id="main-content" class="relative z-10">
       <slot />
     </main>
 
     {minimalChrome ? (
-      <footer class="border-t border-white/10 bg-[#0E1117] py-6 text-xs text-white/55">
+      <footer class="relative z-10 border-t border-white/10 bg-[#0E1117]/80 py-6 text-xs text-white/55 backdrop-blur-sm">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <span>© 2026 Патентное бюро BeBrand · Санкт-Петербург</span>
           <a href="/privacy/" class="text-white/70 hover:text-white underline">

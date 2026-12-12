@@ -18,11 +18,11 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   <!-- Шапка квиза -->
   <div class="relative z-10 flex items-center justify-between gap-3 border-b border-white/10 pb-4">
     <div>
-      <span class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FFC46B]">
-        Подбор направления
+      <span class="block text-xs font-semibold uppercase tracking-[0.12em] text-[#FFC46B]">
+        Экспресс-подбор за 30 секунд
       </span>
       <h2 class="mt-0.5 font-sans text-lg font-semibold text-white">
-        Ответьте на 3 вопроса — получите предварительный маршрут
+        Какая защита нужна вашему бизнесу?
       </h2>
     </div>
     <span
@@ -37,7 +37,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   <div class="relative z-10 mt-4 h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden="true">
     <div
       id="quiz-progress-bar"
-      class="h-full origin-left rounded-full bg-gradient-to-r from-[#9E1B1E] to-[#FFC46B] transition-transform duration-300 ease-out"
+      class="h-full origin-left rounded-full bg-gradient-to-r from-[#C83236] to-[#FFC46B] transition-transform duration-300 ease-out"
       style="transform: scaleX(0.333);"
     ></div>
   </div>
@@ -46,8 +46,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   <div class="relative z-10 mt-5">
     <!-- Шаг 1 -->
     <div data-quiz-step="1" class="quiz-panel">
-      <p class="text-sm font-medium text-white/90">
-        1. Какая задача сейчас горит сильнее всего?
+      <p class="text-sm font-semibold text-white">
+        1. С какой ситуацией вы столкнулись сейчас?
       </p>
       <div class="mt-3.5 grid gap-2.5 sm:grid-cols-2">
         <button type="button" data-quiz-opt data-step="1" data-value="Маркетплейсы (WB / Ozon / СТМ)" data-dir="Товарный знак" class="quiz-option">
@@ -71,8 +71,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
     <!-- Шаг 2 -->
     <div data-quiz-step="2" class="quiz-panel hidden">
-      <p data-object-question class="text-sm font-medium text-white/90">
-        2. Что именно нужно оформить или решить?
+      <p data-object-question class="text-sm font-semibold text-white">
+        2. Что именно нужно защитить или оформить?
       </p>
       <div class="mt-3.5 grid gap-2.5 sm:grid-cols-2">
         <button type="button" data-quiz-opt data-step="2" data-for="marketplace brand" data-value="Словесное название" class="quiz-option">
@@ -132,8 +132,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
     <!-- Шаг 3 -->
     <div data-quiz-step="3" class="quiz-panel hidden">
-      <p class="text-sm font-medium text-white/90">
-        3. Кого касается задача?
+      <p class="text-sm font-semibold text-white">
+        3. На кого оформляется бренд или актив?
       </p>
       <div class="mt-3.5 grid gap-2.5">
         <button type="button" data-quiz-opt data-step="3" data-value="ООО / Компания" class="quiz-option">
@@ -154,22 +154,22 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     <!-- Результат -->
     <div data-quiz-step="4" class="quiz-panel hidden">
       <div class="rounded-xl border border-[#FFC46B]/30 bg-[#FFC46B]/10 p-4">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#FFC46B]">
-          Предварительный маршрут готов
+        <span class="text-xs font-semibold uppercase tracking-wider text-[#FFC46B]">
+          Рекомендуемое направление
         </span>
-        <p id="quiz-summary-text" class="mt-1.5 text-sm leading-relaxed text-white/95"></p>
+        <p id="quiz-summary-text" class="mt-1.5 text-sm leading-relaxed text-white"></p>
       </div>
 
       <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
         <button
           type="button"
           id="quiz-open-modal-btn"
-          class="btn-sheen inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-3 text-sm font-semibold text-white shadow-lg transition-transform duration-150 hover:bg-[#B22226] active:scale-[0.98] cursor-pointer"
+          class="btn-sheen inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] transition-all hover:bg-[#B22226] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
         >
           {leadReady ? 'Обсудить задачу со специалистом' : 'Посмотреть сводку ответов'} →
         </button>
       </div>
-      <p class="mt-2.5 text-xs text-white/60">
+      <p class="mt-2.5 text-xs text-white/65">
         {leadReady
           ? 'Результат предварительный. Отправьте форму, если хотите передать ответы специалисту.'
           : 'Результат предварительный. Форма на сайте пока не подключена и не отправляет обращения.'}
@@ -178,11 +178,11 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   </div>
 
   <!-- Нижняя строка навигации и доверия -->
-  <div class="relative z-10 mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3.5 text-xs text-white/75">
+  <div class="relative z-10 mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3.5 text-xs text-white/60">
     <button
       type="button"
       id="quiz-back-btn"
-      class="hidden items-center gap-1 font-medium text-white/85 hover:text-white cursor-pointer"
+      class="hidden items-center gap-1 font-semibold text-white/80 hover:text-white cursor-pointer"
     >
       ← Назад
     </button>
@@ -220,15 +220,16 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    padding: 0.95rem 1.05rem;
+    padding: 0.875rem 1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.05);
-    color: #ffffff;
+    color: #fff;
     cursor: pointer;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.16s ease,
-      border-color 0.16s ease;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
   }
 
   .quiz-option[hidden] {
@@ -239,6 +240,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     background: rgba(255, 255, 255, 0.11);
     border-color: rgba(255, 196, 107, 0.55);
     transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
   }
 
   .quiz-option:active {
@@ -249,14 +251,14 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.3;
-    color: #ffffff;
+    color: #fff;
   }
 
   .quiz-option__sub {
     margin-top: 0.2rem;
     font-size: 0.75rem;
     line-height: 1.35;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.65);
   }
 
   @keyframes quiz-fade-in {
