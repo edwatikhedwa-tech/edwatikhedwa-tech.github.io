@@ -59,20 +59,9 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
   {!leadReady && (
     <div data-form-unavailable role="status" class="space-y-4">
       <p class="text-sm leading-relaxed text-[#E5E7EB]">
-        Напишите в Telegram, позвоните или отправьте письмо на почту — разберём задачу и сориентируем по срокам и стоимости.
+        Позвоните или отправьте письмо на почту — разберём задачу и сориентируем по срокам и стоимости.
       </p>
       <div class="flex flex-wrap gap-2.5 border-t border-white/10 pt-3">
-        {siteConfig.contacts.telegramUrl && (
-          <a
-            href={siteConfig.contacts.telegramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-ym-goal="goal_click_messenger"
-            class="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#9E1B1E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#B22226] no-underline"
-          >
-            Написать в Telegram →
-          </a>
-        )}
         {siteConfig.contacts.phones[0] && (
           <a
             href={`tel:${siteConfig.contacts.phones[0].href}`}
@@ -170,7 +159,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
     <div>
       <label for={`${formId}-contact`} class="block text-sm font-semibold text-white">
-        Телефон или Telegram <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+        Телефон <span class="text-[#FFC46B]" aria-hidden="true">*</span>
       </label>
       <input
         id={`${formId}-contact`}
@@ -184,7 +173,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
         class="field-input mt-1.5"
       />
       <div id={`${formId}-contact-error`} class="error-msg">
-        <span role="img" aria-label="Ошибка">✕</span> Укажите номер телефона или @ник в Telegram.
+        <span role="img" aria-label="Ошибка">✕</span> Укажите номер телефона.
       </div>
     </div>
   </div>
