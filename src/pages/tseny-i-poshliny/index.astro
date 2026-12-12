@@ -79,15 +79,15 @@ const factors = [
   />
 
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <section class="grid divide-y divide-[#D6DAE2] border border-[#D6DAE2] bg-white md:grid-cols-2 md:divide-y-0">
+    <section class="grid divide-y divide-white/10 border border-white/12 bg-[#151A23] md:grid-cols-2 md:divide-y-0">
       {factors.map((item, idx) => (
         <article class:list={[
           'p-6 sm:p-8',
-          idx >= 2 ? 'md:border-t md:border-[#D6DAE2]' : '',
-          idx % 2 === 1 ? 'md:border-l md:border-[#D6DAE2]' : '',
+          idx >= 2 ? 'md:border-t md:border-white/12' : '',
+          idx % 2 === 1 ? 'md:border-l md:border-white/12' : '',
         ]}>
-          <h2 class="text-lg font-bold text-[#121519]">{item.title}</h2>
-          <p class="mt-2.5 text-sm leading-relaxed text-[#4E5560]">{item.desc}</p>
+          <h2 class="text-lg font-bold text-white">{item.title}</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#B8BFC9]">{item.desc}</p>
         </article>
       ))}
     </section>
@@ -96,7 +96,7 @@ const factors = [
       <FaqAccordion items={faqItems} />
     </div>
 
-    <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
+    <section class="mt-12 border border-white/12 bg-[#151A23] p-6 sm:p-8">
       <LeadForm
         formId="prices-lead-form"
         goalId="goal_form_main_submit"
