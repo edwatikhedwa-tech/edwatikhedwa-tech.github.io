@@ -58,17 +58,17 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
   {!leadReady && (
     <div data-form-unavailable role="status" class="space-y-4">
-      <p class="text-sm leading-relaxed text-[#FFC46B]">
-        Форма пока не подключена: обращения не отправляются. Не вводите здесь личные данные.
+      <p class="text-sm leading-relaxed text-[#E5E7EB]">
+        Напишите в Telegram, позвоните или отправьте письмо на почту — разберём задачу и сориентируем по срокам и стоимости.
       </p>
-      <div class="flex flex-wrap gap-3 border-t border-white/10 pt-4">
+      <div class="flex flex-wrap gap-2.5 border-t border-white/10 pt-3">
         {siteConfig.contacts.telegramUrl && (
           <a
             href={siteConfig.contacts.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-ym-goal="goal_click_messenger"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#B22226] no-underline"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-xl bg-[#9E1B1E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#B22226] no-underline"
           >
             Написать в Telegram →
           </a>
@@ -77,7 +77,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           <a
             href={`tel:${siteConfig.contacts.phones[0].href}`}
             data-ym-goal="goal_click_phone"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#FFC46B] hover:text-[#FFC46B] no-underline tabular-nums"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:border-[#FFC46B] hover:text-[#FFC46B] no-underline tabular-nums"
           >
             {siteConfig.contacts.phones[0].display}
           </a>
@@ -86,7 +86,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           <a
             href={`mailto:${siteConfig.contacts.email}`}
             data-ym-goal="goal_click_email"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#B8BFC9] transition-colors hover:border-[#FFC46B] hover:text-white no-underline"
+            class="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2 text-sm font-medium text-[#B8BFC9] transition-colors hover:border-[#FFC46B] hover:text-white no-underline"
           >
             {siteConfig.contacts.email}
           </a>

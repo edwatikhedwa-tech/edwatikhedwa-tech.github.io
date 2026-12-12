@@ -6,16 +6,16 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 ---
 
 <dialog id="check-modal" closedby="any" aria-labelledby="check-modal-title" aria-describedby="check-modal-description" data-lead-ready={leadReady ? 'true' : 'false'}>
-  <div class="p-6 sm:p-8">
-    <div class="flex items-start justify-between gap-4 border-b border-white/15 pb-4">
+  <div class="p-5 sm:p-6">
+    <div class="flex items-start justify-between gap-4 border-b border-white/15 pb-3">
       <div>
         <h2 id="check-modal-title" class="font-sans text-xl font-bold text-white">
-          {leadReady ? 'Запросить проверку или консультацию' : 'Обращения пока не принимаются'}
+          {leadReady ? 'Запросить проверку или консультацию' : 'Связаться со специалистом'}
         </h2>
         <p id="check-modal-description" class="mt-1 text-sm text-[#9CA3AF]">
           {leadReady
             ? 'Специалист BeBrand дистанционно оценит базовые риски и подготовит индивидуальный расчёт под вашу задачу.'
-            : 'На сайте пока не настроена отправка заявок. Не вводите личные данные.'}
+            : 'Выберите удобный способ связи — ответим по вашей задаче, срокам и стоимости.'}
         </p>
       </div>
       <button
@@ -33,13 +33,13 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     </div>
 
     {!leadReady && (
-      <div id="quiz-summary-preview" hidden class="mt-5 rounded-xl border border-white/10 bg-white/[0.04] p-4">
-        <p class="text-xs font-semibold uppercase tracking-wide text-[#FFC46B]">Ответы квиза</p>
-        <p id="quiz-summary-preview-text" class="mt-2 text-sm leading-relaxed text-white/85"></p>
+      <div id="quiz-summary-preview" hidden class="mt-4 rounded-xl border border-white/10 bg-white/[0.04] p-3.5">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[#FFC46B]">По вашей задаче</p>
+        <p id="quiz-summary-preview-text" class="mt-1.5 text-sm leading-relaxed text-white/85"></p>
       </div>
     )}
 
-    <div class="mt-5">
+    <div class="mt-4">
       <LeadForm
         formId="modal-lead-form"
         goalId="goal_form_modal_submit"
@@ -144,7 +144,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     border-radius: 0.75rem;
   }
 
-  #check-modal[data-context='quiz'] a {
+  #check-modal[data-context='quiz'] a:not([class*='bg-[#9E1B1E]']) {
     color: #ffc46b;
   }
 
@@ -204,17 +204,19 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
       const leadReady = dialog.dataset.leadReady === 'true';
       if (titleEl) {
         titleEl.textContent = isQuizRequest
-          ? (dialog.dataset.leadReady === 'true' ? 'Обсудить задачу со специалистом' : 'Предварительный маршрут')
-          : 'Запросить проверку или консультацию';
+          ? 'Обсудить задачу со специалистом'
+          : leadReady
+            ? 'Запросить проверку или консультацию'
+            : 'Связаться со специалистом';
       }
       if (descriptionEl) {
         descriptionEl.textContent = isQuizRequest
           ? leadReady
-            ? `Предварительное направление — «${detail.direction || 'не указано'}». Ответы из квиза уже подставлены ниже. Проверьте детали перед отправкой.`
-            : 'Это предварительный ориентир, не заключение специалиста. Ответы квиза показаны ниже.'
+            ? 'Рекомендация из квиза уже подставлена ниже — проверьте детали перед отправкой.'
+            : 'Итог по вашим ответам и контакты для связи ниже.'
           : leadReady
             ? 'Специалист BeBrand дистанционно оценит базовые риски и подготовит индивидуальный расчёт под вашу задачу.'
-            : 'Форма на сайте пока не подключена.';
+            : 'Выберите удобный способ связи — ответим по вашей задаче, срокам и стоимости.';
       }
       const summaryPreview = dialog.querySelector('#quiz-summary-preview') as HTMLDivElement | null;
       const summaryPreviewText = dialog.querySelector('#quiz-summary-preview-text');

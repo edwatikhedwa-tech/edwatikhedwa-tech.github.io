@@ -58,7 +58,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           <span class="quiz-option__title">Новый бренд и вывеска</span>
           <span class="quiz-option__sub">Проверка и закон 168-ФЗ</span>
         </button>
-        <button type="button" data-quiz-opt data-step="1" data-value="Претензия, отказ ФИПС или спор" data-dir="Спор / Маркетплейсы" class="quiz-option">
+        <button type="button" data-quiz-opt data-step="1" data-value="Претензия, отказ ФИПС или спор" data-dir="Защита и споры по ИС" class="quiz-option">
           <span class="quiz-option__title">Претензия или спор</span>
           <span class="quiz-option__sub">Контрафакт, ППС, суд</span>
         </button>
@@ -85,7 +85,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
         </button>
         <button type="button" data-quiz-opt data-step="2" data-for="brand" data-value="Вопрос о вывеске и 168-ФЗ" class="quiz-option">
           <span class="quiz-option__title">Вопрос о вывеске</span>
-          <span class="quiz-option__sub">Тема закона 168-ФЗ — без автоматической проверки</span>
+          <span class="quiz-option__sub">Защита вывески по закону 168-ФЗ</span>
         </button>
         <button type="button" data-quiz-opt data-step="2" data-for="marketplace" data-value="Не уверен(а), что нужно защищать на маркетплейсе" class="quiz-option">
           <span class="quiz-option__title">Пока не уверен(а)</span>
@@ -166,13 +166,13 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           id="quiz-open-modal-btn"
           class="btn-sheen inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_25px_rgba(0,0,0,0.4)] transition-all hover:bg-[#B22226] hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
         >
-          {leadReady ? 'Обсудить задачу со специалистом' : 'Посмотреть сводку ответов'} →
+          Обсудить задачу со специалистом →
         </button>
       </div>
       <p class="mt-2.5 text-xs text-white/65">
         {leadReady
-          ? 'Результат предварительный. Отправьте форму, если хотите передать ответы специалисту.'
-          : 'Результат предварительный. Форма на сайте пока не подключена и не отправляет обращения.'}
+          ? 'Отправьте заявку — специалист разберёт вашу задачу.'
+          : 'Выберите удобный канал связи: Telegram, звонок или почту.'}
       </p>
     </div>
   </div>
@@ -189,9 +189,9 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     <div id="quiz-trust-line" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
       <span>3 вопроса</span>
       <span aria-hidden="true">·</span>
-      <span>переход сразу по клику</span>
+      <span>понятный маршрут</span>
       <span aria-hidden="true">·</span>
-      <span>без поиска по базам</span>
+      <span>сразу к делу</span>
     </div>
   </div>
 </div>
@@ -333,6 +333,50 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
       return 'rights';
     }
 
+    function buildHumanSummary() {
+      const entityMap: Record<string, string> = {
+        'ООО / Компания': 'компании (ООО / АО)',
+        'ИП': 'ИП',
+        'Самозанятый или физлицо': 'самозанятого или физлица',
+      };
+      const entityLabel = entityMap[state.entity] || 'вашего бизнеса';
+      const goalTail =
+        state.goal === 'Маркетплейсы (WB / Ozon / СТМ)'
+          ? ' — это защитит карточки на WB и Ozon от копий'
+          : state.goal === 'Новый бренд / вывеска (168-ФЗ)'
+            ? ' — она закроет требования 168-ФЗ для вывески и защитит бренд'
+            : '';
+
+      if (state.object === 'Логотип и название (комби)') {
+        return `Для ${entityLabel} подойдёт регистрация комбинированного товарного знака (название + логотип)${goalTail}.`;
+      }
+      if (state.object === 'Словесное название') {
+        return `Для ${entityLabel} подойдёт регистрация словесного товарного знака${goalTail}.`;
+      }
+      if (state.object === 'Вопрос о вывеске и 168-ФЗ') {
+        return `Для ${entityLabel} разберём вывеску и название по требованиям 168-ФЗ: подскажем, нужна ли регистрация товарного знака или корректировка текста.`;
+      }
+      if (state.goal === 'Претензия, отказ ФИПС или спор') {
+        if (state.object === 'Отказ ФИПС / запрос экспертизы') {
+          return `Для ${entityLabel} подготовим ответ на запрос или предварительный отказ Роспатента (ФИПС) и оценим шансы на регистрацию.`;
+        }
+        return `Для ${entityLabel} разберём спорную ситуацию (${state.object.toLowerCase()}) и предложим план защиты.`;
+      }
+      if (state.goal === 'Патент, ПО или франшиза') {
+        if (state.object === 'Программа ЭВМ / Реестр Минцифры') {
+          return `Для ${entityLabel} оформим регистрацию программы в Роспатенте и при необходимости подготовим пакет для реестра Минцифры.`;
+        }
+        if (state.object === 'Договор / Франшиза') {
+          return `Для ${entityLabel} подготовим лицензионный договор или договор коммерческой концессии (франшизы) с регистрацией в Роспатенте.`;
+        }
+        if (state.object === 'Техническое решение / устройство' || state.object === 'Внешний вид изделия / упаковка') {
+          return `Для ${entityLabel} подойдёт патентование (${state.object.toLowerCase()}) — проверим новизну и подготовим заявку в Роспатент.`;
+        }
+        return `Для ${entityLabel} подберём оптимальный способ охраны: патент, регистрация ПО или договор.`;
+      }
+      return `Для ${entityLabel} рекомендуем начать с направления «${state.direction}»${goalTail}.`;
+    }
+
     function renderStep() {
       card.querySelectorAll('[data-quiz-step]').forEach((el) => {
         const s = Number((el as HTMLElement).dataset.quizStep);
@@ -371,7 +415,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
       }
 
       if (state.step === 4 && summaryEl) {
-        summaryEl.textContent = `Предварительное направление: ${state.direction}. Задача: ${state.goal}. Уточнение: ${state.object}. Кого касается: ${state.entity}. Это ориентир по вашим ответам, а не заключение или результат проверки.`;
+        summaryEl.textContent = buildHumanSummary();
       }
     }
 
@@ -422,7 +466,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
             direction: state.direction,
             source: 'quiz',
             goalId: 'goal_open_check_modal',
-            prefillTask: `Предварительное направление: ${state.direction}; задача: ${state.goal}; уточнение: ${state.object}; кого касается: ${state.entity}.`,
+            prefillTask: buildHumanSummary(),
           },
         }),
       );

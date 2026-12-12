@@ -162,7 +162,7 @@
 dialog:modal {
   overscroll-behavior: contain;
   margin: auto;
-  max-width: min(560px, calc(100vw - 2rem));
+  max-width: min(620px, calc(100vw - 2rem));
   max-height: min(90dvh, 760px);
   width: 100%;
   border: 1px solid var(--border-hairline);

@@ -70,7 +70,6 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
         ym(ymId, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
       </script>
     )}
-    <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
   </head>
   <body>
     <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
@@ -79,18 +78,19 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
         rayColor2="#C83236"
         origin="top-right"
         speed={3.6}
-        intensity={2.0}
-        spread={2.1}
+        intensity={2.2}
+        spread={2.4}
         density={5.5}
         sharpness={0.55}
-        glow={1.1}
-        dust={0.32}
+        falloff={0.45}
+        glow={1.15}
+        dust={0.38}
         followMouse={true}
-        mouseInfluence={0.55}
+        mouseInfluence={0.9}
         blend={0.85}
-        class="opacity-85"
+        class="opacity-90"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0E1117]/88 via-[#0E1117]/50 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0E1117]/48 via-[#0E1117]/18 to-transparent"></div>
     </div>
 
     <a href="#main-content" class="visually-hidden focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-sm focus:bg-[#9E1B1E] focus:px-4 focus:py-2 focus:text-white">
