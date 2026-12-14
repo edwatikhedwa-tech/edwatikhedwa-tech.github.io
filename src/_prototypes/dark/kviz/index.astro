@@ -1,0 +1,58 @@
+---
+import BaseLayoutDark from '../../../layouts/BaseLayoutDark.astro';
+import SideRays from '../../../components/SideRays.astro';
+import HeroQuiz from '../../../components/HeroQuiz.astro';
+---
+
+<BaseLayoutDark
+  title="Квиз BeBrand: предварительный маршрут по задаче"
+  description="Ответьте на 3 вопроса и получите предварительное направление по задаче: товарный знак, патентование, ПО, договор или спор. Это ориентир, а не автоматическая проверка."
+  canonicalPath="/kviz/"
+  robots="noindex, nofollow"
+  minimalChrome={true}
+>
+  <section class="relative flex min-h-[calc(100dvh-120px)] items-center overflow-hidden bg-[#0E1117] py-10 sm:py-16 text-white">
+    <SideRays
+      rayColor1="#FFC46B"
+      rayColor2="#C83236"
+      origin="top-right"
+      speed={3.6}
+      intensity={2.2}
+      spread={2.1}
+      density={5.5}
+      sharpness={0.55}
+      glow={1.15}
+      dust={0.35}
+      followMouse={true}
+      mouseInfluence={0.65}
+      blend={0.85}
+      class="pointer-events-none opacity-90"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1117]/90 via-[#0E1117]/60 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <h1 class="hero-animate mt-0 text-[2.2rem] font-semibold tracking-tight text-white sm:text-4xl lg:text-[3rem] lg:leading-[1.08]">
+            Разберитесь, какое направление подходит вашей задаче
+          </h1>
+
+          <p class="hero-animate hero-delay-1 mt-6 text-sm leading-relaxed text-white/80 sm:text-base">
+            Ответьте на три вопроса о задаче, объекте и компании. Вы получите предварительный маршрут: товарный знак, патентование, ПО, договор или спор.
+          </p>
+
+          <p class="hero-animate hero-delay-2 mt-5 border-l border-white/15 pl-4 text-sm leading-relaxed text-white/65">
+            Квиз не выполняет поиск по базам и не заменяет заключение специалиста.
+          </p>
+        </div>
+
+        <div class="hero-animate hero-delay-2 lg:col-span-7">
+          <HeroQuiz />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayoutDark>

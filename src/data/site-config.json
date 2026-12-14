@@ -2,9 +2,9 @@
   "brandName": "BeBrand",
   "regionName": "Санкт-Петербург",
   "fullBrandTitle": "BeBrand — Санкт-Петербург",
-  "siteUrl": "https://edwatikhedwa-tech.github.io",
+  "siteUrl": "https://be-brand-spb.ru",
   "ymCounterId": "",
-  "leadEndpoint": "",
+  "leadEndpoint": "/api/lead.php",
   "contacts": {
     "phones": [
       { "display": "+7 (909) 981-55-02", "href": "+79099815502" },

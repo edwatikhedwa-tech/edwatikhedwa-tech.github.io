@@ -54,13 +54,13 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           <span class="quiz-option__title">Маркетплейсы (WB / Ozon)</span>
           <span class="quiz-option__sub">Защита карточек и СТМ</span>
         </button>
-        <button type="button" data-quiz-opt data-step="1" data-value="Новый бренд / вывеска (168-ФЗ)" data-dir="Товарный знак" class="quiz-option">
+        <button type="button" data-quiz-opt data-step="1" data-value="Новый бренд / вывеска" data-dir="Товарный знак" class="quiz-option">
           <span class="quiz-option__title">Новый бренд и вывеска</span>
-          <span class="quiz-option__sub">Проверка и закон 168-ФЗ</span>
+          <span class="quiz-option__sub">Обсуждение названия и оформления</span>
         </button>
-        <button type="button" data-quiz-opt data-step="1" data-value="Претензия, отказ ФИПС или спор" data-dir="Спор / Маркетплейсы" class="quiz-option">
+        <button type="button" data-quiz-opt data-step="1" data-value="Претензия или спор" data-dir="Спор / Маркетплейсы" class="quiz-option">
           <span class="quiz-option__title">Претензия или спор</span>
-          <span class="quiz-option__sub">Контрафакт, ППС, суд</span>
+          <span class="quiz-option__sub">Копирование, отказ или спор</span>
         </button>
         <button type="button" data-quiz-opt data-step="1" data-value="Патент, ПО или франшиза" data-dir="Патентование" class="quiz-option">
           <span class="quiz-option__title">Патент / ПО / Франшиза</span>
@@ -83,17 +83,17 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           <span class="quiz-option__title">Название + логотип</span>
           <span class="quiz-option__sub">Комбинированный знак</span>
         </button>
-        <button type="button" data-quiz-opt data-step="2" data-for="brand" data-value="Вопрос о вывеске и 168-ФЗ" class="quiz-option">
+        <button type="button" data-quiz-opt data-step="2" data-for="brand" data-value="Вопрос о вывеске" class="quiz-option">
           <span class="quiz-option__title">Вопрос о вывеске</span>
-          <span class="quiz-option__sub">Тема закона 168-ФЗ — без автоматической проверки</span>
+          <span class="quiz-option__sub">Обсуждение названия и оформления</span>
         </button>
         <button type="button" data-quiz-opt data-step="2" data-for="marketplace" data-value="Не уверен(а), что нужно защищать на маркетплейсе" class="quiz-option">
           <span class="quiz-option__title">Пока не уверен(а)</span>
           <span class="quiz-option__sub">Нужно уточнить, что защищать</span>
         </button>
-        <button type="button" data-quiz-opt data-step="2" data-for="dispute" data-value="Отказ ФИПС / запрос экспертизы" class="quiz-option">
-          <span class="quiz-option__title">Отказ или запрос экспертизы</span>
-          <span class="quiz-option__sub">Ситуация с заявкой на товарный знак</span>
+        <button type="button" data-quiz-opt data-step="2" data-for="dispute" data-value="Отказ или запрос по заявке" class="quiz-option">
+          <span class="quiz-option__title">Отказ или запрос по заявке</span>
+          <span class="quiz-option__sub">Документ по заявке на товарный знак</span>
         </button>
         <button type="button" data-quiz-opt data-step="2" data-for="dispute" data-value="Претензия или спор о товарном знаке" class="quiz-option">
           <span class="quiz-option__title">Претензия или спор о товарном знаке</span>
@@ -115,9 +115,9 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
           <span class="quiz-option__title">Внешний вид изделия / упаковка</span>
           <span class="quiz-option__sub">Предварительный маршрут по патентованию</span>
         </button>
-        <button type="button" data-quiz-opt data-step="2" data-for="rights" data-value="Программа ЭВМ / Реестр Минцифры" class="quiz-option">
+        <button type="button" data-quiz-opt data-step="2" data-for="rights" data-value="Программа ЭВМ / реестр ПО" class="quiz-option">
           <span class="quiz-option__title">Программа ЭВМ / База</span>
-          <span class="quiz-option__sub">Роспатент + Минцифры</span>
+          <span class="quiz-option__sub">Обсуждение документов и задачи</span>
         </button>
         <button type="button" data-quiz-opt data-step="2" data-for="rights" data-value="Договор / Франшиза" class="quiz-option">
           <span class="quiz-option__title">Договор / Франшиза</span>
@@ -189,9 +189,9 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
     <div id="quiz-trust-line" class="flex flex-wrap items-center gap-x-2.5 gap-y-1 tabular-nums">
       <span>3 вопроса</span>
       <span aria-hidden="true">·</span>
-      <span>переход сразу по клику</span>
+      <span>предварительный маршрут</span>
       <span aria-hidden="true">·</span>
-      <span>без поиска по базам</span>
+      <span>не заменяет поиск по базам</span>
     </div>
   </div>
 </div>
@@ -326,8 +326,8 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
 
     function getGoalGroup(goal) {
       if (goal === 'Маркетплейсы (WB / Ozon / СТМ)') return 'marketplace';
-      if (goal === 'Новый бренд / вывеска (168-ФЗ)') return 'brand';
-      if (goal === 'Претензия, отказ ФИПС или спор') return 'dispute';
+      if (goal === 'Новый бренд / вывеска') return 'brand';
+      if (goal === 'Претензия или спор') return 'dispute';
       return 'rights';
     }
 
@@ -387,7 +387,7 @@ const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
         } else if (step === 2) {
           state.object = val;
           if (state.goal === 'Патент, ПО или франшиза') {
-            if (val === 'Программа ЭВМ / Реестр Минцифры') {
+            if (val === 'Программа ЭВМ / реестр ПО') {
               state.direction = 'ПО / Реестр Минцифры';
             } else if (val === 'Договор / Франшиза') {
               state.direction = 'Договор / Франшиза';

@@ -1,3 +1,4 @@
-# Временная блокировка индексации на период отладки на github.io
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://be-brand-spb.ru/sitemap.xml

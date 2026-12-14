@@ -31,16 +31,14 @@ const initial = calculateTrademarkBudget({
     <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
       <div class="lg:col-span-6">
         <h2 id={headingId} class="text-2xl font-semibold tracking-tight text-[#121519] sm:text-3xl">
-          Калькулятор госпошлин Роспатента (2026)
+          Предварительный расчёт расходов на регистрацию
         </h2>
         <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#9E1B1E]">
-          Актуально на ноябрь 2026 года
+          Проверьте актуальные тарифы и применимость параметров перед оплатой.
         </p>
       </div>
       <p class="text-sm sm:text-base text-[#4E5560] lg:col-span-6">
-        Государственные пошлины оплачиваются напрямую в бюджет в два этапа: при подаче заявки и после положительного решения
-        экспертизы (через 6–9 месяцев). С 4 октября 2025 года по ПП РФ № 1459 за каждую позицию сверх 10 в одном классе МКТУ
-        взимается доплата 500 ₽.
+        Выберите параметры, чтобы увидеть предварительный расчёт. Проверьте актуальные тарифы и применимость параметров до оплаты.
       </p>
     </div>
   </div>
@@ -50,7 +48,7 @@ const initial = calculateTrademarkBudget({
     <div class="space-y-6 p-6 sm:p-8 lg:col-span-7 lg:p-10">
       <fieldset>
         <legend class="text-sm font-semibold text-[#121519]">1. Тип обозначения</legend>
-        <div class="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+        <div class="mt-2.5 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
           <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2.5 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC] has-[:checked]:text-[#9E1B1E]">
             <input type="radio" name="calc_designation" value="word" checked class="accent-[#9E1B1E]" />
             <span>Словесное</span>
@@ -126,11 +124,11 @@ const initial = calculateTrademarkBudget({
           <div class="mt-2.5 space-y-2">
             <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
               <input type="radio" name="calc_speed" value="standard" checked class="accent-[#9E1B1E]" />
-              <span>Стандартный (6–9 мес.)</span>
+              <span>Стандартный вариант</span>
             </label>
             <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
               <input type="radio" name="calc_speed" value="accelerated" class="accent-[#9E1B1E]" />
-              <span>Ускоренный (2–3 мес.)</span>
+              <span>Ускоренный вариант</span>
             </label>
           </div>
         </fieldset>
@@ -144,7 +142,7 @@ const initial = calculateTrademarkBudget({
             </label>
             <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
               <input type="radio" name="calc_cert" value="paper" class="accent-[#9E1B1E]" />
-              <span>Бумажное (+3 000 ₽)</span>
+              <span>Бумажное свидетельство</span>
             </label>
           </div>
         </fieldset>
@@ -161,11 +159,11 @@ const initial = calculateTrademarkBudget({
             <dd id="out-stage1" class="font-semibold text-[#121519] tabular-nums">{formatRub(initial.stage1Fee)}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[#4E5560]">Этап 2: пошлина после решения (6–9 мес.)</dt>
+            <dt class="text-[#4E5560]">Следующий этап пошлины</dt>
             <dd id="out-stage2" class="font-semibold text-[#121519] tabular-nums">{formatRub(initial.stage2Fee)}</dd>
           </div>
           <div id="row-fips" hidden class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[#4E5560]">Тариф ФИПС за ускорение (вкл. НДС 22%)</dt>
+            <dt class="text-[#4E5560]">Тариф за ускоренный вариант</dt>
             <dd id="out-fips" class="font-semibold text-[#9E1B1E] tabular-nums">0 ₽</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-4">
@@ -174,7 +172,7 @@ const initial = calculateTrademarkBudget({
           </div>
         </dl>
         <p class="mt-4 rounded-sm border border-[#D6DAE2] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#4E5560]">
-          Стоимость сопровождения под ключ рассчитаем индивидуально после бесплатной проверки знака и подбора классов МКТУ.
+          Стоимость услуг бюро в этой сумме не учтена. Состав и цену услуги согласуйте отдельно.
         </p>
       </div>
 
@@ -187,8 +185,7 @@ const initial = calculateTrademarkBudget({
           Получить расчёт с подбором классов МКТУ
         </button>
         <p class="mt-3 text-xs leading-relaxed text-[#4E5560]">
-          Расчёт выполнен по Положению о патентных и иных пошлинах (ред. ПП РФ от 23.09.2025 № 1459) и Прейскуранту платных
-          услуг ФИПС (ред. Приказа № 107 от 27.02.2026). Скидка 30% за электронную подачу не действует с 05.10.2024.
+          Это предварительная оценка. Перед оплатой проверьте актуальные тарифы и параметры; услуги бюро в сумму госпошлин не входят.
         </p>
       </div>
     </div>
@@ -288,9 +285,9 @@ const initial = calculateTrademarkBudget({
     submitBtn.addEventListener('click', () => {
       const s = getState();
       const res = calculateTrademarkBudget({ ...s, bureauStandardPrice, bureauAcceleratedPrice });
-      const speedLabel = s.speed === 'accelerated' ? 'Ускоренный (2–3 мес.)' : 'Стандартный (6–9 мес.)';
+      const speedLabel = s.speed === 'accelerated' ? 'Ускоренный вариант' : 'Стандартный вариант';
       const certLabel = s.certificateFormat === 'paper' ? 'Бумажное' : 'Электронное';
-      const summary = `Расчёт из калькулятора: классов МКТУ — ${s.classesCount}, доп. позиций >10 — ${s.extraItemsCount}, срок — ${speedLabel}, свидетельство — ${certLabel}. Пошлины: ${formatRub(res.totalStateFee + res.fipsAccelerationFee)}.`;
+      const summary = `Расчёт из калькулятора: классов МКТУ — ${s.classesCount}, доп. позиций >10 — ${s.extraItemsCount}, вариант — ${speedLabel}, свидетельство — ${certLabel}. Пошлины: ${formatRub(res.totalStateFee + res.fipsAccelerationFee)}.`;
 
       window.dispatchEvent(new CustomEvent('open-check-modal', {
         detail: {

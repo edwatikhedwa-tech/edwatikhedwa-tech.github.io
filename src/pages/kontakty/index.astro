@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayoutDark from '../../layouts/BaseLayoutDark.astro';
 import PageHero from '../../components/PageHero.astro';
 import YandexMapLazy from '../../components/YandexMapLazy.astro';
 import LeadForm from '../../components/LeadForm.astro';
@@ -8,14 +8,19 @@ import siteConfig from '../../data/site-config.json';
 
 const faqItems: FaqItem[] = [
   {
-    question: 'Нужно ли приезжать лично для работы по заявке?',
+    question: 'Как обратиться с задачей?',
     answer:
-      'Нет. Работу по заявке можно вести дистанционно. Формат подписания документов согласуем до заключения договора.',
+      'Позвоните или напишите на email. Укажите, что нужно решить и о каком объекте идёт речь.',
   },
   {
-    question: 'Что подготовить к первой консультации?',
+    question: 'Что подготовить к первому разговору?',
     answer:
-      'Достаточно названия или логотипа (для товарного знака), краткого описания конструкции или софта (для патента/ЭВМ) и перечня основных товаров или услуг.',
+      'Достаточно кратко описать задачу. Не отправляйте конфиденциальные документы и персональные данные, пока не согласуете способ их передачи.',
+  },
+  {
+    question: 'Нужно ли приезжать лично?',
+    answer:
+      'Подходящий формат общения уточните при обращении. Адрес и контакты указаны выше.',
   },
 ];
 
@@ -48,16 +53,16 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout
+<BaseLayoutDark
   title="Контакты BeBrand в Санкт-Петербурге — телефон и email"
-  description="Телефоны, email и адрес BeBrand в Санкт-Петербурге. Работаем дистанционно, личное посещение не требуется."
+  description="Телефоны, email и адрес BeBrand в Санкт-Петербурге. Выберите удобный способ связи и опишите задачу."
   canonicalPath="/kontakty/"
   jsonLd={jsonLd}
 >
   <PageHero
     breadcrumbLabel="Контакты"
     title="Контакты BeBrand в Санкт-Петербурге"
-    lead="Работаем дистанционно. Связаться с нами можно по телефону, электронной почте или в Telegram."
+    lead="Опишите задачу и выберите способ связи. Сначала можно обсудить, какой информации достаточно для первого разговора."
     ctaLabel="Обсудить задачу"
     direction="Товарный знак"
   />
@@ -96,7 +101,7 @@ const jsonLd = {
           </div>
           <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Формат работы</p>
-            <p class="mt-1 text-sm">Работаем дистанционно, личное посещение не требуется.</p>
+            <p class="mt-1 text-sm">Формат личной встречи уточните при обращении.</p>
           </div>
         </address>
       </div>
@@ -144,4 +149,4 @@ const jsonLd = {
       <FaqAccordion items={faqItems} />
     </div>
   </div>
-</BaseLayout>
+</BaseLayoutDark>

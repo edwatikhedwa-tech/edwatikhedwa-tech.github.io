@@ -276,6 +276,7 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
           if (submitBtn) submitBtn.disabled = false;
 
           if (ok) {
+            form.querySelector<HTMLElement>('[data-submit-error]')?.remove();
             const goalId = form.dataset.goalId || '';
             reachGoal(goalId);
             const successBox = form.querySelector<HTMLElement>('[data-form-success]');
@@ -287,6 +288,16 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
               c.setAttribute('aria-invalid', 'false');
               linkError(c, false);
             });
+          } else {
+            let errorBox = form.querySelector<HTMLElement>('[data-submit-error]');
+            if (!errorBox) {
+              errorBox = document.createElement('p');
+              errorBox.dataset.submitError = 'true';
+              errorBox.setAttribute('role', 'alert');
+              errorBox.className = 'mt-3 rounded-lg border border-[#9E1B1E]/50 bg-[#9E1B1E]/15 p-3 text-sm text-white';
+              form.append(errorBox);
+            }
+            errorBox.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами по телефону или в Telegram.';
           }
         });
       });

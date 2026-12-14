@@ -1,0 +1,556 @@
+---
+import SideRays from './SideRays.astro';
+
+interface ScenarioLink {
+  label: string;
+  href: string;
+}
+
+interface ScenarioItem {
+  id: string;
+  num: string;
+  label: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+  tools: string[];
+  primaryLink: ScenarioLink;
+  secondaryLink: ScenarioLink;
+}
+
+const scenarios: ScenarioItem[] = [
+  {
+    id: 'brand',
+    num: '01',
+    label: 'Название и логотип',
+    eyebrow: 'Товарные знаки',
+    title: 'Нужно проверить и зарегистрировать бренд до запуска?',
+    text: 'Задача: убедиться, что название или логотип подходят для регистрации. Сделаем первичную оценку, подберём классы товаров и услуг, подготовим и подадим заявку в Роспатент.',
+    tools: [
+      'Первичная оценка названия и логотипа',
+      'Подбор классов МКТУ и подготовка заявки',
+      'Первый шаг: оставьте название и сферу бизнеса в форме проверки',
+    ],
+    primaryLink: { label: 'Товарные знаки', href: '/tovarnye-znaki/' },
+    secondaryLink: { label: 'Услуги и госпошлины', href: '/tseny-i-poshliny/' },
+  },
+  {
+    id: 'marketplaces',
+    num: '02',
+    label: 'Маркетплейсы',
+    eyebrow: 'Карточки товаров и бренды',
+    title: 'Копируют карточки товара или используют ваш бренд?',
+    text: 'Задача: пресечь использование вашего обозначения или материалов на площадке. Разберём документы на бренд, соберём доказательства и подготовим претензию или обращение на маркетплейс.',
+    tools: [
+      'Анализ прав на бренд и фиксация нарушений',
+      'Подготовка претензии или обращения в поддержку площадки',
+      'Первый шаг: сохраните ссылку на карточку и опишите ситуацию',
+    ],
+    primaryLink: { label: 'Защита прав и споры', href: '/zashchita-i-spory/' },
+    secondaryLink: { label: 'Товарные знаки', href: '/tovarnye-znaki/' },
+  },
+  {
+    id: 'invention',
+    num: '03',
+    label: 'Изобретение',
+    eyebrow: 'Технологии и устройства',
+    title: 'Разработали устройство, состав или технологию?',
+    text: 'Задача: закрепить права на техническое решение. Проведём патентный поиск по аналогам, подготовим формулу и описание разработки и оформим заявку на патент.',
+    tools: [
+      'Патентный поиск и оценка патентоспособности',
+      'Подготовка описания, формулы и подача заявки',
+      'Первый шаг: кратко опишите суть разработки без раскрытия секретов',
+    ],
+    primaryLink: { label: 'Патентование', href: '/patentovanie/' },
+    secondaryLink: { label: 'Услуги и госпошлины', href: '/tseny-i-poshliny/' },
+  },
+  {
+    id: 'design',
+    num: '04',
+    label: 'Дизайн и упаковка',
+    eyebrow: 'Внешний вид продукта',
+    title: 'Создали дизайн изделия, упаковки или интерфейса?',
+    text: 'Задача: защитить внешний вид продукта от копирования. Подберём подходящий способ охраны (промышленный образец или авторское право) и подготовим материалы для оформления.',
+    tools: [
+      'Выбор способа защиты внешнего вида продукта',
+      'Подготовка изображений, описания и пакета документов',
+      'Первый шаг: покажите, какие элементы дизайна важны для бизнеса',
+    ],
+    primaryLink: { label: 'Патентование', href: '/patentovanie/' },
+    secondaryLink: { label: 'Защита прав и споры', href: '/zashchita-i-spory/' },
+  },
+  {
+    id: 'software',
+    num: '05',
+    label: 'ПО',
+    eyebrow: 'Программы и базы данных',
+    title: 'Нужно оформить права на программу или базу данных?',
+    text: 'Задача: закрепить права на софт для работы с заказчиками, инвесторами или подачи в реестр ПО. Подготовим пакет документов для регистрации и договоры с разработчиками.',
+    tools: [
+      'Подготовка документов для регистрации программы или базы данных',
+      'Оформление пакета материалов для обращения в реестр ПО',
+      'Первый шаг: уточните цель оформления (без отправки исходного кода)',
+    ],
+    primaryLink: { label: 'Программы и реестр ПО', href: '/programmy-evm-i-reestr-po/' },
+    secondaryLink: { label: 'Договоры', href: '/dogovory-i-franshiza/' },
+  },
+  {
+    id: 'franchise',
+    num: '06',
+    label: 'Франшиза',
+    eyebrow: 'Договоры и передача прав',
+    title: 'Готовите франшизу или передаёте права партнёру?',
+    text: 'Задача: законно передать право использования бренда и стандартов работы. Подготовим лицензионный договор, договор коммерческой концессии или отчуждения прав.',
+    tools: [
+      'Разработка лицензионного договора или договора концессии',
+      'Подготовка документов к регистрации перехода или передачи прав',
+      'Первый шаг: расскажите, какие права и на каких условиях передаёте',
+    ],
+    primaryLink: { label: 'Договоры и франшиза', href: '/dogovory-i-franshiza/' },
+    secondaryLink: { label: 'Товарные знаки', href: '/tovarnye-znaki/' },
+  },
+  {
+    id: 'disputes',
+    num: '07',
+    label: 'Споры',
+    eyebrow: 'Претензии и разногласия',
+    title: 'Получили претензию или столкнулись с нарушением?',
+    text: 'Задача: защитить интересы бизнеса в досудебном или судебном порядке. Изучим требования, оценим правовую позицию и подготовим мотивированный ответ или встречную претензию.',
+    tools: [
+      'Правовой анализ претензии и имеющихся материалов',
+      'Подготовка ответа, возражения или позиции для переговоров',
+      'Первый шаг: сохраните текст претензии и опишите вашу цель',
+    ],
+    primaryLink: { label: 'Защита прав и споры', href: '/zashchita-i-spory/' },
+    secondaryLink: { label: 'Контакты', href: '/kontakty/' },
+  },
+];
+---
+
+<section
+  aria-labelledby="scenarios-dark-heading"
+  class="relative overflow-hidden border-b border-white/10 bg-[#0E1117] py-14 sm:py-16 lg:py-20 text-white"
+>
+  <SideRays
+    rayColor1="#FFC46B"
+    rayColor2="#C83236"
+    origin="bottom-left"
+    speed={3.2}
+    intensity={1.75}
+    spread={2.0}
+    density={5.0}
+    sharpness={0.55}
+    glow={1.05}
+    dust={0.25}
+    followMouse={true}
+    mouseInfluence={0.55}
+    blend={0.82}
+    class="pointer-events-none opacity-80"
+  />
+  <div
+    class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0E1117]/82 via-[#0E1117]/58 to-[#0E1117]/88"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-scenario-tabs-dark>
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-medium text-white/85 backdrop-blur-sm">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#FFC46B]" aria-hidden="true"></span>
+          7 ключевых задач бизнеса
+        </div>
+        <h2
+          id="scenarios-dark-heading"
+          class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+        >
+          Что нужно решить?
+        </h2>
+      </div>
+      <p class="text-base leading-relaxed text-white/75 lg:col-span-6">
+        Выберите вашу задачу — покажем, с чего начать, какие работы проведём и какой результат вы получите.
+      </p>
+    </div>
+
+    <!-- Desktop: вертикальный список 7 задач слева + стеклянная карточка справа -->
+    <div class="mt-9 hidden lg:grid lg:grid-cols-12 lg:gap-6 lg:items-stretch">
+      <div
+        role="tablist"
+        aria-orientation="vertical"
+        aria-label="Что вы хотите защитить"
+        class="lg:col-span-5 flex flex-col gap-2"
+      >
+        {scenarios.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`desk-tab-${tab.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`desk-panel-${tab.id}`}
+            tabindex={idx === 0 ? 0 : -1}
+            data-tab-target={`desk-panel-${tab.id}`}
+            class="scenario-tab-btn group relative flex min-h-[54px] w-full items-center justify-between gap-3 overflow-hidden rounded-xl border px-4 py-3 text-left transition-all duration-200 cursor-pointer backdrop-blur-md"
+          >
+            <span class="scenario-tab-accent pointer-events-none absolute left-1.5 top-2.5 bottom-2.5 w-1 rounded-full transition-opacity duration-200" aria-hidden="true"></span>
+            <span class="flex items-center gap-3 min-w-0 pl-2">
+              <span class="scenario-tab-num text-xs font-semibold tabular-nums transition-colors">
+                {tab.num}
+              </span>
+              <span class="text-[0.95rem] font-semibold leading-snug truncate">
+                {tab.label}
+              </span>
+            </span>
+            <span class="scenario-tab-arrow text-sm transition-transform duration-200" aria-hidden="true">
+              →
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div
+        class="scenario-glass relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-7 xl:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl lg:col-span-7 flex flex-col justify-between"
+      >
+        <div
+          class="scenario-spotlight pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 grid flex-1">
+          {scenarios.map((tab, idx) => (
+            <div
+              id={`desk-panel-${tab.id}`}
+              role="tabpanel"
+              aria-labelledby={`desk-tab-${tab.id}`}
+              tabindex={idx === 0 ? 0 : undefined}
+              hidden={idx !== 0 ? 'until-found' : undefined}
+              class="scenario-panel col-start-1 row-start-1 flex flex-col justify-between"
+            >
+              <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-[#FFC46B]/30 bg-[#FFC46B]/10 px-3 py-1 text-xs font-semibold text-[#FFC46B]">
+                  {tab.eyebrow}
+                </span>
+                <h3 class="mt-4 text-2xl font-semibold leading-snug text-white xl:text-[1.75rem]">
+                  {tab.title}
+                </h3>
+                <p class="mt-3 text-base leading-relaxed text-white/80">
+                  {tab.text}
+                </p>
+
+                <div class="mt-6 border-t border-white/10 pt-5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">
+                    Инструменты защиты
+                  </p>
+                  <ul class="mt-3 space-y-2.5 text-sm text-white/90">
+                    {tab.tools.map((tool) => (
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFC46B]" aria-hidden="true"></span>
+                        <span>{tool}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+                <a
+                  href={tab.primaryLink.href}
+                  class="btn-sheen inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-colors hover:bg-[#B22226]"
+                >
+                  {tab.primaryLink.label} →
+                </a>
+                <a
+                  href={tab.secondaryLink.href}
+                  class="text-sm font-medium text-white/80 no-underline transition-colors hover:text-[#FFC46B]"
+                >
+                  {tab.secondaryLink.label} →
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile: аккордеон -->
+    <div class="mt-7 space-y-2.5 lg:hidden" data-scenario-accordion>
+      {scenarios.map((tab, idx) => (
+        <div class="scenario-acc-item overflow-hidden rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-xl transition-colors">
+          <button
+            type="button"
+            id={`mob-acc-btn-${tab.id}`}
+            aria-expanded={idx === 0 ? 'true' : 'false'}
+            aria-controls={`mob-acc-panel-${tab.id}`}
+            class="scenario-acc-btn flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer"
+          >
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="text-xs font-semibold text-[#FFC46B] tabular-nums shrink-0">
+                {tab.num}
+              </span>
+              <span class="text-[0.95rem] font-semibold text-white leading-snug">
+                {tab.label}
+              </span>
+            </span>
+            <svg
+              class="scenario-acc-chevron h-4 w-4 shrink-0 text-white/70 transition-transform duration-200"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M5 7.5L10 12.5L15 7.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div
+            id={`mob-acc-panel-${tab.id}`}
+            role="region"
+            aria-labelledby={`mob-acc-btn-${tab.id}`}
+            hidden={idx !== 0 ? true : undefined}
+            class="border-t border-white/10 px-4 pb-4 pt-3.5"
+          >
+            <span class="inline-flex items-center rounded-full border border-[#FFC46B]/30 bg-[#FFC46B]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FFC46B]">
+              {tab.eyebrow}
+            </span>
+            <h3 class="mt-2.5 text-lg font-semibold leading-snug text-white">
+              {tab.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-white/80">
+              {tab.text}
+            </p>
+            <ul class="mt-3.5 space-y-2 text-xs text-white/85">
+              {tab.tools.map((tool) => (
+                <li class="flex items-start gap-2">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFC46B]" aria-hidden="true"></span>
+                  <span>{tool}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-4 flex flex-col gap-2.5 pt-3 border-t border-white/10">
+              <a
+                href={tab.primaryLink.href}
+                class="btn-sheen inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_10px_24px_rgba(158,27,30,0.35)] transition-colors hover:bg-[#B22226]"
+              >
+                {tab.primaryLink.label} →
+              </a>
+              <a
+                href={tab.secondaryLink.href}
+                class="inline-flex min-h-[36px] items-center justify-center text-xs font-medium text-white/80 no-underline hover:text-[#FFC46B]"
+              >
+                {tab.secondaryLink.label} →
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Neutralize global [role='tab'][aria-selected='true']::after underline so it never bleeds outside rounded-xl */
+  .scenario-tab-btn[role='tab'][aria-selected='true']::after {
+    content: none;
+    display: none;
+    border: 0;
+  }
+
+  .scenario-tab-btn .scenario-tab-accent {
+    background-color: #9e1b1e;
+    opacity: 0;
+  }
+
+  .scenario-tab-btn[aria-selected='true'] {
+    border-color: rgba(255, 196, 107, 0.48);
+    background-color: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  }
+
+  .scenario-tab-btn[aria-selected='true'] .scenario-tab-accent {
+    opacity: 1;
+  }
+
+  .scenario-tab-btn:focus-visible,
+  .scenario-acc-btn:focus-visible {
+    outline: 2px solid #ffc46b;
+    outline-offset: 2px;
+  }
+
+  .scenario-tab-btn[aria-selected='true'] .scenario-tab-num {
+    color: #ffc46b;
+  }
+
+  .scenario-tab-btn[aria-selected='true'] .scenario-tab-arrow {
+    color: #ffc46b;
+    transform: translateX(3px);
+  }
+
+  .scenario-tab-btn[aria-selected='false'] {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.035);
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .scenario-tab-btn[aria-selected='false'] .scenario-tab-num {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .scenario-tab-btn[aria-selected='false']:hover {
+    border-color: rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .scenario-tab-btn[aria-selected='false']:hover .scenario-tab-num {
+    color: #ffc46b;
+  }
+
+  .scenario-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 196, 107, 0.14),
+      transparent 65%
+    );
+  }
+
+  .scenario-glass:hover .scenario-spotlight {
+    opacity: 1;
+  }
+
+  .scenario-panel[hidden] {
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .scenario-panel:not([hidden]) {
+    position: relative;
+    z-index: 1;
+    animation: scenarioPanelIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes scenarioPanelIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scenario-acc-btn[aria-expanded='true'] .scenario-acc-chevron {
+    transform: rotate(180deg);
+    color: #ffc46b;
+  }
+
+  .scenario-acc-item:has(.scenario-acc-btn[aria-expanded='true']) {
+    border-color: rgba(255, 196, 107, 0.38);
+    background-color: rgba(255, 255, 255, 0.09);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scenario-spotlight {
+      display: none;
+    }
+    .scenario-panel:not([hidden]) {
+      animation: none;
+    }
+    .scenario-tab-btn,
+    .scenario-tab-arrow,
+    .scenario-acc-chevron {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-scenario-tabs-dark]');
+  if (root) {
+    // Desktop vertical tabs
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+    const selectTab = (selectedTab: HTMLButtonElement, moveFocus = false) => {
+      const targetId = selectedTab.dataset.tabTarget;
+      tabs.forEach((tab) => {
+        const isSelected = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        const isTarget = panel.id === targetId;
+        if (isTarget) {
+          panel.removeAttribute('hidden');
+          panel.tabIndex = 0;
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+          panel.removeAttribute('tabindex');
+        }
+      });
+      if (moveFocus) selectedTab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        selectTab(tab);
+        window.dispatchEvent(new CustomEvent('ym-goal', { detail: { goalId: 'goal_scenario_tab' } }));
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        let nextIndex = -1;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIndex = 0;
+        else if (e.key === 'End') nextIndex = tabs.length - 1;
+
+        if (nextIndex !== -1) {
+          e.preventDefault();
+          selectTab(tabs[nextIndex], true);
+        }
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        const tab = tabs.find((t) => t.dataset.tabTarget === panel.id);
+        if (tab) selectTab(tab);
+      });
+    });
+
+    // Glass spotlight
+    const glass = root.querySelector<HTMLElement>('.scenario-glass');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (glass && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+      glass.addEventListener('pointermove', (e) => {
+        const rect = glass.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        glass.style.setProperty('--spot-x', `${x}%`);
+        glass.style.setProperty('--spot-y', `${y}%`);
+      });
+    }
+
+    // Mobile accordion
+    const accBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('.scenario-acc-btn'));
+    accBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const wasExpanded = btn.getAttribute('aria-expanded') === 'true';
+        accBtns.forEach((other) => {
+          const panelId = other.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          const shouldOpen = other === btn && !wasExpanded;
+          other.setAttribute('aria-expanded', String(shouldOpen));
+          if (panel) {
+            if (shouldOpen) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', '');
+          }
+        });
+        if (!wasExpanded) {
+          window.dispatchEvent(new CustomEvent('ym-goal', { detail: { goalId: 'goal_scenario_tab' } }));
+        }
+      });
+    });
+  }
+</script>

@@ -1,0 +1,255 @@
+---
+import '../styles/global.css';
+import '../styles/dark-preview.css';
+import siteConfig from '../data/site-config.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CheckModal from '../components/CheckModal.astro';
+import CookieNotice from '../components/CookieNotice.astro';
+import SideRays from '../components/SideRays.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  robots?: string;
+  minimalChrome?: boolean;
+  isHome?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  robots = 'index, follow',
+  minimalChrome = false,
+  isHome = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="ru" class="bebrand-dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body>
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <SideRays
+        origin="top-right"
+        rayColor1="#FFC46B"
+        rayColor2="#9E1B1E"
+        intensity={1.75}
+        spread={2.4}
+        density={4.5}
+        sharpness={0.42}
+        falloff={1.7}
+        glow={0.95}
+        dust={0.35}
+        opacity={0.82}
+        blend={0.85}
+      />
+    </div>
+
+    <a
+      href="#main-content"
+      class="visually-hidden focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#9E1B1E] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Перейти к основному содержанию
+    </a>
+
+    {!minimalChrome && <Header currentPath={isHome ? '/' : canonicalPath} />}
+
+    <main id="main-content" class="relative z-10">
+      <slot />
+    </main>
+
+    {!minimalChrome && <Footer />}
+    <CheckModal />
+    <CookieNotice />
+
+    <script>
+      // Global Yandex Metrika goal dispatcher
+      const reachGoal = (goalId: string) => {
+        if (!goalId) return;
+        const w = window as unknown as { ym?: (...args: unknown[]) => void; YM_COUNTER_ID?: number };
+        if (typeof w.ym === 'function' && w.YM_COUNTER_ID) {
+          w.ym(w.YM_COUNTER_ID, 'reachGoal', goalId);
+        }
+      };
+
+      window.addEventListener('ym-goal', ((e: CustomEvent) => {
+        if (e.detail?.goalId) reachGoal(e.detail.goalId);
+      }) as EventListener);
+
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement | null)?.closest('[data-ym-goal]') as HTMLElement | null;
+        if (el?.dataset.ymGoal) {
+          reachGoal(el.dataset.ymGoal);
+        }
+      });
+
+      // Accessible form validation + ARIA sync + AJAX submit
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.className = 'visually-hidden';
+      document.body.append(announcer);
+      let announceTimer: number | undefined;
+
+      const linkError = (el: HTMLElement, shown: boolean) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const syncFieldAria = (el: EventTarget | null, announce = false) => {
+        if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)) return;
+        if (el.name === 'website_hp') return;
+
+        const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+        if (!supportsUserInvalid && el.dataset.touched === 'true') {
+          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+          el.classList.toggle('user-valid-fallback', el.validity.valid);
+        }
+
+        const nowInvalid = supportsUserInvalid ? el.matches(':user-invalid') : !el.validity.valid && el.dataset.touched === 'true';
+
+        if (nowInvalid) {
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          if (announce && el.dataset.error) {
+            const errEl = document.getElementById(el.dataset.error);
+            if (errEl) {
+              clearTimeout(announceTimer);
+              announcer.textContent = '';
+              announceTimer = window.setTimeout(() => {
+                announcer.textContent = errEl.textContent?.trim() || '';
+              }, 350);
+            }
+          }
+        } else {
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+        }
+      };
+
+      document.querySelectorAll<HTMLFormElement>('[data-lead-form]').forEach((form) => {
+        form.querySelectorAll('input, textarea, select').forEach((field) => {
+          if (field instanceof HTMLElement && field.getAttribute('name') !== 'website_hp') {
+            field.setAttribute('aria-invalid', 'false');
+          }
+        });
+
+        form.addEventListener('blur', (e) => {
+          const t = e.target as HTMLElement | null;
+          if (t && 'dataset' in t) t.dataset.touched = 'true';
+          syncFieldAria(e.target, true);
+        }, true);
+
+        form.addEventListener('input', (e) => syncFieldAria(e.target, false));
+        form.addEventListener('change', (e) => syncFieldAria(e.target, true));
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const action = form.getAttribute('action') || '';
+          const ready = (form.dataset.submissionReady === 'true' || form.dataset.leadReady === 'true') && action && !action.startsWith('#');
+          if (!ready) {
+            const notice = form.querySelector<HTMLElement>('[data-form-unavailable]');
+            if (notice) notice.hidden = false;
+            return;
+          }
+
+          const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>('input, textarea, select'))
+            .filter((el) => el.name !== 'website_hp');
+          let firstInvalid: HTMLElement | null = null;
+          for (const control of controls) {
+            control.dataset.touched = 'true';
+            if (!control.checkValidity()) {
+              control.classList.add('user-invalid-fallback');
+              control.setAttribute('aria-invalid', 'true');
+              linkError(control, true);
+              if (!firstInvalid) firstInvalid = control;
+            } else {
+              control.classList.remove('user-invalid-fallback');
+              control.setAttribute('aria-invalid', 'false');
+              linkError(control, false);
+            }
+          }
+
+          if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+          }
+
+          const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+
+          let ok = false;
+          try {
+            const res = await fetch(action, { method: 'POST', body: new FormData(form) });
+            ok = res.ok;
+          } catch {
+            ok = false;
+          }
+          if (submitBtn) submitBtn.disabled = false;
+
+          if (ok) {
+            form.querySelector<HTMLElement>('[data-submit-error]')?.remove();
+            const goalId = form.dataset.goalId || '';
+            reachGoal(goalId);
+            const successBox = form.querySelector<HTMLElement>('[data-form-success]');
+            if (successBox) successBox.hidden = false;
+            form.reset();
+            controls.forEach((c) => {
+              delete c.dataset.touched;
+              c.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+              c.setAttribute('aria-invalid', 'false');
+              linkError(c, false);
+            });
+          } else {
+            let errorBox = form.querySelector<HTMLElement>('[data-submit-error]');
+            if (!errorBox) {
+              errorBox = document.createElement('p');
+              errorBox.dataset.submitError = 'true';
+              errorBox.setAttribute('role', 'alert');
+              errorBox.className = 'mt-3 rounded-lg border border-[#9E1B1E]/50 bg-[#9E1B1E]/15 p-3 text-sm text-white';
+              form.append(errorBox);
+            }
+            errorBox.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или свяжитесь с нами по телефону или в Telegram.';
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

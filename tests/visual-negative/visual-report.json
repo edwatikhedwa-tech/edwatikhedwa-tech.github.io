@@ -1,0 +1,314 @@
+{
+  "status": "fail",
+  "tolerance": 0.002,
+  "results": [
+    {
+      "file": "dogovory-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3681280,
+      "ratio": 0.0
+    },
+    {
+      "file": "dogovory-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 4141440,
+      "ratio": 0.0
+    },
+    {
+      "file": "dogovory-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2068170,
+      "ratio": 0.0
+    },
+    {
+      "file": "dogovory-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2947584,
+      "ratio": 0.0
+    },
+    {
+      "file": "home-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 7969280,
+      "ratio": 0.0
+    },
+    {
+      "file": "home-1440.png",
+      "status": "fail",
+      "changed_pixels": 4958876,
+      "total_pixels": 8965440,
+      "ratio": 0.5531101652568083
+    },
+    {
+      "file": "home-390.png",
+      "status": "pass",
+      "changed_pixels": 32,
+      "total_pixels": 4765410,
+      "ratio": 6.715057046508065e-06
+    },
+    {
+      "file": "home-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 7032576,
+      "ratio": 0.0
+    },
+    {
+      "file": "kontakty-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2737920,
+      "ratio": 0.0
+    },
+    {
+      "file": "kontakty-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3080160,
+      "ratio": 0.0
+    },
+    {
+      "file": "kontakty-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1472250,
+      "ratio": 0.0
+    },
+    {
+      "file": "kontakty-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2363904,
+      "ratio": 0.0
+    },
+    {
+      "file": "kviz-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1152000,
+      "ratio": 0.0
+    },
+    {
+      "file": "kviz-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1296000,
+      "ratio": 0.0
+    },
+    {
+      "file": "kviz-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 411840,
+      "ratio": 0.0
+    },
+    {
+      "file": "kviz-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 691200,
+      "ratio": 0.0
+    },
+    {
+      "file": "o-kompanii-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3101440,
+      "ratio": 0.0
+    },
+    {
+      "file": "o-kompanii-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3489120,
+      "ratio": 0.0
+    },
+    {
+      "file": "o-kompanii-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1533480,
+      "ratio": 0.0
+    },
+    {
+      "file": "o-kompanii-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2061312,
+      "ratio": 0.0
+    },
+    {
+      "file": "patentovanie-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3461120,
+      "ratio": 0.0
+    },
+    {
+      "file": "patentovanie-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3893760,
+      "ratio": 0.0
+    },
+    {
+      "file": "patentovanie-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1882530,
+      "ratio": 0.0
+    },
+    {
+      "file": "patentovanie-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2614272,
+      "ratio": 0.0
+    },
+    {
+      "file": "privacy-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1888000,
+      "ratio": 0.0
+    },
+    {
+      "file": "privacy-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2124000,
+      "ratio": 0.0
+    },
+    {
+      "file": "privacy-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1093170,
+      "ratio": 0.0
+    },
+    {
+      "file": "privacy-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1340928,
+      "ratio": 0.0
+    },
+    {
+      "file": "programmy-evm-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3353600,
+      "ratio": 0.0
+    },
+    {
+      "file": "programmy-evm-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3772800,
+      "ratio": 0.0
+    },
+    {
+      "file": "programmy-evm-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 1813500,
+      "ratio": 0.0
+    },
+    {
+      "file": "programmy-evm-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2511360,
+      "ratio": 0.0
+    },
+    {
+      "file": "tovarnye-znaki-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 4313600,
+      "ratio": 0.0
+    },
+    {
+      "file": "tovarnye-znaki-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 4852800,
+      "ratio": 0.0
+    },
+    {
+      "file": "tovarnye-znaki-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2453880,
+      "ratio": 0.0
+    },
+    {
+      "file": "tovarnye-znaki-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3388416,
+      "ratio": 0.0
+    },
+    {
+      "file": "tseny-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3953920,
+      "ratio": 0.0
+    },
+    {
+      "file": "tseny-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 4448160,
+      "ratio": 0.0
+    },
+    {
+      "file": "tseny-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2251080,
+      "ratio": 0.0
+    },
+    {
+      "file": "tseny-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3103488,
+      "ratio": 0.0
+    },
+    {
+      "file": "zashchita-1280.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 4053760,
+      "ratio": 0.0
+    },
+    {
+      "file": "zashchita-1440.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 4560480,
+      "ratio": 0.0
+    },
+    {
+      "file": "zashchita-390.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 2308020,
+      "ratio": 0.0
+    },
+    {
+      "file": "zashchita-768.png",
+      "status": "pass",
+      "changed_pixels": 0,
+      "total_pixels": 3050496,
+      "ratio": 0.0
+    }
+  ]
+}

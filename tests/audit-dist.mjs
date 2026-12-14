@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const dist = 'D:/Project/bebrand-spb/dist';
+const dist = 'dist';
 const forbidden = [
   'ТРЕБУЕТ ПОДТВЕРЖДЕНИЯ',
   '[DOMAIN]',

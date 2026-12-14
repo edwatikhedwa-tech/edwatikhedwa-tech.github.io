@@ -1,0 +1,110 @@
+---
+import BaseLayoutDark from '../../../layouts/BaseLayoutDark.astro';
+import PageHero from '../../../components/PageHero.astro';
+import FaqAccordion, { type FaqItem } from '../../../components/FaqAccordion.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import siteConfig from '../../../data/site-config.json';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Возвращаются ли госпошлины, если Роспатент откажет в регистрации?',
+    answer:
+      'Нет. Роспатент взимает пошлины за рассмотрение заявки и проведение экспертизы, поэтому при отказе бюджетные средства не возвращаются. Предварительная проверка до подачи защищает именно этот бюджет.',
+  },
+  {
+    question: 'Почему на некоторых сайтах до сих пор обещают скидку 30% на пошлины?',
+    answer:
+      'Это устаревшая информация: 30-процентная льгота при электронной подаче отменена с 5 октября 2024 года Постановлением Правительства РФ от 18.09.2024 № 1278.',
+  },
+  {
+    question: 'Кому положены льготы по пошлинам в 2026 году?',
+    answer:
+      'Субъекты малого предпринимательства (выписка из реестра МСП ФНС) платят 35% базовой ставки по основным патентным действиям (−65%), а единственные авторы — 25% (−75%). На товарные знаки льготы малого бизнеса не распространяются.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteConfig.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Условия и пошлины', item: `${siteConfig.siteUrl}/tseny-i-poshliny/` },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
+
+const factors = [
+  {
+    title: '1. Количество классов МКТУ и позиций',
+    desc: 'По ПП РФ № 1459 государственная пошлина напрямую зависит от числа классов и количества товаров/услуг (свыше 10 позиций в классе идёт доплата). Мы подбираем перечень так, чтобы защитить бизнес без раздувания классов.',
+  },
+  {
+    title: '2. Этапность оплаты госпошлин',
+    desc: 'Государственные пошлины за товарный знак платятся в бюджет в два этапа: первая часть при подаче заявки, вторая — только через 6–9 месяцев после положительного решения экспертизы.',
+  },
+  {
+    title: '3. Статус заявителя и льготы МСП',
+    desc: 'Для патентования изобретений, полезных моделей и промышленных образцов оформляем законные льготы по пошлинам: −65% для малого бизнеса из реестра ФНС и −75% для единственного автора.',
+  },
+  {
+    title: '4. Срок рассмотрения (стандарт или ускоренно)',
+    desc: 'Стандартная регистрация товарного знака занимает 6–9 месяцев. Если свидетельство нужно срочно (например, под запуск на маркетплейсах или франшизу), доступна ускоренная процедура за 2–3 месяца.',
+  },
+];
+---
+
+<BaseLayoutDark
+  title="Условия работы и расчёт пошлин Роспатента 2026 | BeBrand СПб"
+  description="Как формируется бюджет регистрации товарного знака и патента в 2026 году: подбор классов МКТУ без переплаты, льготы МСП −65%, этапность госпошлин."
+  canonicalPath="/tseny-i-poshliny/"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    breadcrumbLabel="Условия и пошлины"
+    title="Как формируются условия и пошлины Роспатента в 2026 году"
+    lead="Итоговый бюджет зависит от вашей задачи, числа классов МКТУ и статуса компании. Мы проверяем бренд бесплатно и называем точные условия до подписания договора."
+    ctaLabel="Получить расчёт под задачу"
+    direction="Товарный знак"
+  />
+
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="grid divide-y divide-[#D6DAE2] border border-[#D6DAE2] bg-white md:grid-cols-2 md:divide-y-0">
+      {factors.map((item, idx) => (
+        <article class:list={[
+          'p-6 sm:p-8',
+          idx >= 2 ? 'md:border-t md:border-[#D6DAE2]' : '',
+          idx % 2 === 1 ? 'md:border-l md:border-[#D6DAE2]' : '',
+        ]}>
+          <h2 class="text-lg font-bold text-[#121519]">{item.title}</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-[#4E5560]">{item.desc}</p>
+        </article>
+      ))}
+    </section>
+
+    <div class="mt-12">
+      <FaqAccordion items={faqItems} />
+    </div>
+
+    <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
+      <LeadForm
+        formId="prices-lead-form"
+        goalId="goal_form_main_submit"
+        title="Запросить индивидуальный расчёт"
+        subtitle="Укажите задачу — подберём классы МКТУ, проверим доступность льгот и назовём точные условия работы."
+        showDirectionSelector={true}
+        submitLabel="Получить расчёт"
+      />
+    </section>
+  </div>
+</BaseLayoutDark>

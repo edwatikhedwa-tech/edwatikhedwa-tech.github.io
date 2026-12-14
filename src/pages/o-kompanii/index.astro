@@ -1,5 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayoutDark from '../../layouts/BaseLayoutDark.astro';
 import PageHero from '../../components/PageHero.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
 import LeadForm from '../../components/LeadForm.astro';
@@ -7,19 +7,19 @@ import siteConfig from '../../data/site-config.json';
 
 const faqItems: FaqItem[] = [
   {
-    question: 'Как строится работа с клиентами из Санкт-Петербурга и СЗФО?',
+    question: 'Какие задачи можно обсудить?',
     answer:
-      'Вся переписка с Роспатентом ведётся электронно. Вы можете встретиться с нами очно в Санкт-Петербурге либо работать полностью дистанционно с обменом документами через ЭДО.',
+      'Вопросы о товарных знаках, разработках, программах, договорах и спорах. Кратко опишите, что произошло и какого результата вы ожидаете.',
   },
   {
-    question: 'Как проверить квалификацию патентных поверенных?',
+    question: 'С чего начинается работа?',
     answer:
-      'Квалификация каждого профильного патентного поверенного РФ подтверждается по фамилии и специализации в официальном Реестре патентных поверенных на сайте Роспатента.',
+      'Начните с краткого описания задачи и доступных материалов.',
   },
   {
-    question: 'Обеспечивается ли конфиденциальность до передачи материалов?',
+    question: 'Как передать конфиденциальные документы?',
     answer:
-      'Да. До передачи чертежей, описаний технологий или коммерческой информации мы подписываем соглашение о конфиденциальности (NDA).',
+      'Сначала уточните способ и условия передачи. Не отправляйте чувствительные материалы через форму сайта.',
   },
 ];
 
@@ -45,17 +45,17 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout
-  title="О компании BeBrand в Санкт-Петербурге — практика защиты ИС"
-  description="BeBrand в Санкт-Петербурге: защита товарных знаков и патентов, договоры с ИП Тихомировым Эдуардом Юрьевичем, дистанционный формат работы."
+<BaseLayoutDark
+  title="О компании BeBrand в Санкт-Петербурге"
+  description="Направления работы BeBrand: товарные знаки, разработки, программы, договоры и споры. Обсудите задачу и согласуйте объём услуги до начала работы."
   canonicalPath="/o-kompanii/"
   jsonLd={jsonLd}
 >
   <PageHero
     breadcrumbLabel="О компании"
-    title="Патентное бюро BeBrand в Санкт-Петербурге"
-    lead="Федеральная сеть BeBrand объединяет более 30 000 клиентов по всей России. Помогаем бизнесу Северо-Запада регистрировать бренды, патентовать разработки и защищать права в судах."
-    ctaLabel="Записаться на консультацию"
+    title="BeBrand: интеллектуальная собственность для бизнеса"
+    lead="Разбираем задачи, связанные с товарными знаками, разработками, программами и договорами. Условия и объём работы обсуждаются отдельно."
+    ctaLabel="Обсудить задачу"
     direction="Товарный знак"
   />
 
@@ -63,28 +63,27 @@ const jsonLd = {
     <section class="grid divide-y divide-[#D6DAE2] border border-[#D6DAE2] bg-white md:grid-cols-2 md:divide-y-0 md:divide-x">
 
       <article class="p-6 sm:p-8">
-        <p class="font-display text-3xl font-semibold text-[#121519]">Работаем дистанционно</p>
-        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-[#4E5560]">BeBrand в Санкт-Петербурге</p>
+        <p class="font-display text-3xl font-semibold text-[#121519]">Интеллектуальная собственность</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Задачи для бизнеса</p>
         <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
-          Консультации и сопровождение доступны дистанционно — личный визит не требуется.
+          Товарные знаки, разработки, программы, договоры и споры — начните с описания своей ситуации.
         </p>
       </article>
 
       <article class="p-6 sm:p-8">
-        <p class="font-display text-3xl font-semibold text-[#121519]">IT-контроль сроков</p>
-        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Электронный документооборот</p>
+        <p class="font-display text-3xl font-semibold text-[#121519]">Сначала задача</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Понятные условия</p>
         <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
-          Собственная система делопроизводства автоматически отслеживает процессуальные сроки и уведомления Роспатента.
+          До начала работы уточните перечень действий, сроки и стоимость; возможные госпошлины обсуждаются отдельно.
         </p>
       </article>
     </section>
 
     <section class="mt-8 grid border border-[#D6DAE2] bg-white md:grid-cols-2">
       <div class="p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-[#121519]">Стандарты работы и конфиденциальность</h2>
+        <h2 class="text-xl font-bold text-[#121519]">Перед началом работы</h2>
         <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
-          Работа опирается на три принципа: честная предварительная оценка рисков (не подаём заведомо отказные заявки),
-          фиксация условий в договоре до старта работ и строгий режим конфиденциальности (NDA) для технологических и корпоративных проектов.
+          Обсудите задачу, состав услуги, сроки и стоимость. Возможные государственные пошлины указываются отдельно.
         </p>
       </div>
       <div class="border-t border-[#D6DAE2] p-6 sm:p-8 md:border-t-0 md:border-l">
@@ -109,10 +108,10 @@ const jsonLd = {
       <LeadForm
         formId="about-lead-form"
         goalId="goal_form_contacts_submit"
-        title="Получить консультацию дистанционно"
+        title="Обсудить задачу"
         showMeetingFormat={false}
         submitLabel="Отправить запрос"
       />
     </section>
   </div>
-</BaseLayout>
+</BaseLayoutDark>

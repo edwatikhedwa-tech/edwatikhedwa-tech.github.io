@@ -1,0 +1,489 @@
+{
+  "status": "fail",
+  "tolerance": 0.002,
+  "results": [
+    {
+      "file": "dogovory-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        2876
+      ],
+      "actual": [
+        1280,
+        2803
+      ]
+    },
+    {
+      "file": "dogovory-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        2876
+      ],
+      "actual": [
+        1440,
+        2803
+      ]
+    },
+    {
+      "file": "dogovory-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        5303
+      ],
+      "actual": [
+        390,
+        4606
+      ]
+    },
+    {
+      "file": "dogovory-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        3838
+      ],
+      "actual": [
+        768,
+        3236
+      ]
+    },
+    {
+      "file": "home-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        6226
+      ],
+      "actual": [
+        1280,
+        5575
+      ]
+    },
+    {
+      "file": "home-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        6226
+      ],
+      "actual": [
+        1440,
+        5575
+      ]
+    },
+    {
+      "file": "home-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        12219
+      ],
+      "actual": [
+        390,
+        10312
+      ]
+    },
+    {
+      "file": "home-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        9157
+      ],
+      "actual": [
+        768,
+        8293
+      ]
+    },
+    {
+      "file": "kontakty-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        2139
+      ],
+      "actual": [
+        1280,
+        2203
+      ]
+    },
+    {
+      "file": "kontakty-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        2139
+      ],
+      "actual": [
+        1440,
+        2203
+      ]
+    },
+    {
+      "file": "kontakty-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        3775
+      ],
+      "actual": [
+        390,
+        3818
+      ]
+    },
+    {
+      "file": "kontakty-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        3078
+      ],
+      "actual": [
+        768,
+        3142
+      ]
+    },
+    {
+      "file": "kviz-1280.png",
+      "status": "fail",
+      "changed_pixels": 144680,
+      "total_pixels": 1152000,
+      "ratio": 0.1255902777777778
+    },
+    {
+      "file": "kviz-1440.png",
+      "status": "fail",
+      "changed_pixels": 144696,
+      "total_pixels": 1296000,
+      "ratio": 0.11164814814814815
+    },
+    {
+      "file": "kviz-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        1056
+      ],
+      "actual": [
+        390,
+        927
+      ]
+    },
+    {
+      "file": "kviz-768.png",
+      "status": "fail",
+      "changed_pixels": 233044,
+      "total_pixels": 691200,
+      "ratio": 0.3371585648148148
+    },
+    {
+      "file": "o-kompanii-1280.png",
+      "status": "fail",
+      "changed_pixels": 106438,
+      "total_pixels": 3101440,
+      "ratio": 0.0343188970284771
+    },
+    {
+      "file": "o-kompanii-1440.png",
+      "status": "fail",
+      "changed_pixels": 106479,
+      "total_pixels": 3489120,
+      "ratio": 0.030517437061494016
+    },
+    {
+      "file": "o-kompanii-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        3932
+      ],
+      "actual": [
+        390,
+        3720
+      ]
+    },
+    {
+      "file": "o-kompanii-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        2684
+      ],
+      "actual": [
+        768,
+        2737
+      ]
+    },
+    {
+      "file": "patentovanie-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        2704
+      ],
+      "actual": [
+        1280,
+        2635
+      ]
+    },
+    {
+      "file": "patentovanie-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        2704
+      ],
+      "actual": [
+        1440,
+        2635
+      ]
+    },
+    {
+      "file": "patentovanie-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        4827
+      ],
+      "actual": [
+        390,
+        4304
+      ]
+    },
+    {
+      "file": "patentovanie-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        3404
+      ],
+      "actual": [
+        768,
+        3078
+      ]
+    },
+    {
+      "file": "privacy-1280.png",
+      "status": "fail",
+      "changed_pixels": 8340,
+      "total_pixels": 1888000,
+      "ratio": 0.004417372881355932
+    },
+    {
+      "file": "privacy-1440.png",
+      "status": "fail",
+      "changed_pixels": 8340,
+      "total_pixels": 2124000,
+      "ratio": 0.003926553672316384
+    },
+    {
+      "file": "privacy-390.png",
+      "status": "fail",
+      "changed_pixels": 6264,
+      "total_pixels": 1093170,
+      "ratio": 0.005730124317352287
+    },
+    {
+      "file": "privacy-768.png",
+      "status": "fail",
+      "changed_pixels": 7045,
+      "total_pixels": 1340928,
+      "ratio": 0.005253824217258496
+    },
+    {
+      "file": "programmy-evm-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        2620
+      ],
+      "actual": [
+        1280,
+        2527
+      ]
+    },
+    {
+      "file": "programmy-evm-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        2620
+      ],
+      "actual": [
+        1440,
+        2527
+      ]
+    },
+    {
+      "file": "programmy-evm-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        4650
+      ],
+      "actual": [
+        390,
+        4134
+      ]
+    },
+    {
+      "file": "programmy-evm-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        3270
+      ],
+      "actual": [
+        768,
+        3022
+      ]
+    },
+    {
+      "file": "tovarnye-znaki-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        3370
+      ],
+      "actual": [
+        1280,
+        3239
+      ]
+    },
+    {
+      "file": "tovarnye-znaki-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        3370
+      ],
+      "actual": [
+        1440,
+        3239
+      ]
+    },
+    {
+      "file": "tovarnye-znaki-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        6292
+      ],
+      "actual": [
+        390,
+        5359
+      ]
+    },
+    {
+      "file": "tovarnye-znaki-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        4412
+      ],
+      "actual": [
+        768,
+        3798
+      ]
+    },
+    {
+      "file": "tseny-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        3089
+      ],
+      "actual": [
+        1280,
+        2994
+      ]
+    },
+    {
+      "file": "tseny-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        3089
+      ],
+      "actual": [
+        1440,
+        2994
+      ]
+    },
+    {
+      "file": "tseny-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        5772
+      ],
+      "actual": [
+        390,
+        5359
+      ]
+    },
+    {
+      "file": "tseny-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        4041
+      ],
+      "actual": [
+        768,
+        3776
+      ]
+    },
+    {
+      "file": "zashchita-1280.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1280,
+        3167
+      ],
+      "actual": [
+        1280,
+        2935
+      ]
+    },
+    {
+      "file": "zashchita-1440.png",
+      "status": "size-mismatch",
+      "baseline": [
+        1440,
+        3167
+      ],
+      "actual": [
+        1440,
+        2935
+      ]
+    },
+    {
+      "file": "zashchita-390.png",
+      "status": "size-mismatch",
+      "baseline": [
+        390,
+        5918
+      ],
+      "actual": [
+        390,
+        5129
+      ]
+    },
+    {
+      "file": "zashchita-768.png",
+      "status": "size-mismatch",
+      "baseline": [
+        768,
+        3972
+      ],
+      "actual": [
+        768,
+        3639
+      ]
+    }
+  ]
+}

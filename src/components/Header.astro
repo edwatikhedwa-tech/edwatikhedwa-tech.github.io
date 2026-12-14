@@ -14,27 +14,27 @@ const services = [
   {
     href: '/tovarnye-znaki/',
     title: 'Товарные знаки',
-    desc: 'Проверка ФИПС, МКТУ, стандартная, ускоренная и международная регистрация',
+    desc: 'Названия, подготовка заявки и сопровождение регистрации',
   },
   {
     href: '/patentovanie/',
     title: 'Патентование',
-    desc: 'Изобретения, полезные модели, промышленные образцы, льготы МСП −65%',
+    desc: 'Технические решения и внешний вид изделий',
   },
   {
     href: '/programmy-evm-i-reestr-po/',
     title: 'Программы ЭВМ и Реестр ПО',
-    desc: 'Регистрация в Роспатенте (5 000 ₽) и включение в Реестр Минцифры',
+    desc: 'Программы, базы данных и документы для реестра ПО',
   },
   {
     href: '/dogovory-i-franshiza/',
     title: 'Договоры и франшиза',
-    desc: 'Концессия, лицензии, отчуждение прав в ФИПС, авторские договоры',
+    desc: 'Права, договоры, лицензии и франшизы',
   },
   {
     href: '/zashchita-i-spory/',
     title: 'Защита и споры',
-    desc: 'WB/Ozon по 289-ФЗ, предотказы, ППС, ФАС, арбитраж и СИП',
+    desc: 'Претензии, отказы и ситуации на маркетплейсах',
   },
 ];
 ---
@@ -136,7 +136,7 @@ const services = [
         >
           {primaryPhone?.display}
         </a>
-        <span class="block text-[11px] text-[var(--header-muted)]">Работаем дистанционно</span>
+        <span class="block text-[11px] text-[var(--header-muted)]">Телефон для связи</span>
       </div>}
       {!isHome && <button
         type="button"
@@ -182,7 +182,7 @@ const services = [
         <a href={`tel:${primaryPhone?.href}`} data-ym-goal="goal_click_phone" class="block text-base font-semibold text-[var(--header-accent)] no-underline tabular-nums">
           {primaryPhone?.display}
         </a>
-        <span class="mt-0.5 block text-xs text-[var(--header-muted)]">Работаем дистанционно</span>
+        <span class="mt-0.5 block text-xs text-[var(--header-muted)]">Телефон для связи</span>
       </div>}
     </div>
   </div>
@@ -239,11 +239,24 @@ const services = [
 <script>
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const mobilePanel = document.getElementById('mobile-nav-panel');
+
   if (toggleBtn && mobilePanel) {
+    const setMenuOpen = (open) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      toggleBtn.setAttribute('aria-label', open ? 'Закрыть меню навигации' : 'Открыть меню навигации');
+      mobilePanel.hidden = !open;
+    };
+
     toggleBtn.addEventListener('click', () => {
       const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-      toggleBtn.setAttribute('aria-expanded', String(!expanded));
-      mobilePanel.hidden = expanded;
+      setMenuOpen(!expanded);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
     });
   }
 </script>

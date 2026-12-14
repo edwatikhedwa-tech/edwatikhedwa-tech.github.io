@@ -1,0 +1,708 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SideRays from '../components/SideRays.astro';
+const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
+const primaryPhone = siteConfig.contacts.phones[0];
+import ScenarioTabs from '../components/ScenarioTabs.astro';
+import FaqAccordion, { type FaqItem } from '../components/FaqAccordion.astro';
+import LeadForm from '../components/LeadForm.astro';
+import YandexMapLazy from '../components/YandexMapLazy.astro';
+import siteConfig from '../data/site-config.json';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Нужно ли переводить вывеску и сайт на русский язык по закону 168-ФЗ, если зарегистрировать товарный знак?',
+    answer:
+      'Зарегистрированный товарный знак переводить не требуется: ст. 10.1 Закона о защите прав потребителей прямо исключает зарегистрированные обозначения и знаки обслуживания из требований об обязательном переводе. Однако сопутствующая потребительская информация (режим работы, навигация, ценники) должна оформляться на русском языке. Бюро помогает проверить статус обозначений и исключить претензии надзорных органов.',
+  },
+  {
+    question: 'Могут ли физические лица и самозанятые зарегистрировать товарный знак?',
+    answer:
+      'Да. Физические лица и самозанятые граждане вправе регистрировать и владеть товарными знаками наравне с ИП и компаниями. Оформлять отдельное юридическое лицо для подачи заявки не требуется.',
+  },
+  {
+    question: 'Почему госпошлины на товарный знак у разных компаний сильно отличаются?',
+    answer:
+      'Размер пошлин зависит от числа классов МКТУ и количества позиций: по Постановлению Правительства РФ № 1459 за каждую позицию сверх 10 в одном классе предусмотрена дополнительная пошлина. Мы заранее формируем выверенный перечень товаров и услуг, чтобы заявитель не переплачивал за лишние позиции в Роспатент.',
+  },
+  {
+    question: 'Защищает ли уже зарегистрированное название ООО или домен от претензий правообладателя?',
+    answer:
+      'Нет, регистрация домена или создание ООО не дают автоматического права на бренд. Если другое лицо зарегистрирует тождественный или сходный товарный знак в Роспатенте, оно сможет законно потребовать прекращения использования обозначения на вывеске, сайте и маркетплейсах, а также взыскания компенсации по ст. 1515 ГК РФ.',
+  },
+  {
+    question: 'С кем заключается договор и можно ли работать дистанционно?',
+    answer:
+      'Договоры с клиентами заключаются с ИП Тихомировым Эдуардом Юрьевичем. Работу по проекту можно вести дистанционно.',
+  },
+  {
+    question: 'Обеспечивается ли конфиденциальность до подачи патентной заявки?',
+    answer:
+      'Да. До передачи описаний, чертежей или исходных кодов оформляется соглашение о конфиденциальности (NDA), гарантирующее защиту коммерческой тайны и авторских наработок.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'LegalService',
+      name: siteConfig.fullBrandTitle,
+      url: `${siteConfig.siteUrl}/`,
+      logo: `${siteConfig.siteUrl}/favicon.svg`,
+      telephone: siteConfig.contacts.phones[0].href,
+      email: siteConfig.contacts.email,
+      areaServed: [
+        { '@type': 'City', name: 'Санкт-Петербург' },
+        { '@type': 'AdministrativeArea', name: 'Ленинградская область' },
+      ],
+      priceRange: '₽₽',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+
+const servicesCatalog = [
+  {
+    name: 'Товарные знаки',
+    desc: 'Проверка по базам ФИПС, подбор и оптимизация МКТУ (экономия на пошлинах по ПП № 1459), стандартная и ускоренная регистрация, международная охрана, продление.',
+    term: '6–9 мес. (стандарт) / 2–3 мес. (ускоренно)',
+    price: 'Расчёт после проверки',
+    href: '/tovarnye-znaki/',
+  },
+  {
+    name: 'Патентование',
+    desc: 'Изобретения (технологии, составы, способы), полезные модели (устройства), промышленные образцы (дизайн изделия, упаковка, интерфейс), патентный поиск и чистота.',
+    term: 'Зависит от объекта патентования',
+    price: 'Расчёт после проверки',
+    href: '/patentovanie/',
+  },
+  {
+    name: 'Программы ЭВМ и Реестр ПО',
+    desc: 'Госрегистрация программ для ЭВМ и баз данных в Роспатенте; подготовка юридического и технического пакета для Единого реестра российского ПО Минцифры.',
+    term: '2–6 мес. (Роспатент)',
+    price: 'Расчёт после проверки',
+    href: '/programmy-evm-i-reestr-po/',
+  },
+  {
+    name: 'Договоры, франшиза и авторское право',
+    desc: 'Разработка и регистрация в Роспатенте договоров коммерческой концессии, лицензионных договоров и договоров отчуждения прав; авторские договоры и депонирование.',
+    term: '~2 мес. (регистрация в ФИПС)',
+    price: 'Расчёт после проверки',
+    href: '/dogovory-i-franshiza/',
+  },
+  {
+    name: 'Защита прав, споры и суды',
+    desc: 'Преодоление предварительных отказов Роспатента, снятие контрафакта на WB/Ozon, претензии, ФАС, ППС, Суд по интеллектуальным правам, аннулирование ТЗ.',
+    term: 'Досудебная претензия — 30 дней по закону',
+    price: 'Индивидуально по делу',
+    href: '/zashchita-i-spory/',
+  },
+  {
+    name: 'Нейминг и доработка знака',
+    desc: 'Создание патентоспособных названий и логотипов, доработка обозначения при выявлении сходных знаков в Роспатенте.',
+    term: 'По ТЗ',
+    price: 'По запросу',
+    href: '#lead-form-section',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Диагностика задачи и проверка обозначения',
+    term: '1–2 рабочих дня',
+    desc: 'Проверяем название и логотип по зарегистрированным знакам и поданным заявкам в базах ФИПС, оцениваем основания отказа по ст. 1483 ГК РФ и подбираем классы МКТУ без лишних доплат.',
+    doc: 'Письменное заключение о рисках и рекомендации по доработке (при наличии препятствий).',
+  },
+  {
+    num: '02',
+    title: 'Договор, фиксация условий и подача заявки',
+    term: 'до 5 рабочих дней',
+    desc: 'Фиксируем в договоре объём работ, условия и конфиденциальность, готовим квитанции на 1-ю часть госпошлины и подаём заявку в Роспатент электронно.',
+    doc: 'Уведомление о поступлении заявки (Форма 940) с закреплённой датой приоритета.',
+  },
+  {
+    num: '03',
+    title: 'Формальная экспертиза и экспертиза по существу',
+    term: '1–3 мес. и 6–9 мес. (либо 2–3 мес. суммарно при ускорении)',
+    desc: 'Сопровождаем делопроизводство, готовим правовые ответы на запросы и предварительные уведомления ФИПС, контролируем процессуальные сроки.',
+    doc: 'Уведомления о стадиях и Решение о государственной регистрации.',
+  },
+  {
+    num: '04',
+    title: 'Оплата финальной пошлины и получение свидетельства',
+    term: 'до 2 месяцев после оплаты',
+    desc: 'Формируем платёж на 2-ю часть госпошлины и контролируем внесение записи в Государственный реестр Роспатента.',
+    doc: 'Официальное свидетельство о регистрации (электронное с усиленной подписью Роспатента и по желанию бумажный оригинал) и комплект закрывающих документов.',
+  },
+];
+---
+
+<BaseLayout
+  title="Патентное бюро BeBrand в СПб — товарные знаки, патенты, защита ИС"
+  description="Офис федеральной сети BeBrand в Санкт-Петербурге: регистрация товарных знаков, патенты, Реестр ПО, договоры франшизы и защита в суде. Расчёт пошлин 2026."
+  canonicalPath="/home-v2/"
+  robots="noindex, nofollow"
+  jsonLd={jsonLd}
+>
+  <!-- Прототип Блока 1: Hero (Dark Stage + SideRays + Форма бесплатной проверки названия) -->
+  <section class="relative overflow-hidden border-b border-white/10 bg-[#0E1117] pt-22 pb-12 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-16 text-white">
+    <SideRays
+      rayColor1="#FFC46B"
+      rayColor2="#C83236"
+      origin="top-right"
+      speed={3.6}
+      intensity={2.2}
+      spread={2.1}
+      density={5.5}
+      sharpness={0.55}
+      glow={1.15}
+      dust={0.35}
+      followMouse={true}
+      mouseInfluence={0.65}
+      blend={0.85}
+      class="pointer-events-none opacity-90"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1117]/92 via-[#0E1117]/65 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <!-- Левая колонка: коммерческое предложение -->
+        <div class="lg:col-span-6">
+          <div class="hero-animate inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-medium text-white/85 backdrop-blur-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#FFC46B]" aria-hidden="true"></span>
+            Партнёр федеральной сети BeBrand
+          </div>
+
+          <h1 class="hero-animate hero-delay-1 mt-4 text-[1.95rem] leading-[1.12] font-semibold tracking-tight text-white sm:text-5xl lg:text-[3rem] lg:leading-[1.08]">
+            Патентное бюро в Санкт-Петербурге
+          </h1>
+
+          <p class="hero-animate hero-delay-2 mt-4 max-w-xl text-[0.95rem] leading-relaxed text-white/80 sm:text-lg">
+            Регистрируем товарные знаки, патентуем разработки и защищаем интеллектуальную собственность бизнеса. Бесплатно проверим название и расскажем, что может помешать его регистрации.
+          </p>
+
+          <div class="hero-animate hero-delay-3 mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <a
+              href="#proto-brand-check"
+              data-focus-brand
+              class="btn-sheen inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white no-underline shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-colors hover:bg-[#B22226] sm:w-auto sm:text-base"
+            >
+              Проверить название
+            </a>
+            <a
+              href={siteConfig.contacts.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ym-goal="goal_click_messenger"
+              class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-white/20 bg-white/[0.07] px-5 py-3 text-sm font-semibold text-white no-underline backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/[0.12] sm:w-auto sm:text-base"
+            >
+              Написать в Telegram →
+            </a>
+          </div>
+
+          <dl class="hero-animate hero-delay-3 mt-7 grid gap-4 border-t border-white/15 pt-5 sm:grid-cols-3">
+            <div>
+              <dt class="text-xs font-semibold text-[#FFC46B]">от 39 900 ₽</dt>
+              <dd class="mt-1 text-xs leading-snug text-white/75">Регистрация товарного знака. Госпошлины оплачиваются отдельно</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold text-[#FFC46B]">Патентные поверенные</dt>
+              <dd class="mt-1 text-xs leading-snug text-white/75">Сопровождение заявки</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold text-[#FFC46B]">По всей России</dt>
+              <dd class="mt-1 text-xs leading-snug text-white/75">Дистанционная работа</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Правая колонка: форма бесплатной проверки названия -->
+        <div class="hero-animate hero-delay-2 lg:col-span-6">
+          <div
+            id="proto-brand-check"
+            class="hero-tilt relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          >
+            <div
+              class="hero-spotlight pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-white/10 pb-4">
+              <div>
+                <h2 class="font-sans text-xl font-semibold text-white sm:text-2xl">
+                  Проверка названия
+                </h2>
+                <p class="mt-1 text-sm text-white/75">
+                  Узнайте, можно ли зарегистрировать ваш бренд.
+                </p>
+              </div>
+              <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Бесплатно
+              </span>
+            </div>
+
+            <form
+              id="proto-check-form"
+              action={siteConfig.leadEndpoint || '#lead-submit'}
+              method="POST"
+              data-submission-ready={leadReady ? 'true' : 'false'}
+              novalidate
+              class="relative z-10 mt-5 space-y-4"
+            >
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="proto-hp">Оставьте это поле пустым</label>
+                <input type="text" id="proto-hp" name="website_hp" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div>
+                <label for="proto-brand-input" class="block text-sm font-medium text-white/90">
+                  Название бренда <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="proto-brand-input"
+                  name="brand_name"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="Например, Северная роза"
+                  class="mt-1.5 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/55 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12] focus:outline-none"
+                />
+                <p id="proto-brand-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Укажите название бренда, которое нужно проверить.
+                </p>
+              </div>
+
+              <div>
+                <label for="proto-activity-input" class="block text-sm font-medium text-white/90">
+                  Сфера деятельности <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="proto-activity-input"
+                  name="activity"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="Например, кофейня, одежда, маркетплейсы"
+                  class="mt-1.5 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/55 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12] focus:outline-none"
+                />
+                <p id="proto-activity-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Укажите сферу деятельности — это нужно для подбора классов товаров и услуг.
+                </p>
+              </div>
+
+              <div>
+                <label for="proto-phone-input" class="block text-sm font-medium text-white/90">
+                  Номер телефона <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="proto-phone-input"
+                  name="phone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="+7 (999) 000-00-00"
+                  class="mt-1.5 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/55 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12] focus:outline-none"
+                />
+                <p id="proto-phone-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Укажите номер телефона для связи по итогам проверки.
+                </p>
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-white/80">
+                  <input
+                    id="proto-consent-input"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#9E1B1E]"
+                  />
+                  <span>
+                    Согласен на{' '}
+                    <a href="/privacy/" class="text-[#FFC46B] underline hover:text-white">
+                      обработку персональных данных
+                    </a>
+                    {' '}для проведения предварительной проверки и обратной связи.
+                  </span>
+                </label>
+                <p id="proto-consent-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Подтвердите согласие на обработку персональных данных.
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-sheen inline-flex min-h-[50px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-transform duration-150 hover:bg-[#B22226] active:scale-[0.98] cursor-pointer sm:text-base"
+              >
+                Отправить на проверку
+              </button>
+
+              {!leadReady && (
+                <div
+                  id="proto-unavailable-notice"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden rounded-xl border border-[#FFC46B]/35 bg-[#FFC46B]/10 p-3.5 text-xs leading-relaxed text-white/90"
+                >
+                  <p class="font-semibold text-[#FFC46B]">
+                    Автоматическая отправка заявок пока не подключена
+                  </p>
+                  <p class="mt-1 text-white/80">
+                    Это визуальный прототип первого экрана. Чтобы проверить название прямо сейчас, позвоните по номеру{' '}
+                    <a href={`tel:${primaryPhone.href}`} class="font-semibold text-white underline">
+                      {primaryPhone.display}
+                    </a>
+                    {' '}или напишите на{' '}
+                    <a href={`mailto:${siteConfig.contacts.email}`} class="font-semibold text-white underline">
+                      {siteConfig.contacts.email}
+                    </a>.
+                  </p>
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 2: Маршрутизатор сценариев -->
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <ScenarioTabs />
+  </div>
+
+  <!-- Блок 3: Реестр услуг -->
+  <section aria-labelledby="catalog-heading" class="bg-white py-14 sm:py-16 border-y border-[#D6DAE2]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-6">
+          <h2 id="catalog-heading" class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl">
+            Направления практики и услуги
+          </h2>
+        </div>
+        <p class="text-base text-[#4E5560] lg:col-span-6">
+          Сопровождаем весь цикл работы с нематериальными активами: от проверки чистоты идеи до защиты исключительных прав
+          в Палате по патентным спорам и судах.
+        </p>
+      </div>
+
+      <div tabindex="0" role="region" aria-label="Таблица направлений практики и услуг" class="table-wrapper mt-8">
+        <table class="data-table data-table--stack">
+          <colgroup>
+            <col class="w-[22%]" />
+            <col class="w-[48%]" />
+            <col class="w-[18%]" />
+            <col class="w-[12%]" />
+          </colgroup>
+          <thead>
+            <tr>
+              <th>Направление</th>
+              <th>Что делаем</th>
+              <th>Типовой срок</th>
+              <th>Переход</th>
+            </tr>
+          </thead>
+          <tbody>
+            {servicesCatalog.map((row) => (
+              <tr>
+                <th scope="row" class="font-bold text-[#121519]">{row.name}</th>
+                <td data-label="Что делаем" class="text-[#4E5560]">{row.desc}</td>
+                <td data-label="Типовой срок" class="whitespace-nowrap text-[#4E5560]">{row.term}</td>
+                <td data-label="Страница">
+                  <a href={row.href} class="font-semibold text-[#9E1B1E] hover:underline no-underline whitespace-nowrap">
+                    Подробнее →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-sm">
+        <p class="max-w-[68ch] text-[#4E5560]">
+          Точные условия и состав работ определяем после бесплатной проверки и подбора классов МКТУ.
+        </p>
+        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">
+          Подробнее об условиях и госпошлинах 2026 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 5: Почему бизнесу спокойно работать с BeBrand -->
+  <section aria-labelledby="trust-heading" class="border-y border-[#121519] bg-[#121519] py-14 sm:py-16 text-[#ECEEF2]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 id="trust-heading" class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Почему бизнесу спокойно работать с BeBrand
+          </h2>
+          <p class="mt-4 max-w-[68ch] text-base leading-relaxed text-[#B8BFC9]">
+            Берём на себя проверку, подачу, переписку с экспертами Роспатента и защиту в судах — вы получаете готовое свидетельство или патент без погружения в бюрократию.
+          </p>
+
+          <ol class="mt-8 space-y-3 border-t border-[#2A3039] pt-6 text-sm text-[#D6DAE2]">
+            <li><span class="font-semibold text-[#E5A9AA] tabular-nums">01.</span> Подача в ФИПС без переплаты за лишние классы МКТУ.</li>
+            <li><span class="font-semibold text-[#E5A9AA] tabular-nums">02.</span> Профильные патентные поверенные РФ под каждый тип актива.</li>
+            <li><span class="font-semibold text-[#E5A9AA] tabular-nums">03.</span> Защита бренда на маркетплейсах и в арбитражных судах.</li>
+          </ol>
+        </div>
+
+        <ol class="divide-y divide-[#2A3039] border-y border-[#2A3039] lg:col-span-7">
+          <li class="py-6">
+            <h3 class="text-base font-bold text-white">1. Профильная специализация патентных поверенных</h3>
+            <p class="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#B8BFC9]">
+              Заявки на товарные знаки, формулы патентов и защиту интересов в Палате по патентным спорам ведут
+              аттестованные патентные поверенные РФ с узкой специализацией, а не юристы широкого профиля.
+            </p>
+          </li>
+          <li class="py-6">
+            <h3 class="text-base font-bold text-white">2. Прозрачные условия без искусственного раздувания классов</h3>
+            <p class="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#B8BFC9]">
+              Объём работ и условия фиксируются в договоре заранее. Перечень товаров и услуг выверяется так, чтобы защитить бизнес без лишних классов МКТУ.
+            </p>
+          </li>
+          <li class="py-6">
+            <h3 class="text-base font-bold text-white">3. Электронный документооборот с ФИПС и контроль сроков</h3>
+            <p class="mt-2 max-w-[60ch] text-sm leading-relaxed text-[#B8BFC9]">
+              Заявки подаются в электронном виде с фиксацией даты приоритета в день поступления в ведомство;
+              собственная система контролирует сроки ответов на запросы экспертизы и уведомлений Роспатента.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 6: Порядок работы -->
+  <section aria-labelledby="steps-heading" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-6">
+        <h2 id="steps-heading" class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl">
+          Как проходит работа: от проверки до свидетельства
+        </h2>
+      </div>
+      <p class="text-base text-[#4E5560] lg:col-span-6">
+        Ниже приведён сквозной график на примере регистрации товарного знака (процедуры по патентам, ПО и договорам
+        детализированы на профильных страницах).
+      </p>
+    </div>
+
+    <div class="mt-8 grid divide-y divide-[#D6DAE2] border border-[#D6DAE2] bg-white md:grid-cols-2 md:divide-y-0 lg:grid-cols-4">
+      {steps.map((step, idx) => (
+        <article class:list={[
+          'flex flex-col justify-between p-6',
+          idx > 0 ? 'lg:border-l lg:border-[#D6DAE2]' : '',
+          idx % 2 === 1 ? 'md:border-l md:border-[#D6DAE2] lg:border-l' : '',
+          idx >= 2 ? 'md:border-t md:border-[#D6DAE2] lg:border-t-0' : '',
+        ]}>
+          <div>
+            <div class="flex flex-col gap-1">
+              <span class="whitespace-nowrap text-xs font-bold uppercase tracking-wider text-[#9E1B1E] tabular-nums">Шаг {step.num}</span>
+              <span class="text-xs font-medium text-[#4E5560]">Срок: {step.term}</span>
+            </div>
+            <h3 class="mt-3 text-lg font-bold text-[#121519]">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#4E5560]">{step.desc}</p>
+          </div>
+          <div class="mt-6 border-t border-[#D6DAE2] pt-3 text-xs leading-relaxed text-[#121519] lg:min-h-[8.5rem]">
+            <span class="block font-semibold text-[#9E1B1E]">Документ на руки:</span>
+            <span class="mt-1 block text-[#4E5560]">{step.doc}</span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Блок 7: FAQ -->
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+    <FaqAccordion items={faqItems} openFirst={true} />
+  </div>
+
+  <!-- Блок 9: Основная форма заявки -->
+  <section id="lead-form-section" aria-labelledby="main-form-heading" class="border-y border-[#D6DAE2] bg-white py-14 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 id="main-form-heading" class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl">
+            Связаться дистанционно
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#4E5560]">
+            Заявки через сайт пока не отправляются. Свяжитесь с нами по телефону, электронной почте или в Telegram.
+          </p>
+          <p class="mt-6 border-l-4 border-[#9E1B1E] bg-[#F7F8FA] p-4 text-sm text-[#121519]">
+            Работаем дистанционно. Формат и сроки согласуем до заключения договора.
+          </p>
+        </div>
+        <div class="border border-[#D6DAE2] bg-[#F7F8FA] p-6 sm:p-8 lg:col-span-7">
+          <LeadForm
+            formId="main-lead-form"
+            goalId="goal_form_main_submit"
+            showDirectionSelector={true}
+            submitLabel="Отправить запрос"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 10: Контакты и карта -->
+  <section aria-labelledby="contacts-home-heading" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+    <div class="grid items-start gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2 id="contacts-home-heading" class="text-3xl font-semibold tracking-tight text-[#121519] sm:text-4xl">
+          Контакты BeBrand в Санкт-Петербурге
+        </h2>
+        <address class="mt-6 space-y-3.5 text-base not-italic text-[#121519]">
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Телефоны</span>
+            <div class="mt-1 space-y-1">
+              {siteConfig.contacts.phones.map((phone) => (
+                <p>
+                  <a href={`tel:${phone.href}`} data-ym-goal="goal_click_phone" class="font-semibold text-[#9E1B1E] hover:underline no-underline tabular-nums">
+                    {phone.display}
+                  </a>
+                </p>
+              ))}
+            </div>
+          </div>
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Электронная почта</span>
+            <a href={`mailto:${siteConfig.contacts.email}`} data-ym-goal="goal_click_email" class="text-[#9E1B1E] hover:underline no-underline">
+              {siteConfig.contacts.email}
+            </a>
+          </div>
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Telegram</span>
+            <a href={siteConfig.contacts.telegramUrl} target="_blank" rel="noopener noreferrer" data-ym-goal="goal_click_messenger" class="font-medium text-[#9E1B1E] hover:underline no-underline">
+              Написать в Telegram
+            </a>
+          </div>
+        </address>
+        <p class="mt-4 text-sm text-[#4E5560]">
+          Работаем дистанционно — личное посещение не требуется.
+        </p>
+        <a href="/kontakty/" class="mt-4 inline-block text-sm font-semibold text-[#9E1B1E] hover:underline no-underline">
+          Контакты и реквизиты →
+        </a>
+      </div>
+      <div class="lg:col-span-7">
+        <YandexMapLazy />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .hero-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 196, 107, 0.16),
+      transparent 65%
+    );
+  }
+
+  .hero-tilt:hover .hero-spotlight {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-tilt {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const card = document.getElementById('proto-brand-check');
+  if (card && window.matchMedia('(pointer: fine)').matches) {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--spot-x', `${x}%`);
+      card.style.setProperty('--spot-y', `${y}%`);
+    });
+  }
+
+  document.querySelector('[data-focus-brand]')?.addEventListener('click', (e) => {
+    const input = document.getElementById('proto-brand-input') as HTMLInputElement | null;
+    if (input) {
+      e.preventDefault();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => input.focus(), 200);
+    }
+  });
+
+  const form = document.getElementById('proto-check-form') as HTMLFormElement | null;
+  if (form) {
+    const brandInput = document.getElementById('proto-brand-input') as HTMLInputElement;
+    const activityInput = document.getElementById('proto-activity-input') as HTMLInputElement;
+    const phoneInput = document.getElementById('proto-phone-input') as HTMLInputElement;
+    const consentInput = document.getElementById('proto-consent-input') as HTMLInputElement;
+
+    const brandErr = document.getElementById('proto-brand-error');
+    const activityErr = document.getElementById('proto-activity-error');
+    const phoneErr = document.getElementById('proto-phone-error');
+    const consentErr = document.getElementById('proto-consent-error');
+    const unavailableNotice = document.getElementById('proto-unavailable-notice');
+
+    const toggleError = (el: HTMLElement | null, show: boolean) => {
+      if (!el) return;
+      el.classList.toggle('hidden', !show);
+    };
+
+    brandInput?.addEventListener('input', () => toggleError(brandErr, false));
+    activityInput?.addEventListener('input', () => toggleError(activityErr, false));
+    phoneInput?.addEventListener('input', () => toggleError(phoneErr, false));
+    consentInput?.addEventListener('change', () => toggleError(consentErr, false));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const brandOk = brandInput.value.trim().length > 0;
+      const activityOk = activityInput.value.trim().length > 0;
+      const phoneDigits = phoneInput.value.replace(/\D/g, '');
+      const phoneOk = phoneDigits.length >= 10;
+      const consentOk = consentInput.checked;
+
+      toggleError(brandErr, !brandOk);
+      toggleError(activityErr, !activityOk);
+      toggleError(phoneErr, !phoneOk);
+      toggleError(consentErr, !consentOk);
+
+      if (!brandOk) { brandInput.focus(); return; }
+      if (!activityOk) { activityInput.focus(); return; }
+      if (!phoneOk) { phoneInput.focus(); return; }
+      if (!consentOk) { consentInput.focus(); return; }
+
+      if (form.dataset.submissionReady !== 'true') {
+        if (unavailableNotice) {
+          unavailableNotice.classList.remove('hidden');
+        }
+      }
+    });
+  }
+</script>

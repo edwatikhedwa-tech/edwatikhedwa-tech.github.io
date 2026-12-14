@@ -343,7 +343,7 @@ input:focus-visible + .pill-radio-label {
   border-bottom: none;
 }
 
-@container (width < 640px) {
+@container (width < 780px) {
   .data-table--stack,
   .data-table--stack thead,
   .data-table--stack tbody,

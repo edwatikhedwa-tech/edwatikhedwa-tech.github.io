@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SideRays from '../components/SideRays.astro';
+import siteConfig from '../data/site-config.json';
+
+const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
+const primaryPhone = siteConfig.contacts.phones[0];
+---
+
+<BaseLayout
+  title="Прототип первого экрана — BeBrand Санкт-Петербург"
+  description="Визуальный прототип обновлённого первого экрана BeBrand Санкт-Петербург с формой бесплатной предварительной проверки названия."
+  canonicalPath="/hero-prototype/"
+  robots="noindex, nofollow"
+>
+  <!-- Прототип Блока 1: Hero (Dark Stage + SideRays + Форма бесплатной проверки названия) -->
+  <section class="relative overflow-hidden border-b border-white/10 bg-[#0E1117] pt-22 pb-12 sm:pt-24 sm:pb-14 lg:pt-28 lg:pb-16 text-white">
+    <SideRays
+      rayColor1="#FFC46B"
+      rayColor2="#C83236"
+      origin="top-right"
+      speed={3.6}
+      intensity={2.2}
+      spread={2.1}
+      density={5.5}
+      sharpness={0.55}
+      glow={1.15}
+      dust={0.35}
+      followMouse={true}
+      mouseInfluence={0.65}
+      blend={0.85}
+      class="pointer-events-none opacity-90"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1117]/92 via-[#0E1117]/65 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <!-- Левая колонка: коммерческое предложение -->
+        <div class="lg:col-span-6">
+          <div class="hero-animate inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-medium text-white/85 backdrop-blur-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#FFC46B]" aria-hidden="true"></span>
+            BeBrand Санкт-Петербург · Партнёр федеральной сети BeBrand
+          </div>
+
+          <h1 class="hero-animate hero-delay-1 mt-4 text-[1.95rem] leading-[1.12] font-semibold tracking-tight text-white sm:text-5xl lg:text-[3rem] lg:leading-[1.08]">
+            Зарегистрируйте товарный знак и защитите название бизнеса
+          </h1>
+
+          <p class="hero-animate hero-delay-2 mt-4 max-w-xl text-[0.95rem] leading-relaxed text-white/80 sm:text-lg">
+            Бесплатно проверим ваше название до подачи заявки в Роспатент. Юридическое сопровождение обеспечивают специалисты головного офиса BeBrand, включая патентных поверенных.
+          </p>
+
+          <div class="hero-animate hero-delay-3 mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <a
+              href="#proto-brand-check"
+              data-focus-brand
+              class="btn-sheen inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white no-underline shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-colors hover:bg-[#B22226] sm:w-auto sm:text-base"
+            >
+              Проверить название бесплатно
+            </a>
+            <a
+              href={siteConfig.contacts.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ym-goal="goal_click_messenger"
+              class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl border border-white/20 bg-white/[0.07] px-5 py-3 text-sm font-semibold text-white no-underline backdrop-blur-sm transition-colors hover:border-white/35 hover:bg-white/[0.12] sm:w-auto sm:text-base"
+            >
+              Написать в Telegram →
+            </a>
+          </div>
+
+          <dl class="hero-animate hero-delay-3 mt-7 grid gap-4 border-t border-white/15 pt-5 sm:grid-cols-3">
+            <div>
+              <dt class="text-xs font-semibold text-[#FFC46B]">Бесплатная проверка</dt>
+              <dd class="mt-1 text-xs leading-snug text-white/75">Оценка названия до оплаты пошлин и заключения договора</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold text-[#FFC46B]">Стоимость от 39 900 ₽</dt>
+              <dd class="mt-1 text-xs leading-snug text-white/75">Пошлины отдельно; окончательные условия согласуются перед договором</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold text-[#FFC46B]">Офис в СПб и онлайн</dt>
+              <dd class="mt-1 text-xs leading-snug text-white/75">Договор с партнёром сети, работаем дистанционно</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Правая колонка: форма бесплатной проверки названия -->
+        <div class="hero-animate hero-delay-2 lg:col-span-6">
+          <div
+            id="proto-brand-check"
+            class="hero-tilt relative overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          >
+            <div
+              class="hero-spotlight pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10 flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-white/10 pb-4">
+              <div>
+                <h2 class="font-sans text-xl font-semibold text-white sm:text-2xl">
+                  Проверка названия
+                </h2>
+                <p class="mt-1 text-sm text-white/75">
+                  Предварительная оценка перед регистрацией в Роспатенте
+                </p>
+              </div>
+              <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                Бесплатно
+              </span>
+            </div>
+
+            <form
+              id="proto-check-form"
+              action={siteConfig.leadEndpoint || '#lead-submit'}
+              method="POST"
+              data-submission-ready={leadReady ? 'true' : 'false'}
+              novalidate
+              class="relative z-10 mt-5 space-y-4"
+            >
+              <div class="visually-hidden" aria-hidden="true">
+                <label for="proto-hp">Оставьте это поле пустым</label>
+                <input type="text" id="proto-hp" name="website_hp" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div>
+                <label for="proto-brand-input" class="block text-sm font-medium text-white/90">
+                  Название бренда <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="proto-brand-input"
+                  name="brand_name"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="Например, Северная роза"
+                  class="mt-1.5 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/55 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12] focus:outline-none"
+                />
+                <p id="proto-brand-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Укажите название бренда, которое нужно проверить.
+                </p>
+              </div>
+
+              <div>
+                <label for="proto-activity-input" class="block text-sm font-medium text-white/90">
+                  Сфера деятельности <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="proto-activity-input"
+                  name="activity"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  placeholder="Например, кофейня, одежда, маркетплейсы"
+                  class="mt-1.5 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/55 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12] focus:outline-none"
+                />
+                <p id="proto-activity-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Укажите сферу деятельности — это нужно для подбора классов товаров и услуг.
+                </p>
+              </div>
+
+              <div>
+                <label for="proto-phone-input" class="block text-sm font-medium text-white/90">
+                  Номер телефона <span class="text-[#FFC46B]" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="proto-phone-input"
+                  name="phone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="+7 (999) 000-00-00"
+                  class="mt-1.5 min-h-12 w-full rounded-xl border border-white/20 bg-white/[0.08] px-4 py-3 text-base text-white placeholder:text-white/55 transition-colors focus:border-[#FFC46B] focus:bg-white/[0.12] focus:outline-none"
+                />
+                <p id="proto-phone-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Укажите номер телефона для связи по итогам проверки.
+                </p>
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-white/80">
+                  <input
+                    id="proto-consent-input"
+                    name="consent"
+                    type="checkbox"
+                    required
+                    class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/30 bg-white/10 accent-[#9E1B1E]"
+                  />
+                  <span>
+                    Согласен на{' '}
+                    <a href="/privacy/" class="text-[#FFC46B] underline hover:text-white">
+                      обработку персональных данных
+                    </a>
+                    {' '}для проведения предварительной проверки и обратной связи.
+                  </span>
+                </label>
+                <p id="proto-consent-error" class="mt-1 hidden text-xs text-[#FF9A9D]">
+                  Подтвердите согласие на обработку персональных данных.
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                class="btn-sheen inline-flex min-h-[50px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-transform duration-150 hover:bg-[#B22226] active:scale-[0.98] cursor-pointer sm:text-base"
+              >
+                Отправить на бесплатную проверку
+              </button>
+
+              {!leadReady && (
+                <div
+                  id="proto-unavailable-notice"
+                  role="status"
+                  aria-live="polite"
+                  class="hidden rounded-xl border border-[#FFC46B]/35 bg-[#FFC46B]/10 p-3.5 text-xs leading-relaxed text-white/90"
+                >
+                  <p class="font-semibold text-[#FFC46B]">
+                    Автоматическая отправка заявок пока не подключена
+                  </p>
+                  <p class="mt-1 text-white/80">
+                    Это визуальный прототип первого экрана. Чтобы проверить название прямо сейчас, позвоните по номеру{' '}
+                    <a href={`tel:${primaryPhone.href}`} class="font-semibold text-white underline">
+                      {primaryPhone.display}
+                    </a>
+                    {' '}или напишите на{' '}
+                    <a href={`mailto:${siteConfig.contacts.email}`} class="font-semibold text-white underline">
+                      {siteConfig.contacts.email}
+                    </a>.
+                  </p>
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Информационная плашка прототипа (вне первого экрана) -->
+  <section class="bg-[#F4F5F7] py-8 border-b border-[#D6DAE2]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4 text-sm text-[#4E5560]">
+      <p>
+        <strong class="text-[#121519]">Прототип первого экрана (Вариант Б).</strong>
+        {' '}Основная страница и существующая интерактивная анкета не изменены.
+      </p>
+      <a href="/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">
+        ← Вернуться на текущую главную страницу
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .hero-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 196, 107, 0.16),
+      transparent 65%
+    );
+  }
+
+  .hero-tilt:hover .hero-spotlight {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-tilt {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const card = document.getElementById('proto-brand-check');
+  if (card && window.matchMedia('(pointer: fine)').matches) {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--spot-x', `${x}%`);
+      card.style.setProperty('--spot-y', `${y}%`);
+    });
+  }
+
+  document.querySelector('[data-focus-brand]')?.addEventListener('click', (e) => {
+    const input = document.getElementById('proto-brand-input') as HTMLInputElement | null;
+    if (input) {
+      e.preventDefault();
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => input.focus(), 200);
+    }
+  });
+
+  const form = document.getElementById('proto-check-form') as HTMLFormElement | null;
+  if (form) {
+    const brandInput = document.getElementById('proto-brand-input') as HTMLInputElement;
+    const activityInput = document.getElementById('proto-activity-input') as HTMLInputElement;
+    const phoneInput = document.getElementById('proto-phone-input') as HTMLInputElement;
+    const consentInput = document.getElementById('proto-consent-input') as HTMLInputElement;
+
+    const brandErr = document.getElementById('proto-brand-error');
+    const activityErr = document.getElementById('proto-activity-error');
+    const phoneErr = document.getElementById('proto-phone-error');
+    const consentErr = document.getElementById('proto-consent-error');
+    const unavailableNotice = document.getElementById('proto-unavailable-notice');
+
+    const toggleError = (el: HTMLElement | null, show: boolean) => {
+      if (!el) return;
+      el.classList.toggle('hidden', !show);
+    };
+
+    brandInput?.addEventListener('input', () => toggleError(brandErr, false));
+    activityInput?.addEventListener('input', () => toggleError(activityErr, false));
+    phoneInput?.addEventListener('input', () => toggleError(phoneErr, false));
+    consentInput?.addEventListener('change', () => toggleError(consentErr, false));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const brandOk = brandInput.value.trim().length > 0;
+      const activityOk = activityInput.value.trim().length > 0;
+      const phoneDigits = phoneInput.value.replace(/\D/g, '');
+      const phoneOk = phoneDigits.length >= 10;
+      const consentOk = consentInput.checked;
+
+      toggleError(brandErr, !brandOk);
+      toggleError(activityErr, !activityOk);
+      toggleError(phoneErr, !phoneOk);
+      toggleError(consentErr, !consentOk);
+
+      if (!brandOk) { brandInput.focus(); return; }
+      if (!activityOk) { activityInput.focus(); return; }
+      if (!phoneOk) { phoneInput.focus(); return; }
+      if (!consentOk) { consentInput.focus(); return; }
+
+      if (form.dataset.submissionReady !== 'true') {
+        if (unavailableNotice) {
+          unavailableNotice.classList.remove('hidden');
+        }
+      }
+    });
+  }
+</script>

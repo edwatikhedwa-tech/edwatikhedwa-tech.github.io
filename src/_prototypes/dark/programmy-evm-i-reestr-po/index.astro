@@ -1,0 +1,145 @@
+---
+import BaseLayoutDark from '../../../layouts/BaseLayoutDark.astro';
+import PageHero from '../../../components/PageHero.astro';
+import FaqAccordion, { type FaqItem } from '../../../components/FaqAccordion.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import siteConfig from '../../../data/site-config.json';
+
+const faqItems: FaqItem[] = [
+  {
+    question: 'Зачем регистрировать программу для ЭВМ в Роспатенте, если авторское право возникает автоматически?',
+    answer:
+      'Свидетельство Роспатента фиксирует правообладателя, дату создания и депонированный код, упрощает постановку НМА на баланс, участие в тендерах и защиту в суде при копировании.',
+  },
+  {
+    question: 'Можно ли зарегистрировать программу, которая уже продаётся клиентам?',
+    answer:
+      'Да, закон допускает государственную регистрацию программы для ЭВМ в любой момент в течение срока действия исключительного права, в том числе после коммерческого запуска.',
+  },
+  {
+    question: 'Нужно ли регистрировать в Роспатенте договор отчуждения уже зарегистрированной программы?',
+    answer:
+      'Да, переход исключительного права по договору об отчуждении на зарегистрированную программу для ЭВМ или БД подлежит госрегистрации в Роспатенте.',
+  },
+  {
+    question: 'Подходит ли программно-аппаратный комплекс (ПАК) для Реестра Минцифры?',
+    answer:
+      'Да, регистрация ПАК в Реестре российского ПО позволяет применять освобождение от НДС (пп. 26 п. 2 ст. 149 НК РФ) и учитывать профильную выручку для IT-льгот.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Главная', item: `${siteConfig.siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Программы ЭВМ и Реестр ПО', item: `${siteConfig.siteUrl}/programmy-evm-i-reestr-po/` },
+      ],
+    },
+    {
+      '@type': 'Service',
+      serviceType: 'Регистрация программ для ЭВМ и включение в Реестр российского ПО',
+      provider: { '@type': 'LegalService', name: siteConfig.fullBrandTitle, url: `${siteConfig.siteUrl}/` },
+      areaServed: ['Санкт-Петербург', 'Ленинградская область'],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayoutDark
+  title="Регистрация программ для ЭВМ и внесение в Реестр российского ПО в СПб | BeBrand"
+  description="Государственная регистрация программ для ЭВМ и баз данных в Роспатенте и сопровождение включения в Единый реестр ПО Минцифры для IT-компаний Санкт-Петербурга."
+  canonicalPath="/programmy-evm-i-reestr-po/"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    breadcrumbLabel="Программы ЭВМ и Реестр ПО"
+    title="Регистрация программ для ЭВМ и включение в Реестр российского ПО"
+    lead="Помогаем IT-компаниям и разработчикам оформить исключительные права на ПО и базы данных в Роспатенте и подготовить юридический и технический пакет для Минцифры."
+    ctaLabel="Оценить готовность ПО"
+    direction="ПО / Реестр Минцифры"
+  />
+
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section>
+      <h2 class="text-2xl font-bold text-[#121519]">Роспатент или Реестр Минцифры: сравнение двух процедур</h2>
+      <div tabindex="0" role="region" aria-label="Сравнение регистрации в Роспатенте и Реестре Минцифры" class="table-wrapper mt-5">
+        <table class="data-table data-table--stack">
+          <thead>
+            <tr>
+              <th>Параметр</th>
+              <th>Регистрация ЭВМ / БД в Роспатенте</th>
+              <th>Включение в Единый реестр российского ПО (Минцифры)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Зачем нужно</th>
+              <td data-label="Роспатент">Фиксация правообладателя и состава продукта, постановка на баланс (НМА), защита в спорах с подрядчиками и при копировании кода.</td>
+              <td data-label="Минцифры">Освобождение реализации ПО (в том числе в составе ПАК) от НДС по пп. 26 п. 2 ст. 149 НК РФ; поддержка льготного режима аккредитованных IT-компаний.</td>
+            </tr>
+            <tr>
+              <th scope="row">Срок</th>
+              <td data-label="Роспатент">В среднем 2–6 месяцев</td>
+              <td data-label="Минцифры">Индивидуально (подготовка документации и экспертиза Минцифры)</td>
+            </tr>
+            <tr>
+              <th scope="row">Условия</th>
+              <td data-label="Роспатент" class="font-semibold">Расчёт после аудита</td>
+              <td data-label="Минцифры" class="font-semibold">По составу документации</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-12 grid border border-[#D6DAE2] bg-white md:grid-cols-2">
+      <div class="p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-[#121519]">Состав работ</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
+          В контуре Роспатента проводим аудит цепочки прав (трудовые договоры, служебные задания, договоры авторского заказа),
+          готовим заявление, реферат, депонируемые фрагменты исходного кода и согласия авторов. В контуре Минцифры проверяем
+          структуру владения, совместимость стека и готовим эксплуатационную документацию.
+        </p>
+      </div>
+      <div class="border-t border-[#D6DAE2] p-6 sm:p-8 md:border-t-0 md:border-l">
+        <h2 class="text-xl font-bold text-[#121519]">Типовые причины отказов и налоговые нюансы 2026</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
+          Частые причины срыва — неоформленный переход исключительных прав от фрилансеров и штатных разработчиков,
+          несоответствие документации требованиям экспертного совета Минцифры и налоговые риски при подрядной доработке чужого ПО.
+        </p>
+      </div>
+    </section>
+
+    <div class="mt-12">
+      <FaqAccordion items={faqItems} />
+    </div>
+
+    <section id="software-form" class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
+      <LeadForm
+        formId="software-lead-form"
+        goalId="goal_form_software_submit"
+        title="Запросить аудит ПО для Роспатента или Минцифры"
+        submitLabel="Запросить аудит ПО"
+        taskLabel="Название продукта, стек и цель (Роспатент / Реестр Минцифры)"
+      />
+      <hr class="my-6 border-[#D6DAE2]" />
+      <div class="flex flex-wrap gap-4 text-sm">
+        <a href="/dogovory-i-franshiza/" class="font-semibold text-[#9E1B1E] hover:underline">Договоры с разработчиками →</a>
+        <a href="/tovarnye-znaki/" class="font-semibold text-[#9E1B1E] hover:underline">Товарный знак для IT-сервиса →</a>
+        <a href="/patentovanie/" class="font-semibold text-[#9E1B1E] hover:underline">Патентование интерфейса и ПАК →</a>
+        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline">Условия и пошлины →</a>
+      </div>
+    </section>
+  </div>
+</BaseLayoutDark>
