@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   setTimeout(()=>area?.focus(),20);
  };
  const openAction=(el)=>{
-  if(el.dataset.action==='check'||el.closest('header')||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
+  if(el.dataset.action==='check'||(el.closest('header')&&!el.hasAttribute('data-callback'))||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
   else openConsult(el.dataset.direction,el.dataset.task);
  };
 

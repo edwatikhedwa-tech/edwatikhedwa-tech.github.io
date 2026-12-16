@@ -5,7 +5,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  const route=location.pathname.split('/').filter(Boolean)[0]||'';
  let lastOpener=null;
  document.querySelectorAll('a[href^="tel:"]').forEach(a=>{const digits=a.textContent.replace(/\D/g,'');if(digits.length===11)a.href='tel:+'+digits;});
- document.querySelectorAll('header [data-open-check-modal]').forEach(e=>{e.dataset.action='check';e.setAttribute('aria-haspopup','dialog');e.setAttribute('aria-controls','check-modal');});
+ // Keep the existing contact form: no new submission path.
+ if(modal){
+  const mobileToggle=document.querySelector('#mobile-menu-toggle');
+  const targets=[document.querySelector('header nav[aria-label="Основная навигация"]'),mobileToggle?.parentElement];
+  const style=document.createElement('style');style.textContent='[data-callback-mobile]{display:none!important}@media(max-width:1023px){[data-callback-mobile]{display:inline-flex!important}}';document.head.append(style);
+  targets.forEach((target,i)=>{if(!target)return;const a=document.createElement('a');a.href='/kontakty/';a.textContent='Заказать звонок';a.dataset.openCheckModal='';a.dataset.callback='';if(i)a.dataset.callbackMobile='';a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','check-modal');a.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1px solid #b93b3e;border-radius:4px;color:var(--header-text);font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none';if(i)target.insertBefore(a,mobileToggle);else target.append(a);});
+  window.addEventListener('click',e=>{if(!e.target.closest('[data-callback]'))return;const area=modal.querySelector('#modal-lead-form-task');const marker='Прошу перезвонить.';if(area&&!area.value.includes(marker))area.value=area.value.trim()?area.value+'\n\n'+marker:marker;},true);
+ }
+ document.querySelectorAll('header [data-open-check-modal]:not([data-callback])').forEach(e=>{e.dataset.action='check';e.setAttribute('aria-haspopup','dialog');e.setAttribute('aria-controls','check-modal');});
  document.querySelectorAll('main a').forEach(a=>{
   const text=a.textContent.trim();
   if(/^Проверить (название|обозначение)/i.test(text)){a.dataset.openCheckModal='';a.dataset.action='check';}
@@ -19,7 +27,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('click',e=>{
   const trigger=e.target.closest('[data-open-check-modal],#rc-discuss');if(!trigger)return;
   lastOpener=trigger;
-  if(trigger.closest('header')||/^Проверить (название|обозначение)/i.test(trigger.textContent.trim()))trigger.dataset.action='check';
+  if((trigger.closest('header')&&!trigger.hasAttribute('data-callback'))||/^Проверить (название|обозначение)/i.test(trigger.textContent.trim()))trigger.dataset.action='check';
   if(trigger.closest('main')&&!trigger.dataset.direction&&directionByRoute[route])trigger.dataset.direction=directionByRoute[route];
  },true);
  modal?.addEventListener('close',()=>lastOpener?.focus());
