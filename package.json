@@ -6,10 +6,14 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "npm run build && astro preview --host 127.0.0.1",
+    "build": "node scripts/build-approved.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "dev:legacy": "astro dev",
+    "astro": "astro",
+    "test:guard": "node --test tests/approved-build.test.mjs",
+    "test:calc": "node tests/calculator.test.mjs",
+    "test:approved-build": "node --test tests/approved-build.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
