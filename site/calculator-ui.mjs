@@ -25,11 +25,14 @@ $('#rc-discuss').addEventListener('click',()=>{
  const certLabel=$('#rc-cert').selectedOptions[0].textContent;
  const fipsLine=r.fipsAccelerationFee?` Ускоренный поиск ФИПС (платная услуга, не госпошлина): ${formatRub(r.fipsAccelerationFee)}.`:'';
  const task=m.querySelector('textarea');
- task.value=`Расчёт товарного знака. Обозначение: ${typeLabel}.
+ const summary=`Расчёт товарного знака. Обозначение: ${typeLabel}.
 Классов МКТУ: ${s.classesCount}. Позиций сверх 10: ${s.extraItemsCount}.
 Вариант поиска: ${speedLabel}. Свидетельство: ${certLabel}.
 Подача и экспертиза: ${formatRub(r.stage1Fee)}; регистрация и свидетельство: ${formatRub(r.stage2Fee)}.
 Итого госпошлин: ${formatRub(r.totalStateFee)}.${fipsLine}
 Услуги BeBrand оплачиваются отдельно.`;
+ if(!task.value.trim()) task.value=summary;
+ else if(!task.value.includes(summary)) task.value+=`\n\n${summary}`;
  task.focus();
+ task.setSelectionRange(task.value.length,task.value.length);
 });

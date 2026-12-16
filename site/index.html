@@ -306,7 +306,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(radio)radio.checked=true;
   }
   const area=consult.querySelector('#modal-lead-form-task');
-  if(area){area.value=task||'';autoGrow(area);}
+  if(area){if(task)area.value=task;autoGrow(area);}
   setTimeout(()=>area?.focus(),20);
  };
  const openAction=(el)=>{
@@ -358,7 +358,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   function init() {
     document.querySelectorAll(`${ROOT_SELECTOR} ${SELECT_SELECTOR}`).forEach((select) => {
-      if (!instances.has(select) && !select.disabled) instances.set(select, new CustomSelect(select));
+      if (!instances.has(select) && !select.disabled) {
+        // Static preview snapshots may already contain an inert generated button.
+        if (select.nextElementSibling?.classList.contains('bb-select')) select.nextElementSibling.remove();
+        instances.set(select, new CustomSelect(select));
+      }
     });
   }
 
