@@ -17,22 +17,10 @@ const controls=[...document.querySelectorAll('#budget input,#budget select')];
 for(const el of controls){el.addEventListener('input',update);el.addEventListener('change',()=>{normalize(el);update();});}
 update();
 $('#rc-discuss').addEventListener('click',()=>{
- const s=state(),r=update();
+ update();
  const m=$('#check-modal');if(!m.open)m.showModal();
  const radio=[...m.querySelectorAll('[name=direction]')].find(e=>e.value==='Товарный знак');if(radio)radio.checked=true;
- const typeLabel=$('#rc-type').selectedOptions[0].textContent;
- const speedLabel=$('#rc-speed').selectedOptions[0].textContent;
- const certLabel=$('#rc-cert').selectedOptions[0].textContent;
- const fipsLine=r.fipsAccelerationFee?` Ускоренный поиск ФИПС (платная услуга, не госпошлина): ${formatRub(r.fipsAccelerationFee)}.`:'';
  const task=m.querySelector('textarea');
- const summary=`Расчёт товарного знака. Обозначение: ${typeLabel}.
-Классов МКТУ: ${s.classesCount}. Позиций сверх 10: ${s.extraItemsCount}.
-Вариант поиска: ${speedLabel}. Свидетельство: ${certLabel}.
-Подача и экспертиза: ${formatRub(r.stage1Fee)}; регистрация и свидетельство: ${formatRub(r.stage2Fee)}.
-Итого госпошлин: ${formatRub(r.totalStateFee)}.${fipsLine}
-Услуги BeBrand оплачиваются отдельно.`;
- if(!task.value.trim()) task.value=summary;
- else if(!task.value.includes(summary)) task.value+=`\n\n${summary}`;
  task.focus();
  task.setSelectionRange(task.value.length,task.value.length);
 });
