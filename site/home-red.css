@@ -85,7 +85,7 @@ html.bebrand-dark #check-modal label,
 html.bebrand-dark #check-modal legend{color:rgba(255,255,255,.88)!important;font-size:14px!important;font-weight:600!important;line-height:1.4!important}
 html.bebrand-dark #check-modal legend{margin-bottom:8px!important;padding:0!important}
 html.bebrand-dark #check-modal label[for$='-consent'],
-html.bebrand-dark #check-modal label:has(> input[type="checkbox"]){display:flex!important;align-items:flex-start!important;gap:10px!important;margin:0!important;color:rgba(255,255,255,.72)!important;font-size:13px!important;font-weight:400!important;line-height:1.55!important;cursor:pointer}
+html.bebrand-dark #check-modal label:has(> input[type="checkbox"]){display:block!important;position:relative!important;padding-left:28px!important;min-width:0!important;overflow-wrap:break-word!important;margin:0!important;color:rgba(255,255,255,.72)!important;font-size:13px!important;font-weight:400!important;line-height:1.55!important;cursor:pointer}
 html.bebrand-dark #check-modal label[for$='-consent'] span,
 html.bebrand-dark #check-modal label:has(> input[type="checkbox"]) span{font-weight:400!important}
 html.bebrand-dark #check-modal input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]),
@@ -101,6 +101,7 @@ html.bebrand-dark #check-modal input[aria-invalid="true"]:not([type="checkbox"])
 html.bebrand-dark #check-modal textarea[aria-invalid="true"],
 html.bebrand-dark #check-modal select[aria-invalid="true"]{border-color:#ff9a9d!important;background:rgba(158,27,30,.16)!important}
 html.bebrand-dark #check-modal input[type="checkbox"]{width:18px!important;height:18px!important;min-height:0!important;margin:2px 0 0!important;padding:0!important;flex:0 0 auto;accent-color:#9E1B1E!important;cursor:pointer}
+html.bebrand-dark #check-modal input[type="checkbox"] + label[for$="-consent"]{padding-left:0!important}
 html.bebrand-dark #check-modal .visually-hidden,
 html.bebrand-dark #check-modal .visually-hidden *{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
 html.bebrand-dark #check-modal .pill-radio-label{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.86)!important;font-size:13px!important;font-weight:500!important;line-height:1.2!important;transition:background .16s ease,border-color .16s ease,color .16s ease!important}

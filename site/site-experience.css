@@ -58,7 +58,8 @@ html.site-unified main .site-section-label{display:inline-flex!important;align-i
 html.site-unified .premium-entry{position:relative;padding:clamp(24px,3vw,38px)!important;border:1px solid #d5ab6880!important;border-radius:20px!important;background:linear-gradient(135deg,#24272d,#121720)!important;box-shadow:inset 0 1px 0 #fff0c52a,0 22px 60px #0005!important;transform:perspective(1000px) rotateX(var(--entry-rx,0deg)) rotateY(var(--entry-ry,0deg));transition:transform 180ms ease,border-color 180ms ease}
 html.site-unified .premium-entry:hover{border-color:#e4c48f!important}
 html.site-unified #check-modal{border:1px solid #d5ab6899!important;background:#141923!important;box-shadow:inset 0 1px 0 #fff0c533,0 30px 90px #0009!important}
-html.site-unified #check-modal .premium-dialog-surface{border-top:2px solid #d7ad6877;border-radius:15px;transform:perspective(1400px) rotateX(var(--entry-rx,0deg)) rotateY(var(--entry-ry,0deg));transform-origin:50% 30%;transition:transform 180ms ease}
+/* The dialog owns its single frame; tilting the inner surface creates hover-only scroll overflow. */
+html.site-unified #check-modal .premium-dialog-surface{border-top:0;border-radius:inherit;transform:none;transition:none}
 html.site-unified footer .site-legal-note{font-size:11px!important;line-height:1.65!important;max-width:100%;color:#a7aab0!important}
 html.site-unified .contacts-page>section:first-child{padding-bottom:32px!important}
 html.site-unified .contacts-page .site-contact-grid{gap:28px!important;margin-top:0!important;align-items:start}
@@ -66,3 +67,83 @@ html.site-unified .contact-entry-shell{background:none!important;border:0!import
 html.site-unified .contacts-page .site-contact-grid>div:last-child{padding:26px!important}
 @media(max-width:767px){html.site-unified main .site-section-title{font-size:32px!important}.site-unified .premium-entry{transform:none!important}html.site-unified #check-modal .premium-dialog-surface{transform:none!important}}
 @media(prefers-reduced-motion:reduce){html.site-unified .premium-entry,html.site-unified #check-modal .premium-dialog-surface{transform:none!important;transition:none!important}}
+
+/* A real short-screen scroll remains visible and usable; hover no longer changes its geometry. */
+html.bebrand-dark #check-modal{scrollbar-width:thin;scrollbar-color:#687080 #141923}
+html.bebrand-dark #check-modal label[for$="-consent"],
+html.bebrand-dark #check-modal label:has(> input[type="checkbox"]){display:block!important;position:relative!important;padding-left:28px!important;min-width:0!important;overflow-wrap:break-word!important}
+html.bebrand-dark #check-modal label[for$="-consent"] input[type="checkbox"],
+html.bebrand-dark #check-modal label:has(> input[type="checkbox"]) > input[type="checkbox"]{position:absolute!important;left:0!important;top:2px!important;margin:0!important}
+
+/* Изолированная проба формы: один внешний контур, прокрутка внутри поверхности. */
+html.bebrand-dark #check-modal{
+  overflow:visible!important;
+  background:transparent!important;
+  border:1px solid rgba(207,163,83,.52)!important;
+  box-shadow:0 22px 64px rgba(0,0,0,.52)!important;
+  transform-origin:50% 50%;
+}
+html.bebrand-dark #check-modal > div:first-child{
+  max-height:calc(min(92dvh,820px) - 2px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(207,163,83,.62) rgba(16,18,22,.55);
+  background:#272319!important;
+  border:0!important;
+  border-radius:15px!important;
+}
+html.bebrand-dark #check-modal > div:first-child::-webkit-scrollbar{width:9px}
+html.bebrand-dark #check-modal > div:first-child::-webkit-scrollbar-track{background:rgba(16,18,22,.55)}
+html.bebrand-dark #check-modal > div:first-child::-webkit-scrollbar-thumb{background:rgba(207,163,83,.62);border:2px solid #272319;border-radius:8px}
+html.bebrand-dark #check-modal fieldset fieldset > div.mt-2{gap:7px!important;margin-top:8px!important}
+html.bebrand-dark #check-modal fieldset fieldset > div.mt-2 > label{
+  display:inline-flex!important;align-items:center!important;min-height:0!important;
+  padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;
+}
+html.bebrand-dark #check-modal fieldset fieldset > div.mt-2 > label:has(input:checked){background:transparent!important;border:0!important}
+html.bebrand-dark #check-modal fieldset fieldset > div.mt-2 > label:focus-within{outline:2px solid #e0bb6f!important;outline-offset:2px!important}
+html.bebrand-dark #check-modal fieldset fieldset > div.mt-2 input[type="radio"]{accent-color:#d6ad66!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){html.bebrand-dark #check-modal:hover{animation:form-frame-hover 2.8s ease-in-out infinite}}
+@keyframes form-frame-hover{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(.12deg)}}
+@media(prefers-reduced-motion:reduce){html.bebrand-dark #check-modal{animation:none!important;transform:none!important}html.bebrand-dark #check-modal *{scroll-behavior:auto!important}}
+/* Extend the existing name-check spotlight to the dialog instead of the inner form box. */
+html.bebrand-dark #check-modal .red-check-form{position:static!important;transform:none!important;transform-style:flat!important;will-change:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.bebrand-dark #check-modal .red-check-form > .hero-spotlight{inset:0!important}
+/* Consent stays legible without adding a second indent beside the checkbox. */
+html.bebrand-dark #check-modal input[type="checkbox"] + label[for$="-consent"]{padding-left:0!important;line-height:1.55!important;color:rgba(255,255,255,.82)!important}
+html.bebrand-dark #check-modal label:has(> input[type="checkbox"]){line-height:1.55!important;color:rgba(255,255,255,.82)!important}
+/* Compact in-flow notice; keep its existing wording, acknowledgement and privacy link. */
+#cookie-notice{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:560px!important;margin:24px auto!important;padding:10px 12px!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:10px!important;background:#1a1d22!important;box-shadow:none!important}
+#cookie-notice p{font-size:12px!important;line-height:1.45!important;color:rgba(255,255,255,.72)!important}
+#cookie-accept-btn{min-height:40px!important;padding:7px 12px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:8px!important;background:transparent!important;color:rgba(255,255,255,.88)!important;box-shadow:none!important}
+#cookie-accept-btn:hover{background:rgba(255,255,255,.08)!important}
+#cookie-accept-btn:focus-visible{outline:2px solid #ffc46b!important;outline-offset:2px!important}
+/* Final owner-approved refinement: neutral dialog frame, aligned pricing sections, readable compact cookie notice. */
+html.bebrand-dark #check-modal{border:1px solid rgba(255,255,255,.18)!important;background:#141923!important;box-shadow:0 28px 70px rgba(0,0,0,.58)!important}
+html.bebrand-dark #check-modal > div:first-child{background:#1b1e25!important}
+html.bebrand-dark #check-modal .premium-dialog-surface{border:0!important;box-shadow:none!important}
+/* Pricing page: let each section use the existing 1280px layout container and its 32/16px gutters. */
+html.site-unified:has(#prices-lead-form) :is(#budget,.faq-accordion,#prices-lead-form){box-sizing:border-box!important;width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+html.site-unified:has(#prices-lead-form) #budget > .red-wrap{padding-left:0!important;padding-right:0!important}
+/* The CTA's glass wrapper is a layout-only parent, not a second framed card. */
+html.site-unified:has(#prices-lead-form) :is(div,section):has(> #prices-lead-form){padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.site-unified:has(#prices-lead-form) #prices-lead-form{position:static!important;left:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;width:auto!important;max-width:none!important}
+/* Shared CTA shell and entry lose decorative surfaces; modal/form fields stay untouched. */
+html.site-unified main :is(section,div):has(> :is(#contracts-lead-form,#contacts-lead-form,#patent-lead-form,#software-lead-form,#tm-lead-form,#dispute-lead-form,#about-lead-form,#prices-lead-form)),
+html.site-unified main :is(#contracts-lead-form,#contacts-lead-form,#patent-lead-form,#software-lead-form,#tm-lead-form,#dispute-lead-form,#about-lead-form,#prices-lead-form){
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important
+}
+/* Compact, quiet, in-flow cookie notice; preserve text and consent behavior. */
+#cookie-notice{box-sizing:border-box!important;position:static!important;inset:auto!important;display:block!important;width:fit-content!important;max-width:min(100% - 32px,640px)!important;margin:20px auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:rgba(255,255,255,.76)!important}
+#cookie-notice .flex{align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px 12px!important}
+#cookie-notice p{font-size:13px!important;line-height:1.5!important;color:rgba(255,255,255,.78)!important}
+#cookie-notice a{color:#f0b5b5!important;text-decoration:underline!important;text-underline-offset:3px}
+#cookie-accept-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.34)!important;border-radius:8px!important;background:transparent!important;color:rgba(255,255,255,.86)!important;font-size:13px!important;font-weight:500!important}
+#cookie-accept-btn:hover{background:rgba(255,255,255,.08)!important}
+@media(max-width:520px){
+ #cookie-notice{width:calc(100% - 32px)!important;max-width:640px!important;margin:16px auto!important}
+ #cookie-notice .flex{align-items:flex-start!important;gap:4px 10px!important}
+ #cookie-notice p{flex:1 1 220px!important}
+ #cookie-accept-btn{flex:0 0 auto!important}
+}

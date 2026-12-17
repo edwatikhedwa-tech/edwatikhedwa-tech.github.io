@@ -7,7 +7,7 @@ document.addEventListener('submit',e=>{
  let invalid=field.required&&(field.type==='checkbox'?!field.checked:!field.value.trim());
  let message=field.type==='checkbox'?'Подтвердите согласие на обработку данных.':'Заполните это поле.';
  if(field.name==='contact'&&field.value.trim()&&!/^(?:@[A-Za-z0-9_]{5,32}|[+\d][\d\s()\-]{9,})$/.test(field.value.trim())){invalid=true;message='Укажите телефон с кодом страны или Telegram в формате @username.';}
- field.setAttribute('aria-invalid',String(!!invalid));if(invalid){first??=field;const err=document.createElement('p');err.className='demo-error';err.textContent=message;(field.type==='checkbox'?field.closest('label'):field).after(err);}
+ field.setAttribute('aria-invalid',String(!!invalid));if(invalid){first??=field;const err=document.createElement('p');err.className='demo-error';err.textContent=message;(field.type==='checkbox'?(field.closest('label')||field.parentElement):field).after(err);}
  }
  if(first){first.focus();return;}
  const status=document.createElement('p');status.className='demo-status';status.setAttribute('role','status');status.textContent='Демонстрация: поля заполнены корректно. В рабочей версии здесь будет отправка специалисту. Сейчас заявка не отправлена.';form.append(status);
@@ -16,6 +16,20 @@ document.addEventListener('submit',e=>{
 document.addEventListener('DOMContentLoaded',()=>{
  const modal=document.querySelector('#check-modal');
  if(!modal)return;
+ const mobileToggle=document.querySelector('#mobile-menu-toggle');
+ const mobilePanel=document.querySelector('#mobile-nav-panel');
+ mobilePanel?.addEventListener('click',e=>{
+  const link=e.target.closest('a');
+  if(!link||!mobilePanel.contains(link))return;
+  mobilePanel.hidden=true;
+  mobileToggle?.setAttribute('aria-expanded','false');
+  mobileToggle?.setAttribute('aria-label','Открыть меню навигации');
+ });
+ const cbTargets=[document.querySelector('header nav[aria-label="Основная навигация"]'),mobileToggle?.parentElement];
+ if(!document.querySelector('a[data-callback]')){
+  const cbStyle=document.createElement('style');cbStyle.textContent='header a[data-callback]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 6px!important;border:0;background:transparent;color:#ffc46b!important;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;transition:color .2s}header a[data-callback]:hover{color:#ffe0a6!important}header a[data-callback]:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}[data-callback-mobile]{display:none!important}@media(max-width:1023px){[data-callback-mobile]{display:inline-flex!important}}';document.head.append(cbStyle);
+  cbTargets.forEach((target,i)=>{if(!target)return;const a=document.createElement('a');a.href='/kontakty/';a.textContent='Заказать звонок';a.dataset.openCheckModal='';a.dataset.callback='';a.style.setProperty('color','#ffc46b','important');if(i)a.dataset.callbackMobile='';a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','check-modal');if(i&&mobileToggle)target.insertBefore(a,mobileToggle);else target.append(a);});
+ }
  const check=modal.querySelector('#proto-brand-check');
  const consult=modal.querySelector('#modal-lead-form');
  const mTitle=modal.querySelector('#check-modal-title');
@@ -27,10 +41,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  const checkTitle=check?.querySelector('h2')?.textContent||'Проверить название до подачи заявки';
  const checkDesc=check?.querySelector('h2 + p')?.textContent||'';
  if(consult){const n=consult.querySelector('#modal-lead-form-name');if(n&&!n.placeholder)n.placeholder='Как к вам обращаться';const c=consult.querySelector('#modal-lead-form-contact');if(c&&!c.placeholder)c.placeholder='Телефон или @username';}
+ const intent=consult?.querySelector('input[name="callback_intent"]')||(()=>{if(!consult)return null;const input=document.createElement('input');input.type='hidden';input.name='callback_intent';input.value='';consult.append(input);return input;})();
  if(check)check.hidden=true;
  if(consult)consult.hidden=false;
 
  const openCheck=()=>{
+  if(intent)intent.value='';
   if(!modal.open)modal.showModal();
   clearState(check);clearState(consult);
   if(check)check.hidden=false;
@@ -39,7 +55,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(mDesc)mDesc.textContent=checkDesc;
   setTimeout(()=>check?.querySelector('#proto-brand-input')?.focus(),20);
  };
- const openConsult=(direction,task)=>{
+ const openConsult=(direction,callback=false)=>{
+  if(intent)intent.value=callback?'callback':'';
   if(!modal.open)modal.showModal();
   clearState(check);clearState(consult);
   if(check)check.hidden=true;
@@ -51,12 +68,13 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(radio)radio.checked=true;
   }
   const area=consult.querySelector('#modal-lead-form-task');
-  if(area){if(task)area.value=task;autoGrow(area);}
+  if(area)autoGrow(area);
   setTimeout(()=>area?.focus(),20);
  };
  const openAction=(el)=>{
-  if(el.dataset.action==='check'||(el.closest('header')&&!el.hasAttribute('data-callback'))||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
-  else openConsult(el.dataset.direction,el.dataset.task);
+  if(el.hasAttribute('data-callback'))openConsult(el.dataset.direction,true);
+  else if(el.dataset.action==='check'||el.closest('header')||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
+  else openConsult(el.dataset.direction);
  };
 
  document.addEventListener('click',e=>{
@@ -70,7 +88,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(calcOpener){
     // Calculator keeps its own math/summary handler; switch to the consultation form first
     // so a previously opened brand-check form can never capture the calculation.
-    openConsult('Товарный знак','');
+    openConsult('Товарный знак');
     setTimeout(()=>{const a=consult?.querySelector('#modal-lead-form-task');if(a)autoGrow(a);},90);
    }
    const close=e.target.closest('[data-close-modal]');
@@ -90,7 +108,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  // Restore the existing entry-card material and restrained pointer tilt; never on touch.
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
  const fine=matchMedia('(hover: hover) and (pointer: fine)');
- document.querySelectorAll('.premium-entry,.premium-dialog-surface').forEach(surface=>{
+ document.querySelectorAll('.premium-entry').forEach(surface=>{
   const reset=()=>{surface.style.removeProperty('--entry-rx');surface.style.removeProperty('--entry-ry');};
   surface.addEventListener('pointermove',e=>{
    if(motion.matches||!fine.matches||e.pointerType==='touch')return reset();
