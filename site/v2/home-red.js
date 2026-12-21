@@ -6,11 +6,11 @@ document.addEventListener('submit',e=>{
  if(field.disabled||field.type==='hidden'||field.name==='website_hp'||(field.type==='radio'&&!field.required))continue;
  let invalid=field.required&&(field.type==='checkbox'?!field.checked:!field.value.trim());
  let message=field.type==='checkbox'?'Подтвердите согласие на обработку данных.':'Заполните это поле.';
- if(field.name==='contact'&&field.value.trim()&&!/^(?:@[A-Za-z0-9_]{5,32}|[+\d][\d\s()\-]{9,})$/.test(field.value.trim())){invalid=true;message='Укажите телефон с кодом страны или Telegram в формате @username.';}
+ if(field.name==='contact'&&field.value.trim()&&!/^(?:@[A-Za-z0-9_]{5,32}|[+\d][\d\s()\-]{9,})$/.test(field.value.trim())){invalid=true;message='Укажите телефон с кодом страны или имя в Telegram в формате @username.';}
  field.setAttribute('aria-invalid',String(!!invalid));if(invalid){first??=field;const err=document.createElement('p');err.className='demo-error';err.textContent=message;(field.type==='checkbox'?(field.closest('label')||field.parentElement):field).after(err);}
  }
  if(first){first.focus();return;}
- const status=document.createElement('p');status.className='demo-status';status.setAttribute('role','status');status.textContent='Демонстрация: поля заполнены корректно. В рабочей версии здесь будет отправка специалисту. Сейчас заявка не отправлена.';form.append(status);
+ const status=document.createElement('p');status.className='demo-status';status.setAttribute('role','status');status.textContent='Поля заполнены верно. В демоверсии заявка не отправляется.';form.append(status);
 },true);
 
 document.addEventListener('DOMContentLoaded',()=>{
