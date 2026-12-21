@@ -6,11 +6,11 @@ document.addEventListener('submit',e=>{
  if(field.disabled||field.type==='hidden'||field.name==='website_hp'||(field.type==='radio'&&!field.required))continue;
  let invalid=field.required&&(field.type==='checkbox'?!field.checked:!field.value.trim());
  let message=field.type==='checkbox'?'Подтвердите согласие на обработку данных.':'Заполните это поле.';
- if(field.name==='contact'&&field.value.trim()&&!/^(?:@[A-Za-z0-9_]{5,32}|[+\d][\d\s()\-]{9,})$/.test(field.value.trim())){invalid=true;message='Укажите телефон с кодом страны или Telegram в формате @username.';}
+ if(field.name==='contact'&&field.value.trim()&&!/^(?:@[A-Za-z0-9_]{5,32}|[+\d][\d\s()\-]{9,})$/.test(field.value.trim())){invalid=true;message='Укажите телефон с кодом страны или имя в Telegram в формате @username.';}
  field.setAttribute('aria-invalid',String(!!invalid));if(invalid){first??=field;const err=document.createElement('p');err.className='demo-error';err.textContent=message;(field.type==='checkbox'?(field.closest('label')||field.parentElement):field).after(err);}
  }
  if(first){first.focus();return;}
- const status=document.createElement('p');status.className='demo-status';status.setAttribute('role','status');status.textContent='Демонстрация: поля заполнены корректно. В рабочей версии здесь будет отправка специалисту. Сейчас заявка не отправлена.';form.append(status);
+ const status=document.createElement('p');status.className='demo-status';status.setAttribute('role','status');status.textContent='Поля заполнены верно. В демоверсии заявка не отправляется.';form.append(status);
 },true);
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -28,7 +28,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  const cbTargets=[document.querySelector('header nav[aria-label="Основная навигация"]'),mobileToggle?.parentElement];
  if(!document.querySelector('a[data-callback]')){
   const cbStyle=document.createElement('style');cbStyle.textContent='header a[data-callback]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 6px!important;border:0;background:transparent;color:#ffc46b!important;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;transition:color .2s}header a[data-callback]:hover{color:#ffe0a6!important}header a[data-callback]:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}[data-callback-mobile]{display:none!important}@media(max-width:1023px){[data-callback-mobile]{display:inline-flex!important}}';document.head.append(cbStyle);
-  cbTargets.forEach((target,i)=>{if(!target)return;const a=document.createElement('a');a.href='/kontakty/';a.textContent='Заказать звонок';a.dataset.openCheckModal='';a.dataset.callback='';a.style.setProperty('color','#ffc46b','important');if(i)a.dataset.callbackMobile='';a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-controls','check-modal');if(i&&mobileToggle)target.insertBefore(a,mobileToggle);else target.append(a);});
+  const phone=document.querySelector('.contacts-page a[href^="tel:"], footer a[href^="tel:"]');
+  if(phone)cbTargets.forEach((target,i)=>{if(!target)return;const a=document.createElement('a');a.href=phone.href;a.textContent='Позвонить';a.dataset.callback='';if(i)a.dataset.callbackMobile='';if(i&&mobileToggle)target.insertBefore(a,mobileToggle);else target.append(a);});
  }
  const check=modal.querySelector('#proto-brand-check');
  const consult=modal.querySelector('#modal-lead-form');
@@ -41,12 +42,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  const checkTitle=check?.querySelector('h2')?.textContent||'Проверить название до подачи заявки';
  const checkDesc=check?.querySelector('h2 + p')?.textContent||'';
  if(consult){const n=consult.querySelector('#modal-lead-form-name');if(n&&!n.placeholder)n.placeholder='Как к вам обращаться';const c=consult.querySelector('#modal-lead-form-contact');if(c&&!c.placeholder)c.placeholder='Телефон или @username';}
- const intent=consult?.querySelector('input[name="callback_intent"]')||(()=>{if(!consult)return null;const input=document.createElement('input');input.type='hidden';input.name='callback_intent';input.value='';consult.append(input);return input;})();
  if(check)check.hidden=true;
  if(consult)consult.hidden=false;
 
  const openCheck=()=>{
-  if(intent)intent.value='';
   if(!modal.open)modal.showModal();
   clearState(check);clearState(consult);
   if(check)check.hidden=false;
@@ -55,8 +54,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(mDesc)mDesc.textContent=checkDesc;
   setTimeout(()=>check?.querySelector('#proto-brand-input')?.focus(),20);
  };
- const openConsult=(direction,callback=false)=>{
-  if(intent)intent.value=callback?'callback':'';
+ const openConsult=(direction)=>{
   if(!modal.open)modal.showModal();
   clearState(check);clearState(consult);
   if(check)check.hidden=true;
@@ -72,8 +70,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   setTimeout(()=>area?.focus(),20);
  };
  const openAction=(el)=>{
-  if(el.hasAttribute('data-callback'))openConsult(el.dataset.direction,true);
-  else if(el.dataset.action==='check'||el.closest('header')||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
+  if(el.dataset.action==='check'||el.closest('header')||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
   else openConsult(el.dataset.direction);
  };
 
