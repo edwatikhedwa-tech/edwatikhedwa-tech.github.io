@@ -63,6 +63,13 @@ html.site-unified #check-modal .premium-dialog-surface{border-top:0;border-radiu
 html.site-unified footer .site-legal-note{font-size:11px!important;line-height:1.65!important;max-width:100%;color:#a7aab0!important}
 html.site-unified .contacts-page>section:first-child{padding-block:calc(64px + clamp(20px,2.5vw,36px)) clamp(28px,4vw,54px)!important}
 .contacts-page h1{font-size:clamp(32px,4vw,54px);line-height:1.12;font-weight:600;max-width:100%}
+#rc-first,#rc-second,#rc-total,#rc-accelerated{white-space:nowrap!important;overflow-wrap:normal}
+@media(max-width:480px){
+ .site-unified .cost-total td#rc-total{font-size:clamp(21px,6.6vw,32px)!important;padding-left:6px!important}
+ .site-unified td:is(#rc-first,#rc-second,#rc-accelerated){padding-left:6px!important}
+}
+#modal-lead-form [hidden]{display:none!important}
+@media(max-width:370px){header button[data-callback]{font-size:12px;padding:0 2px!important}}
 .contacts-page .office-mode{margin-top:14px;color:#d6dae2;font-size:18px}
 .office-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:clamp(30px,4vw,54px)}
 .office-layout>section{min-width:0;border-top:1px solid #ffffff38;padding-top:22px}

@@ -5,8 +5,9 @@ document.addEventListener('submit',e=>{
  for(const field of form.querySelectorAll('input,textarea,select')){
  if(field.disabled||field.type==='hidden'||field.name==='website_hp'||(field.type==='radio'&&!field.required))continue;
  let invalid=field.required&&(field.type==='checkbox'?!field.checked:!field.value.trim());
- let message=field.type==='checkbox'?'Подтвердите согласие на обработку данных.':'Заполните это поле.';
+ let message=field.type==='checkbox'?'Подтвердите согласие на обработку данных.':({name:'Укажите имя.',contact:'Укажите телефон или имя в Telegram.',brand_name:'Укажите название бренда.',activity:'Укажите товары или услуги.'}[field.name]||'Заполните это поле.');
  if(field.name==='contact'&&field.value.trim()&&!/^(?:@[A-Za-z0-9_]{5,32}|[+\d][\d\s()\-]{9,})$/.test(field.value.trim())){invalid=true;message='Укажите телефон с кодом страны или имя в Telegram в формате @username.';}
+ if(field.type==='tel'&&!/^\+?[0-9]{10,15}$/.test(field.value.replace(/[\s()-]/g,''))){invalid=true;message='Укажите номер телефона с кодом страны.';}
  field.setAttribute('aria-invalid',String(!!invalid));if(invalid){first??=field;const err=document.createElement('p');err.className='demo-error';err.textContent=message;(field.type==='checkbox'?(field.closest('label')||field.parentElement):field).after(err);}
  }
  if(first){first.focus();return;}
@@ -26,10 +27,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   mobileToggle?.setAttribute('aria-label','Открыть меню навигации');
  });
  const cbTargets=[document.querySelector('header nav[aria-label="Основная навигация"]'),mobileToggle?.parentElement];
- if(!document.querySelector('a[data-callback]')){
-  const cbStyle=document.createElement('style');cbStyle.textContent='header a[data-callback]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 6px!important;border:0;background:transparent;color:#ffc46b!important;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;transition:color .2s}header a[data-callback]:hover{color:#ffe0a6!important}header a[data-callback]:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}[data-callback-mobile]{display:none!important}@media(max-width:1023px){[data-callback-mobile]{display:inline-flex!important}}';document.head.append(cbStyle);
-  const phone=document.querySelector('.contacts-page a[href^="tel:"], footer a[href^="tel:"]');
-  if(phone)cbTargets.forEach((target,i)=>{if(!target)return;const a=document.createElement('a');a.href=phone.href;a.textContent='Позвонить';a.dataset.callback='';if(i)a.dataset.callbackMobile='';if(i&&mobileToggle)target.insertBefore(a,mobileToggle);else target.append(a);});
+ if(!document.querySelector('button[data-callback]')){
+  const cbStyle=document.createElement('style');cbStyle.textContent='#site-header button[data-callback]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:0 6px!important;border:0;cursor:pointer;background:transparent;color:#ffc46b!important;font-size:14px;font-weight:500;line-height:1;white-space:nowrap;text-decoration:none;transition:color .2s}#site-header button[data-callback]:hover{color:#ffe0a6!important}#site-header button[data-callback]:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}[data-callback-mobile]{display:none!important}@media(max-width:1023px){[data-callback-mobile]{display:inline-flex!important}}';document.head.append(cbStyle);
+  cbTargets.forEach((target,i)=>{if(!target)return;const a=document.createElement('button');a.type='button';a.dataset.openCheckModal='';a.textContent='Заказать звонок';a.dataset.callback='';if(i)a.dataset.callbackMobile='';if(i&&mobileToggle)target.insertBefore(a,mobileToggle);else target.append(a);});
  }
  const check=modal.querySelector('#proto-brand-check');
  const consult=modal.querySelector('#modal-lead-form');
@@ -46,6 +46,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(consult)consult.hidden=false;
 
  const openCheck=()=>{
+  check?.querySelector('form')?.reset();
   if(!modal.open)modal.showModal();
   clearState(check);clearState(consult);
   if(check)check.hidden=false;
@@ -54,22 +55,44 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(mDesc)mDesc.textContent=checkDesc;
   setTimeout(()=>check?.querySelector('#proto-brand-input')?.focus(),20);
  };
- const openConsult=(direction)=>{
+ const topics={
+  'Товарный знак':['Регистрация товарного знака','Какое название хотите зарегистрировать? Для каких товаров или услуг?'],
+  'Патентование':['Обсудить разработку','Что вы разработали? Не раскрывайте технические подробности.'],
+  'ПО / Реестр Минцифры':['Регистрация программы','Нужно свидетельство Роспатента или запись в реестре российского ПО?'],
+  'Договор / Франшиза':['Обсудить договор','Какие права вы хотите передать и на каких условиях?'],
+  'Спор / Маркетплейсы':['Расскажите о споре','Что произошло? До какого числа нужно ответить?']
+ };
+ const area=consult.querySelector('#modal-lead-form-task');
+ const refreshTopic=(direction,price=false)=>{
+  const [title,hint]=topics[direction]||[consultTitle,'Что хотите защитить и к какому сроку?'];
+  if(mTitle)mTitle.textContent=price?'Расчёт стоимости услуг бюро':title;
+  area.placeholder=price?'Укажите название, товары или услуги и номер заявки, если он есть.':hint;
+ };
+ consult.addEventListener('change',e=>{if(e.target.name==='direction')refreshTopic(e.target.value);});
+ const openConsult=(direction,callback=false,price=false)=>{
+  consult.reset();
+  const contact=consult.querySelector('#modal-lead-form-contact');
+  contact.type=callback?'tel':'text';
+  contact.labels[0].firstChild.textContent=callback?'Телефон ':'Телефон или Telegram ';
+  contact.placeholder=callback?'+7 (___) ___-__-__':'Телефон или @username';
+  consult.querySelector('fieldset fieldset').hidden=callback;
+  consult.querySelector('#modal-lead-form-task').parentElement.hidden=callback;
   if(!modal.open)modal.showModal();
   clearState(check);clearState(consult);
   if(check)check.hidden=true;
   if(consult)consult.hidden=false;
-  if(mTitle)mTitle.textContent=consultTitle;
+  refreshTopic(direction,price);
+  if(callback&&mTitle)mTitle.textContent='Заказать звонок';
   if(mDesc)mDesc.textContent=consultDesc;
   if(direction){
    const radio=[...consult.querySelectorAll('[name=direction]')].find(x=>x.value===direction);
    if(radio)radio.checked=true;
   }
-  const area=consult.querySelector('#modal-lead-form-task');
-  if(area)autoGrow(area);
-  setTimeout(()=>area?.focus(),20);
+  if(area&&!callback)autoGrow(area);
+  setTimeout(()=>(callback?contact:area)?.focus(),20);
  };
  const openAction=(el)=>{
+  if(el.hasAttribute('data-callback'))return openConsult(null,true);
   if(el.dataset.action==='check'||el.closest('header')||el.classList.contains('hero-actions')||el.closest('.hero-actions')||el.hasAttribute('data-focus-brand'))openCheck();
   else openConsult(el.dataset.direction);
  };
@@ -85,7 +108,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(calcOpener){
     // Calculator keeps its own math/summary handler; switch to the consultation form first
     // so a previously opened brand-check form can never capture the calculation.
-    openConsult('Товарный знак');
+    openConsult('Товарный знак',false,true);
     setTimeout(()=>{const a=consult?.querySelector('#modal-lead-form-task');if(a)autoGrow(a);},90);
    }
    const close=e.target.closest('[data-close-modal]');

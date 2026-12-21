@@ -10,6 +10,9 @@ function update(){const s=state(),r=calculateTrademarkBudget(s);
  $('#rc-total').textContent=formatRub(r.totalStateFee);
  $('#rc-accelerated').textContent=formatRub(r.fipsAccelerationFee);
  $('#rc-accelerated-row').hidden=!r.fipsAccelerationFee;
+ const combined=$('#rc-combined');
+ combined.hidden=!r.fipsAccelerationFee;
+ combined.textContent=r.fipsAccelerationFee?'Пошлины и поиск без услуг бюро: '+formatRub(r.totalStateFee+r.fipsAccelerationFee).replace(' ₽','\u00a0₽'):'';
  return r;
 }
 function normalize(el){if(el.type!=='number')return;const min=el.min!==''?Number(el.min):0;const max=el.max!==''?Number(el.max):Infinity;const raw=el.value.trim();const n=Math.floor(Number(raw));if(raw===''||!Number.isFinite(n)){el.value=String(el.id==='rc-classes'?1:0);return;}const c=Math.max(min,Math.min(max,n));if(String(c)!==el.value)el.value=String(c);}
