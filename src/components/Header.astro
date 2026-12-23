@@ -1,5 +1,5 @@
 ---
-import siteConfig from '../data/site-config.json';
+import BrandLockup from './BrandLockup.astro';
 
 interface Props {
   currentPath?: string;
@@ -7,8 +7,24 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 const isHome = currentPath === '/';
-const primaryPhone = siteConfig.contacts.phones[0];
-const hasContactPhone = Boolean(primaryPhone?.href);
+
+const headerCtaMap: Record<string, { short: string; full: string }> = {
+  '/tovarnye-znaki/': { short: 'Проверить знак', full: 'Проверить знак' },
+  '/patentovanie/': { short: 'Обсудить патент', full: 'Обсудить патентование' },
+  '/programmy-evm-i-reestr-po/': { short: 'Обсудить ПО', full: 'Обсудить программу' },
+  '/dogovory-i-franshiza/': { short: 'Договор', full: 'Разобрать договор' },
+  '/zashchita-i-spory/': { short: 'Разобрать спор', full: 'Разобрать спор' },
+  '/tseny-i-poshliny/': { short: 'Проверить знак', full: 'Проверить знак' },
+};
+const headerCta = headerCtaMap[currentPath] ?? { short: 'Обсудить задачу', full: 'Обсудить задачу' };
+const headerDirection = ({
+  '/tovarnye-znaki/': 'Товарный знак',
+  '/tseny-i-poshliny/': 'Товарный знак',
+  '/patentovanie/': 'Патентование',
+  '/programmy-evm-i-reestr-po/': 'ПО / Реестр Минцифры',
+  '/dogovory-i-franshiza/': 'Договор / Франшиза',
+  '/zashchita-i-spory/': 'Спор / Маркетплейсы',
+} as Record<string, string>)[currentPath] || '';
 
 const services = [
   {
@@ -37,58 +53,48 @@ const services = [
     desc: 'Претензии, отказы и ситуации на маркетплейсах',
   },
 ];
+const isServicePage = services.some((item) => item.href === currentPath);
 ---
 
-<header class:list={[
-  'top-0 z-40 text-[var(--header-text)]',
-  isHome ? 'home-header absolute inset-x-0' : 'sticky border-b border-[#D6DAE2] bg-[#F7F8FA]/95 backdrop-blur-sm',
-]}>
-  <div class:list={[
-    'mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 lg:px-8',
-    isHome && 'min-h-18 lg:grid lg:grid-cols-[1fr_auto_1fr]',
-  ]}>
-    <a href="/" class="flex shrink-0 items-center gap-3 no-underline lg:justify-self-start">
-      <!-- Фирменный геральдический щит BEBRAND -->
-      <svg class="h-9 w-9 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <path d="M5 4.5h26v15.4c0 6.8-5.4 11.7-13 14.1C10.4 31.6 5 26.7 5 19.9V4.5Z" fill="#9E1B1E" />
-        <path d="M12.5 10.5h7.2a3.8 3.8 0 0 1 0 7.6H12.5v-7.6Zm0 7.6h5.6l4.4 6.4h-3.1l-4.1-6h-2.8v6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <div class="leading-none">
-        <span class="block text-base font-bold tracking-[0.12em] uppercase">BEBRAND</span>
-        <span class="mt-1 block text-[11px] font-medium tracking-wide text-[var(--header-muted)]">Санкт-Петербург</span>
-      </div>
-    </a>
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-40 text-[var(--header-text)] transition-colors duration-200">
+  <div class="mx-auto flex min-h-18 max-w-7xl items-center justify-between gap-2 px-4 py-3.5 sm:gap-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
+    <div class="lg:justify-self-start">
+      <BrandLockup variant="header" />
+    </div>
 
     <nav class="hidden lg:flex lg:items-center lg:gap-7" aria-label="Основная навигация">
       <div class="relative group">
         <button
           type="button"
-          class="inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-medium transition-colors hover:text-[var(--header-accent)]"
+          class:list={[
+            'inline-flex cursor-pointer items-center gap-1.5 py-2 text-sm font-medium transition-colors hover:text-[var(--header-accent)]',
+            isServicePage && 'text-[#FFC46B] font-semibold',
+          ]}
           aria-expanded="false"
           aria-haspopup="true"
           id="nav-services-btn"
         >
           Услуги
-          <svg class="h-4 w-4 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
           </svg>
         </button>
         <div
           id="nav-services-menu"
-          class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 absolute left-0 top-full pt-2 w-[26rem] transition-opacity duration-150"
+          class="invisible opacity-0 absolute left-0 top-full pt-2 w-[26rem] transition-opacity duration-150"
         >
-          <div class="border border-[var(--header-border)] bg-[var(--header-panel)] p-2 shadow-xl">
+          <div class="rounded-2xl border border-white/15 bg-[#0E1117]/95 p-2 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl">
             {services.map((item) => (
               <a
                 href={item.href}
                 aria-current={currentPath === item.href ? 'page' : undefined}
                 class:list={[
-                  'block border-l-2 px-3.5 py-2.5 no-underline transition-colors hover:bg-[var(--header-panel-hover)]',
-                  currentPath === item.href ? 'border-[#9E1B1E] bg-[#F9ECEC]/50 text-[#9E1B1E]' : 'border-transparent',
+                  'block rounded-xl border px-3.5 py-2.5 no-underline transition-colors hover:border-white/10 hover:bg-white/[0.06]',
+                  currentPath === item.href ? 'border-[#FFC46B]/35 bg-[#9E1B1E]/20 text-[#FFC46B] font-semibold' : 'border-transparent text-white/90',
                 ]}
               >
                 <span class="block text-sm font-semibold">{item.title}</span>
-                <span class="mt-0.5 block text-xs text-[var(--header-muted)]">{item.desc}</span>
+                <span class="mt-0.5 block text-xs text-white/65">{item.desc}</span>
               </a>
             ))}
           </div>
@@ -100,7 +106,7 @@ const services = [
         aria-current={currentPath === '/tseny-i-poshliny/' ? 'page' : undefined}
         class:list={[
           'py-2 text-sm font-medium no-underline transition-colors',
-          currentPath === '/tseny-i-poshliny/' ? 'text-[#9E1B1E] font-semibold' : 'hover:text-[var(--header-accent)]',
+          currentPath === '/tseny-i-poshliny/' ? 'text-[#FFC46B] font-semibold' : 'hover:text-[var(--header-accent)]',
         ]}
       >
         Условия и пошлины
@@ -110,7 +116,7 @@ const services = [
         aria-current={currentPath === '/o-kompanii/' ? 'page' : undefined}
         class:list={[
           'py-2 text-sm font-medium no-underline transition-colors',
-          currentPath === '/o-kompanii/' ? 'text-[#9E1B1E] font-semibold' : 'hover:text-[var(--header-accent)]',
+          currentPath === '/o-kompanii/' ? 'text-[#FFC46B] font-semibold' : 'hover:text-[var(--header-accent)]',
         ]}
       >
         О компании
@@ -120,7 +126,7 @@ const services = [
         aria-current={currentPath === '/kontakty/' ? 'page' : undefined}
         class:list={[
           'py-2 text-sm font-medium no-underline transition-colors',
-          currentPath === '/kontakty/' ? 'text-[#9E1B1E] font-semibold' : 'hover:text-[var(--header-accent)]',
+          currentPath === '/kontakty/' ? 'text-[#FFC46B] font-semibold' : 'hover:text-[var(--header-accent)]',
         ]}
       >
         Контакты
@@ -128,25 +134,16 @@ const services = [
     </nav>
 
     <div class="flex items-center gap-2 md:gap-4 lg:justify-self-end">
-      {hasContactPhone && <div class="hidden text-right leading-tight md:block">
-        <a
-          href={`tel:${primaryPhone?.href}`}
-          data-ym-goal="goal_click_phone"
-          class="block whitespace-nowrap text-sm font-semibold no-underline tabular-nums transition-colors hover:text-[var(--header-accent)]"
-        >
-          {primaryPhone?.display}
-        </a>
-        <span class="block text-[11px] text-[var(--header-muted)]">Телефон для связи</span>
-      </div>}
       {!isHome && <button
         type="button"
         data-open-check-modal
+        data-direction={headerDirection}
         command="show-modal"
         commandfor="check-modal"
         class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-sm bg-[#9E1B1E] px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-[#7E1417] min-[360px]:px-3.5 sm:text-sm md:px-5"
       >
-        <span class="md:hidden">Проверить знак</span>
-        <span class="hidden md:inline">Проверить обозначение</span>
+        <span class="md:hidden">{headerCta.short}</span>
+        <span class="hidden md:inline">{headerCta.full}</span>
       </button>}
       <button
         type="button"
@@ -156,8 +153,11 @@ const services = [
         aria-label="Открыть меню навигации"
         class="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-sm border border-[var(--header-border)] bg-[var(--header-toggle)] hover:bg-[var(--header-mobile-hover)] lg:hidden"
       >
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg data-menu-icon="open" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg data-menu-icon="close" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18" />
         </svg>
       </button>
     </div>
@@ -169,39 +169,22 @@ const services = [
       {services.map((item) => (
         <a
           href={item.href}
+          aria-current={currentPath === item.href ? 'page' : undefined}
           class="mobile-nav-link"
         >
           {item.title}
         </a>
       ))}
       <div class="my-2 border-t border-[var(--header-border)]"></div>
-      <a href="/tseny-i-poshliny/" class="mobile-nav-link">Цены и пошлины</a>
-      <a href="/o-kompanii/" class="mobile-nav-link">О компании</a>
-      <a href="/kontakty/" class="mobile-nav-link">Контакты</a>
-      {hasContactPhone && <div class="mt-3 border-t border-[var(--header-border)] px-2 pt-3">
-        <a href={`tel:${primaryPhone?.href}`} data-ym-goal="goal_click_phone" class="block text-base font-semibold text-[var(--header-accent)] no-underline tabular-nums">
-          {primaryPhone?.display}
-        </a>
-        <span class="mt-0.5 block text-xs text-[var(--header-muted)]">Телефон для связи</span>
-      </div>}
+      <a href="/tseny-i-poshliny/" aria-current={currentPath === '/tseny-i-poshliny/' ? 'page' : undefined} class="mobile-nav-link">Цены и пошлины</a>
+      <a href="/o-kompanii/" aria-current={currentPath === '/o-kompanii/' ? 'page' : undefined} class="mobile-nav-link">О компании</a>
+      <a href="/kontakty/" aria-current={currentPath === '/kontakty/' ? 'page' : undefined} class="mobile-nav-link">Контакты</a>
     </div>
   </div>
 </header>
 
 <style>
-  header {
-    --header-text: var(--ink-primary);
-    --header-muted: var(--ink-muted);
-    --header-accent: var(--accent-crimson);
-    --header-border: var(--border-hairline);
-    --header-panel: #fff;
-    --header-panel-hover: #f6f4ef;
-    --header-toggle: #fff;
-    --header-mobile-panel: #f6f4ef;
-    --header-mobile-hover: #ede9e0;
-  }
-
-  .home-header {
+  .site-header {
     --header-text: #fff;
     --header-muted: #c2c7d0;
     --header-accent: #ffd3d2;
@@ -211,13 +194,40 @@ const services = [
     --header-toggle: rgb(14 17 23 / 70%);
     --header-mobile-panel: var(--header-panel);
     --header-mobile-hover: var(--header-panel-hover);
+    background-color: transparent;
+    border-bottom: 0;
   }
 
-  .home-header :focus-visible {
+  .site-header.is-scrolled {
+    background-color: rgb(14 17 23 / 76%);
+    backdrop-filter: blur(14px);
+  }
+
+  /* Desktop navigation remains fixed; only the full-width background is removed. */
+  @media (min-width: 1024px) {
+    .site-header { position: fixed; }
+    .site-header.is-scrolled { background-color: transparent; backdrop-filter: none; }
+    .site-header > div:first-child { min-height: 4rem; padding-block: 0.5rem; }
+    .site-header nav { gap: 1.5rem; text-shadow: 0 1px 5px #0e1117, 0 0 12px #0e1117; }
+  }
+
+  .site-header #nav-services-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .site-header :focus-visible {
     outline-color: var(--header-accent);
   }
 
-  .home-header #mobile-nav-panel {
+  .site-header #mobile-menu-toggle[aria-expanded="true"] [data-menu-icon="open"] {
+    display: none;
+  }
+
+  .site-header #mobile-menu-toggle[aria-expanded="true"] [data-menu-icon="close"] {
+    display: block;
+  }
+
+  .site-header #mobile-nav-panel {
     max-height: calc(100dvh - 4.5rem);
     overflow-y: auto;
   }
@@ -225,10 +235,18 @@ const services = [
   .mobile-nav-link {
     display: block;
     padding: 0.625rem 0.5rem;
+    border-left: 2px solid transparent;
     font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25rem;
     text-decoration: none;
+  }
+
+  .mobile-nav-link[aria-current="page"] {
+    color: #ffc46b;
+    font-weight: 600;
+    background: rgb(255 196 107 / 10%);
+    border-left-color: #ffc46b;
   }
 
   .mobile-nav-link:hover {
@@ -237,6 +255,57 @@ const services = [
 </style>
 
 <script>
+  const siteHeader = document.getElementById('site-header');
+  const syncHeaderScroll = () => {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 16);
+  };
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
+  const servicesBtn = document.getElementById('nav-services-btn');
+  const servicesMenu = document.getElementById('nav-services-menu');
+  const servicesGroup = servicesBtn?.closest('.group');
+
+  const setServicesOpen = (open) => {
+    if (!servicesBtn || !servicesMenu) return;
+    servicesBtn.setAttribute('aria-expanded', String(open));
+    servicesMenu.classList.toggle('invisible', !open);
+    servicesMenu.classList.toggle('opacity-0', !open);
+    servicesMenu.classList.toggle('visible', open);
+    servicesMenu.classList.toggle('opacity-100', open);
+  };
+
+  if (servicesBtn && servicesMenu) {
+    let lastHoverOpenAt = 0;
+    servicesBtn.addEventListener('click', () => {
+      if (Date.now() - lastHoverOpenAt < 300) {
+        setServicesOpen(true);
+        return;
+      }
+      const expanded = servicesBtn.getAttribute('aria-expanded') === 'true';
+      setServicesOpen(!expanded);
+    });
+    servicesGroup?.addEventListener('mouseenter', () => {
+      if (servicesBtn.getAttribute('aria-expanded') !== 'true') {
+        lastHoverOpenAt = Date.now();
+      }
+      setServicesOpen(true);
+    });
+    servicesGroup?.addEventListener('mouseleave', () => setServicesOpen(false));
+    servicesGroup?.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && servicesGroup.contains(event.relatedTarget)) {
+        return;
+      }
+      setServicesOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (servicesGroup && event.target instanceof Node && !servicesGroup.contains(event.target)) {
+        setServicesOpen(false);
+      }
+    });
+  }
+
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const mobilePanel = document.getElementById('mobile-nav-panel');
 
@@ -252,11 +321,29 @@ const services = [
       setMenuOpen(!expanded);
     });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+    document.addEventListener('click', (event) => {
+      if (
+        toggleBtn.getAttribute('aria-expanded') === 'true' &&
+        event.target instanceof Node &&
+        !mobilePanel.contains(event.target) &&
+        !toggleBtn.contains(event.target)
+      ) {
         setMenuOpen(false);
-        toggleBtn.focus();
       }
     });
   }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (servicesBtn?.getAttribute('aria-expanded') === 'true') {
+      setServicesOpen(false);
+      servicesBtn.focus();
+    }
+    if (toggleBtn && mobilePanel && toggleBtn.getAttribute('aria-expanded') === 'true') {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.setAttribute('aria-label', 'Открыть меню навигации');
+      mobilePanel.hidden = true;
+      toggleBtn.focus();
+    }
+  });
 </script>

@@ -89,7 +89,7 @@ const scenarios: ScenarioItem[] = [
     tools: [
       'Подготовка документов для регистрации программы или базы данных',
       'Оформление пакета материалов для обращения в реестр ПО',
-      'Первый шаг: уточните цель оформления (без отправки исходного кода)',
+      'Первый шаг: опишите назначение программы и состав команды (без исходного кода)',
     ],
     primaryLink: { label: 'Программы и реестр ПО', href: '/programmy-evm-i-reestr-po/' },
     secondaryLink: { label: 'Договоры', href: '/dogovory-i-franshiza/' },
@@ -199,9 +199,7 @@ const scenarios: ScenarioItem[] = [
                 {tab.label}
               </span>
             </span>
-            <span class="scenario-tab-arrow text-sm transition-transform duration-200" aria-hidden="true">
-              →
-            </span>
+            <span class="scenario-tab-arrow text-sm transition-transform duration-200" aria-hidden="true"></span>
           </button>
         ))}
       </div>
@@ -255,14 +253,12 @@ const scenarios: ScenarioItem[] = [
                   href={tab.primaryLink.href}
                   class="btn-sheen inline-flex min-h-[46px] items-center justify-center rounded-xl bg-[#9E1B1E] px-5 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-colors hover:bg-[#B22226]"
                 >
-                  {tab.primaryLink.label} →
-                </a>
+                  {tab.primaryLink.label}</a>
                 <a
                   href={tab.secondaryLink.href}
                   class="text-sm font-medium text-white/80 no-underline transition-colors hover:text-[#FFC46B]"
                 >
-                  {tab.secondaryLink.label} →
-                </a>
+                  {tab.secondaryLink.label}</a>
               </div>
             </div>
           ))}
@@ -330,14 +326,12 @@ const scenarios: ScenarioItem[] = [
                 href={tab.primaryLink.href}
                 class="btn-sheen inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-4 py-2.5 text-sm font-semibold text-white no-underline shadow-[0_10px_24px_rgba(158,27,30,0.35)] transition-colors hover:bg-[#B22226]"
               >
-                {tab.primaryLink.label} →
-              </a>
+                {tab.primaryLink.label}</a>
               <a
                 href={tab.secondaryLink.href}
                 class="inline-flex min-h-[36px] items-center justify-center text-xs font-medium text-white/80 no-underline hover:text-[#FFC46B]"
               >
-                {tab.secondaryLink.label} →
-              </a>
+                {tab.secondaryLink.label}</a>
             </div>
           </div>
         </div>

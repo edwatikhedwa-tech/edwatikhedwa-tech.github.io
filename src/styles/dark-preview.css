@@ -25,8 +25,8 @@ html.bebrand-dark h4 {
   color: #f8fafc;
 }
 
-/* Sticky internal header */
-html.bebrand-dark header:not(.home-header) {
+/* Sticky internal header (minimal quiz chrome only; #site-header manages its own top/scroll states) */
+html.bebrand-dark header:not(.home-header):not(.site-header) {
   --header-text: #f3f5f8;
   --header-muted: #a7b0be;
   --header-accent: #ffc46b;
@@ -76,6 +76,16 @@ html.bebrand-dark main .bg-\[\#F7F8FA\] .bg-white {
   backdrop-filter: blur(10px);
 }
 
+/* Shared glass-card treatment for production content surfaces. */
+html.bebrand-dark main :is(section, article, div).bg-white {
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 1rem !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
 /* Typography contrast on dark graphite */
 html.bebrand-dark main .text-\[\#121519\],
 html.bebrand-dark #check-modal .text-\[\#121519\] {
@@ -118,26 +128,48 @@ html.bebrand-dark #calculator label:has(input:checked) {
 }
 
 html.bebrand-dark .table-wrapper {
-  border-color: rgba(255, 255, 255, 0.12);
-  background-color: #141923;
-  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: 1rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(24px);
 }
 
+html.bebrand-dark .data-table {
+  border: none;
+  background: transparent;
+}
 
 html.bebrand-dark .data-table thead th {
-  background-color: #1b212c;
-  color: #f3f5f8;
-  border-bottom-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 html.bebrand-dark .data-table tbody td,
 html.bebrand-dark .data-table tbody th {
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  color: #d6dde8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+html.bebrand-dark .data-table tbody th {
+  color: #ffffff;
 }
 
 html.bebrand-dark .data-table tbody tr:hover {
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+@container (width < 780px) {
+  html.bebrand-dark .data-table--stack tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  html.bebrand-dark .data-table--stack tbody th {
+    color: #ffffff;
+  }
+  html.bebrand-dark .data-table--stack tbody td[data-label]::before {
+    color: #ffc46b;
+  }
 }
 
 /* Forms, FeeCalculator & CheckModal */
@@ -157,10 +189,10 @@ html.bebrand-dark dialog::backdrop {
 html.bebrand-dark .field-input,
 html.bebrand-dark select.field-input,
 html.bebrand-dark textarea.field-input {
-  background-color: #181e29;
+  background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
 }
 
 html.bebrand-dark .field-input:focus {
@@ -188,7 +220,7 @@ html.bebrand-dark .pill-radio-label {
   background-color: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.85);
-  border-radius: 0.625rem;
+  border-radius: 0.75rem;
 }
 
 html.bebrand-dark .pill-radio-label:has(input:checked) {
@@ -198,6 +230,14 @@ html.bebrand-dark .pill-radio-label:has(input:checked) {
 }
 
 /* FAQ Accordion */
+html.bebrand-dark main .faq-accordion {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(24px);
+}
+
 html.bebrand-dark .faq-accordion details {
   border-bottom-color: rgba(255, 255, 255, 0.12);
 }
@@ -208,6 +248,63 @@ html.bebrand-dark .faq-accordion summary {
 
 html.bebrand-dark .faq-accordion summary:hover {
   color: #ffc46b;
+}
+
+/* Desktop alignment contract; existing narrow-screen layout stays unchanged. */
+@media (min-width: 1024px) {
+  html.bebrand-dark {
+    --control-radius: 0.75rem;
+    --surface-radius: 1rem;
+  }
+
+  /* The canvas reset above must not erase the top/bottom edges of framed sections. */
+  html.bebrand-dark main section:is(.bg-white, .contact-card):not(#calculator) {
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: var(--surface-radius) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+  }
+
+  html.bebrand-dark :is(.btn-sheen, [data-open-check-modal]) {
+    min-height: 3rem;
+    border: 1px solid transparent;
+    border-radius: var(--control-radius);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  html.bebrand-dark #check-modal [data-close-modal] {
+    border-radius: var(--control-radius);
+  }
+
+  html.bebrand-dark [data-lead-form] {
+    line-height: 1.5;
+  }
+
+  html.bebrand-dark [data-lead-form] .field-input {
+    min-height: 3rem;
+    border-radius: var(--control-radius);
+    line-height: 1.5;
+  }
+
+  html.bebrand-dark [data-lead-form] textarea.field-input {
+    resize: vertical;
+  }
+
+  html.bebrand-dark [data-lead-form] button[type='submit'] {
+    margin-top: 1.5rem;
+  }
+
+  html.bebrand-dark main [data-lead-form] label[for$='-consent'],
+  html.bebrand-dark #check-modal [data-lead-form] label[for$='-consent'] {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
 }
 
 /* Footer */

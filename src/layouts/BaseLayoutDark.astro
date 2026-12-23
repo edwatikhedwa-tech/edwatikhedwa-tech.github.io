@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/dark-preview.css';
+import '../styles/premium-quiz.css';
 import siteConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -92,11 +93,23 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
       <slot />
     </main>
 
-    {!minimalChrome && <Footer />}
-    <CheckModal />
     <CookieNotice />
+    {!minimalChrome && <Footer />}
+    <button type="button" class="premium-button quick-contact" data-open-check-modal aria-haspopup="dialog" aria-controls="check-modal">Обсудить задачу <span aria-hidden="true">↗</span></button>
+    <button type="button" class="back-to-top" data-back-to-top aria-label="Вернуться наверх" hidden>↑</button>
+    <CheckModal />
 
     <script>
+      const toTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+      const syncTop = () => { if (toTop) toTop.hidden = window.scrollY < 600; };
+      toTop?.addEventListener('click', () => window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
+      window.addEventListener('scroll', syncTop, {passive:true}); syncTop();
+      if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        document.querySelectorAll<HTMLElement>('[data-gold-entry]').forEach(card => {
+          card.addEventListener('pointermove', event => { const r = card.getBoundingClientRect(); card.style.setProperty('--entry-rx', `${((event.clientY-r.top)/r.height-.5)*-3}deg`); card.style.setProperty('--entry-ry', `${((event.clientX-r.left)/r.width-.5)*3}deg`); });
+          card.addEventListener('pointerleave', () => { card.style.setProperty('--entry-rx','0deg'); card.style.setProperty('--entry-ry','0deg'); });
+        });
+      }
       // Global Yandex Metrika goal dispatcher
       const reachGoal = (goalId: string) => {
         if (!goalId) return;
@@ -218,7 +231,8 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
           let ok = false;
           try {
             const res = await fetch(action, { method: 'POST', body: new FormData(form) });
-            ok = res.ok;
+            const response = res.headers.get('content-type')?.includes('application/json') ? await res.json() : null;
+            ok = res.ok && response?.ok === true;
           } catch {
             ok = false;
           }

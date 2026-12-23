@@ -1,0 +1,39 @@
+/* One gold action language, shared by quiz and site entry points. */
+html.bebrand-dark :is(.premium-button, [data-open-check-modal], [data-page-hero-cta], #calc-submit-btn) {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .75rem;
+  min-height: 48px; padding: .85rem 1.4rem; border: 1px solid #ffe5b4 !important; border-radius: 12px;
+  background: linear-gradient(115deg, #a7793e 0%, #e4bd7d 25%, #ffe1a6 48%, #d2a15d 75%, #edcc91 100%) !important;
+  color: #20170d !important; font: 600 .875rem/1.4 var(--font-sans); text-decoration: none;
+  box-shadow: inset 0 1px 0 #fff7dcaa, inset 0 -2px 0 #6c461e66, 0 7px 22px #0005;
+  cursor: pointer; transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+html.bebrand-dark :is(.premium-button, [data-open-check-modal], [data-page-hero-cta], #calc-submit-btn):hover {
+  transform: translateY(-2px); filter: brightness(1.07); box-shadow: inset 0 1px 0 #fff7dc, 0 10px 28px #d9ac5b25, 0 8px 18px #0005;
+}
+html.bebrand-dark :is(.premium-button, [data-open-check-modal], [data-page-hero-cta], #calc-submit-btn):focus-visible { outline: 2px solid #fff0cb; outline-offset: 4px; }
+html.bebrand-dark :is(.premium-button, [data-open-check-modal], [data-page-hero-cta], #calc-submit-btn):active { transform: translateY(0); }
+html.bebrand-dark button:disabled { cursor: wait; }
+html:has(#check-modal[open]) { overflow: hidden; }
+html { scroll-padding-top: 88px; }
+.gold-entry { position: relative; padding: clamp(24px, 3vw, 38px); border: 1px solid #d5ab6866; border-radius: 20px; background: radial-gradient(ellipse at 10% 0%, #c49a4920, transparent 70%), linear-gradient(135deg,#24272d,#121720); box-shadow: inset 0 1px 0 #fff0c52a, 0 22px 60px #0005; color: #f5f0e8; transform: perspective(1000px) rotateX(var(--entry-rx,0deg)) rotateY(var(--entry-ry,0deg)); transition: transform 180ms ease, border-color 180ms ease; }
+.gold-entry:hover { border-color: #e2bc7caa; }
+.gold-entry__eyebrow { color: #dcb779; font: 600 10px/1.6 var(--font-sans); letter-spacing: .14em; }
+.gold-entry h3 { margin: 20px 0 14px; color: #fff3dc; font: 600 clamp(28px,3vw,40px)/1.07 var(--font-display),serif; }
+.gold-entry p { margin: 0; color: #c9c8c4; font-size: 15px; line-height: 1.7; max-width: 56ch; }
+.gold-entry__steps { list-style: none; padding: 18px 0; margin: 24px 0; border-top: 1px solid #d7ad6830; border-bottom: 1px solid #d7ad6830; display: grid; gap: 12px; font-size: 13px; }
+.gold-entry__steps span { color: #dcb779; margin-right: 12px; font-variant-numeric: tabular-nums; }
+.gold-entry .premium-button { width: 100%; }
+.gold-entry small { display: block; margin-top: 16px; color: #aaa9a5; font-size: 12px; line-height: 1.6; }
+.gold-calc-entry { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; border-block: 1px solid #d7ad6833; }
+.gold-calc-entry h2 { margin: 8px 0 12px; color: #fff0d4; font: 600 30px/1.15 var(--font-display),serif; }
+.gold-calc-entry p { max-width: 65ch; color: #c1c3c6; font-size: 14px; line-height: 1.7; }
+.gold-calc-entry button { flex-shrink: 0; }
+.quick-contact { position: fixed !important; right: 24px; bottom: 24px; z-index: 45; }
+.back-to-top { position: fixed; right: 24px; bottom: 90px; z-index: 45; width: 44px; height: 44px; border: 1px solid #e6c69166; border-radius: 50%; background: #171d28ee; color: #ffe2aa; font-size: 20px; cursor: pointer; }
+.back-to-top[hidden] { display: none; }
+@media (max-width: 700px) { .gold-calc-entry { flex-direction: column; align-items: flex-start; } .quick-contact { right: 14px; bottom: 14px; } .back-to-top { right: 14px; bottom: 78px; } }
+@media (prefers-reduced-motion: reduce) { .gold-entry, html.bebrand-dark :is(.premium-button,[data-open-check-modal],[data-page-hero-cta],#calc-submit-btn) { transition: none; transform: none !important; } }
+
+html.bebrand-dark main :is(aside, section.bg-white, div.rounded-2xl):has(.gold-entry) { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; backdrop-filter: none !important; }
+html.bebrand-dark #check-modal .uq-field select { display:block; width:100%; min-height:48px; margin-top:8px; padding:10px 12px; border:1px solid #555b64; border-radius:10px; background:#1b222d; color:#f5f1e9; }
+html.bebrand-dark #check-modal .uq-field select:focus-visible { outline:2px solid #ffc46b; outline-offset:2px; }

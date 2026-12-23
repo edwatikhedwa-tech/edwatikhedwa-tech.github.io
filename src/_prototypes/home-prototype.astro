@@ -23,7 +23,7 @@ const serviceSelectorScenarios = [
     term: '6–9 мес. (стандарт) / 2–3 мес. (ускоренно)',
     doc: 'Свидетельство Роспатента на товарный знак',
     href: '/tovarnye-znaki/',
-    cta: 'Подробнее о регистрации знака →',
+    cta: 'Подробнее о регистрации знака',
   },
   {
     id: 'marketplace',
@@ -35,7 +35,7 @@ const serviceSelectorScenarios = [
     term: 'Заявка с датой приоритета — до 5 рабочих дней',
     doc: 'Форма 940 при подаче + свидетельство / патент',
     href: '/zashchita-i-spory/',
-    cta: 'Защита на маркетплейсах →',
+    cta: 'Защита на маркетплейсах',
   },
   {
     id: 'patent',
@@ -47,7 +47,7 @@ const serviceSelectorScenarios = [
     term: 'Зависит от объекта патентования',
     doc: 'Патент РФ на изобретение, полезную модель или промобразец',
     href: '/patentovanie/',
-    cta: 'Подробнее о патентовании →',
+    cta: 'Подробнее о патентовании',
   },
   {
     id: 'software',
@@ -59,7 +59,7 @@ const serviceSelectorScenarios = [
     term: '2–6 мес. (Роспатент)',
     doc: 'Свидетельство о госрегистрации программы для ЭВМ / БД',
     href: '/programmy-evm-i-reestr-po/',
-    cta: 'Регистрация ПО и Реестр Минцифры →',
+    cta: 'Регистрация ПО и Реестр Минцифры',
   },
   {
     id: 'franchise',
@@ -71,7 +71,7 @@ const serviceSelectorScenarios = [
     term: '~2 мес. (регистрация в ФИПС)',
     doc: 'Зарегистрированный в Роспатенте договор',
     href: '/dogovory-i-franshiza/',
-    cta: 'Подробнее о договорах и франшизе →',
+    cta: 'Подробнее о договорах и франшизе',
   },
   {
     id: 'dispute',
@@ -83,7 +83,7 @@ const serviceSelectorScenarios = [
     term: 'Досудебная претензия — 30 дней по закону',
     doc: 'Правовая позиция, возражение или исковое заявление',
     href: '/zashchita-i-spory/',
-    cta: 'Перейти в раздел защиты и споров →',
+    cta: 'Перейти в раздел защиты и споров',
   },
 ];
 
@@ -459,7 +459,7 @@ const faqItems: FaqItem[] = [
             ]}
           >
             <span>{sc.label}</span>
-            <span class="text-xs font-normal text-[#4E5560]">→</span>
+            <span class="text-xs font-normal text-[#4E5560]"></span>
           </button>
         ))}
       </div>
@@ -495,8 +495,7 @@ const faqItems: FaqItem[] = [
                   data-focus-brand
                   class="text-sm font-semibold text-[#121519] hover:text-[#9E1B1E] no-underline"
                 >
-                  Проверить название бесплатно →
-                </a>
+                  Проверить название бесплатно</a>
               </div>
             </div>
 
@@ -571,8 +570,7 @@ const faqItems: FaqItem[] = [
                 </td>
                 <td data-label="Страница">
                   <a href={row.href} class="font-semibold text-[#9E1B1E] hover:underline no-underline whitespace-nowrap">
-                    Подробнее →
-                  </a>
+                    Подробнее</a>
                 </td>
               </tr>
             ))}
@@ -585,8 +583,7 @@ const faqItems: FaqItem[] = [
           Государственные пошлины Роспатента оплачиваются отдельно по действующим ставкам 2026 года и не входят в гонорар.
         </p>
         <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">
-          Подробный разбор тарифов и пошлин 2026 →
-        </a>
+          Подробный разбор тарифов и пошлин 2026</a>
       </div>
     </div>
   </section>
@@ -727,8 +724,7 @@ const faqItems: FaqItem[] = [
             <div>
               <span class="block text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Мессенджер</span>
               <a href={siteConfig.contacts.telegramUrl} target="_blank" rel="noopener noreferrer" data-ym-goal="goal_click_messenger" class="font-medium text-[#9E1B1E] hover:underline no-underline">
-                Написать в Telegram →
-              </a>
+                Написать в Telegram</a>
             </div>
           </address>
           <div class="mt-6">
@@ -756,8 +752,8 @@ const faqItems: FaqItem[] = [
         {' '}Индексация закрыта (<code>noindex, nofollow</code>), основная страница <code>/</code> не изменялась.
       </p>
       <div class="flex gap-4">
-        <a href="/hero-prototype/" class="font-semibold text-[#121519] hover:text-[#9E1B1E] no-underline">Первый экран →</a>
-        <a href="/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">Текущая главная →</a>
+        <a href="/hero-prototype/" class="font-semibold text-[#121519] hover:text-[#9E1B1E] no-underline">Первый экран</a>
+        <a href="/" class="font-semibold text-[#9E1B1E] hover:underline no-underline">Текущая главная</a>
       </div>
     </div>
   </section>

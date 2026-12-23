@@ -11,13 +11,14 @@
       { "display": "+7 (903) 097-86-52", "href": "+79030978652" }
     ],
     "email": "s.tihomirova@be-brand.ru",
-    "telegramUrl": "https://t.me/bebrand_spb",
+    "telegramUrl": "https://t.me/JustBeachBum",
     "maxUrl": "",
     "city": "Санкт-Петербург",
     "streetAddress": "Октябрьская набережная, 44, стр. 1"
   },
   "legal": {
-    "entityName": "Индивидуальный предприниматель Тихомиров Эдуард Юрьевич",
+    "entityName": "ИП Тихомиров Э.Ю.",
+    "shortName": "ИП Тихомиров Э.Ю.",
     "inn": "532202787073",
     "ogrnip": "322784700083659",
     "contractModel": "Договоры с клиентами заключаются с ИП Тихомировым Эдуардом Юрьевичем."

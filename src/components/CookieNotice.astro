@@ -2,35 +2,55 @@
   id="cookie-notice"
   hidden
   aria-label="Уведомление об использовании файлов cookie"
-  class="fixed bottom-3 right-3 z-30 max-w-[300px] rounded-xl border border-white/15 bg-[#121519]/90 px-3 py-1.5 text-white/85 shadow-md backdrop-blur-md max-sm:left-3 max-sm:right-3 max-sm:max-w-none max-sm:bottom-2.5"
+  class="mx-auto my-6 w-[calc(100%-2rem)] max-w-7xl rounded-xl border border-white/15 bg-[#121519]/90 p-3 text-white/85 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
 >
-  <div class="flex items-center justify-between gap-3">
+  <div class="cookie-content flex items-center justify-between gap-3">
     <p class="text-xs leading-snug text-white/90">
       Используем cookie и аналитику.{' '}
-      <a href="/privacy/" class="text-[#FFC46B] underline hover:text-white">Политика ПДн</a>
+      <a href="/privacy/" class="text-[#FFC46B] underline hover:text-white">Политика конфиденциальности</a>
     </p>
     <button
       type="button"
       id="cookie-accept-btn"
-      class="min-h-[34px] shrink-0 rounded-lg border border-white/20 bg-white/12 px-3 py-1 text-xs font-semibold text-white hover:bg-white/22 cursor-pointer"
+      class="min-h-[44px] shrink-0 rounded-lg border border-white/20 bg-white/12 px-4 py-2 text-xs font-semibold text-white hover:bg-white/22 cursor-pointer"
     >
       Понятно
     </button>
   </div>
 </aside>
 
+<style>
+  @media (min-width: 1024px) {
+    #cookie-notice {
+      width: calc(100% - 4rem);
+      max-width: 76rem;
+      margin: 0 auto 2rem;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      background: rgba(20, 25, 35, 0.72);
+      box-shadow: none;
+    }
+    .cookie-content { align-items: center; gap: 1.25rem; }
+    .cookie-content p { font-size: 0.875rem; line-height: 1.6; }
+    .cookie-content a { display: inline-block; text-underline-offset: 3px; }
+    #cookie-accept-btn { min-height: 3rem; border-radius: 0.75rem; font-size: 0.875rem; }
+  }
+</style>
+
 <script>
   const notice = document.getElementById('cookie-notice');
   const acceptBtn = document.getElementById('cookie-accept-btn');
   try {
-    if (notice && !localStorage.getItem('bebrand_spb_cookie_ack')) {
-      notice.hidden = false;
-    }
-    acceptBtn?.addEventListener('click', () => {
-      localStorage.setItem('bebrand_spb_cookie_ack', '1');
-      if (notice) notice.hidden = true;
-    });
+    if (notice) notice.hidden = Boolean(localStorage.getItem('bebrand_spb_cookie_ack'));
   } catch {
-    // Ignore storage access errors
+    if (notice) notice.hidden = false;
   }
+  acceptBtn?.addEventListener('click', () => {
+    try {
+      localStorage.setItem('bebrand_spb_cookie_ack', '1');
+    } catch {
+      // Dismiss for this page even when persistent storage is unavailable.
+    }
+    if (notice) notice.hidden = true;
+  });
 </script>

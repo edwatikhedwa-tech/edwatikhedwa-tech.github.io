@@ -22,126 +22,126 @@ const initial = calculateTrademarkBudget({
 <section
   id="calculator"
   aria-labelledby={headingId}
-  class="border border-[#121519] bg-white shadow-[6px_6px_0_0_#D6DAE2]"
-  data-impeccable-ignore="hard-offset-shadow"
+  class="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.06] text-[#F3F5F8] shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl"
   data-bureau-std={siteConfig.prices.trademarkStandard}
   data-bureau-acc={siteConfig.prices.trademarkAccelerated}
 >
-  <div class="border-b border-[#D6DAE2] bg-[#ECEEF2]/60 px-6 py-6 sm:px-8 lg:px-10">
-    <div class="grid gap-4 lg:grid-cols-12 lg:items-end">
+  <div class="border-b border-white/10 px-6 py-5 sm:px-8 lg:px-10">
+    <div class="grid gap-3 lg:grid-cols-12 lg:items-center lg:gap-6">
       <div class="lg:col-span-6">
-        <h2 id={headingId} class="text-2xl font-semibold tracking-tight text-[#121519] sm:text-3xl">
-          Предварительный расчёт расходов на регистрацию
+        <h2 id={headingId} class="font-sans text-xl font-semibold text-white sm:text-2xl">
+          Расчёт госпошлин за регистрацию
         </h2>
-        <p class="mt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#9E1B1E]">
-          Проверьте актуальные тарифы и применимость параметров перед оплатой.
-        </p>
       </div>
-      <p class="text-sm sm:text-base text-[#4E5560] lg:col-span-6">
-        Выберите параметры, чтобы увидеть предварительный расчёт. Проверьте актуальные тарифы и применимость параметров до оплаты.
+      <p class="text-sm leading-relaxed text-white/75 lg:col-span-6">
+        Выберите параметры заявки, чтобы увидеть сумму государственных пошлин. Стоимость услуг бюро рассчитывается отдельно.
       </p>
     </div>
   </div>
 
   <div class="grid lg:grid-cols-12">
     <!-- Левая панель: контролы -->
-    <div class="space-y-6 p-6 sm:p-8 lg:col-span-7 lg:p-10">
+    <div class="flex flex-col justify-between gap-5 p-6 sm:p-8 lg:col-span-7 lg:p-9">
       <fieldset>
-        <legend class="text-sm font-semibold text-[#121519]">1. Тип обозначения</legend>
-        <div class="mt-2.5 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-          <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2.5 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC] has-[:checked]:text-[#9E1B1E]">
-            <input type="radio" name="calc_designation" value="word" checked class="accent-[#9E1B1E]" />
+        <legend class="text-sm font-semibold text-[#F3F5F8]">1. Тип обозначения</legend>
+        <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+            <input type="radio" name="calc_designation" value="word" checked class="calc-radio" />
             <span>Словесное</span>
           </label>
-          <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2.5 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC] has-[:checked]:text-[#9E1B1E]">
-            <input type="radio" name="calc_designation" value="figurative" class="accent-[#9E1B1E]" />
+          <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+            <input type="radio" name="calc_designation" value="figurative" class="calc-radio" />
             <span>Изобразительное</span>
           </label>
-          <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2.5 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC] has-[:checked]:text-[#9E1B1E]">
-            <input type="radio" name="calc_designation" value="combined" class="accent-[#9E1B1E]" />
+          <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+            <input type="radio" name="calc_designation" value="combined" class="calc-radio" />
             <span>Комбинированное</span>
           </label>
         </div>
       </fieldset>
 
-      <div class="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label for="calc-classes" class="block text-sm font-semibold text-[#121519]">
-            2. Количество классов МКТУ (1–45)
-          </label>
-          <div class="mt-2 flex items-center gap-3">
-            <input
-              id="calc-classes"
-              type="range"
-              min="1"
-              max="45"
-              value="1"
-              class="w-full accent-[#9E1B1E] cursor-pointer"
-            />
-            <input
-              id="calc-classes-num"
-              type="number"
-              min="1"
-              max="45"
-              value="1"
-              aria-label="Количество классов МКТУ числом"
-              class="w-20 min-h-[44px] rounded-sm border border-[#B8B1A3] px-2.5 text-center text-sm font-semibold tabular-nums"
-            />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <div>
+            <label for="calc-classes" class="block text-sm font-semibold text-[#F3F5F8]">
+              2. Количество классов МКТУ (1–45)
+            </label>
+            <div class="mt-3 flex items-center gap-3">
+              <input
+                id="calc-classes"
+                type="range"
+                min="1"
+                max="45"
+                value="1"
+                class="calc-range min-w-0 flex-1 cursor-pointer"
+              />
+              <input
+                id="calc-classes-num"
+                type="number"
+                min="1"
+                max="45"
+                value="1"
+                aria-label="Количество классов МКТУ числом"
+                class="calc-number field-input w-20 min-h-[44px] shrink-0 rounded-xl border border-white/20 bg-white/[0.08] px-2.5 text-center text-sm font-semibold text-white tabular-nums"
+              />
+            </div>
           </div>
-          <p class="mt-1.5 text-xs text-[#4E5560]">За каждый доп. класс: +3 500 ₽ при подаче; от 6-го класса: +2 000 ₽ на этапе выдачи.</p>
+          <p class="mt-2.5 text-xs leading-relaxed text-white/70">За каждый доп. класс: +3 500 ₽ при подаче; от 6-го класса: +2 000 ₽ на этапе выдачи.</p>
         </div>
 
-        <div>
-          <label for="calc-extra-items" class="block text-sm font-semibold text-[#121519]">
-            3. Позиций сверх 10 в классах
-          </label>
-          <div class="mt-2 flex items-center gap-3">
-            <input
-              id="calc-extra-items"
-              type="range"
-              min="0"
-              max="100"
-              value="0"
-              class="w-full accent-[#9E1B1E] cursor-pointer"
-            />
-            <input
-              id="calc-extra-items-num"
-              type="number"
-              min="0"
-              max="100"
-              value="0"
-              aria-label="Количество позиций сверх 10 числом"
-              class="w-20 min-h-[44px] rounded-sm border border-[#B8B1A3] px-2.5 text-center text-sm font-semibold tabular-nums"
-            />
+        <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-4">
+          <div>
+            <label for="calc-extra-items" class="block text-sm font-semibold text-[#F3F5F8]">
+              3. Позиций сверх 10 в классах
+            </label>
+            <div class="mt-3 flex items-center gap-3">
+              <input
+                id="calc-extra-items"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                class="calc-range min-w-0 flex-1 cursor-pointer"
+              />
+              <input
+                id="calc-extra-items-num"
+                type="number"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Количество позиций сверх 10 числом"
+                class="calc-number field-input w-20 min-h-[44px] shrink-0 rounded-xl border border-white/20 bg-white/[0.08] px-2.5 text-center text-sm font-semibold text-white tabular-nums"
+              />
+            </div>
           </div>
-          <p class="mt-1.5 text-xs text-[#4E5560]">До 10 позиций в каждом классе входят в базовую пошлину; свыше — +500 ₽/поз.</p>
+          <p class="mt-2.5 text-xs leading-relaxed text-white/70">До 10 позиций в каждом классе входят в базовую пошлину; свыше — +500 ₽/поз.</p>
         </div>
       </div>
 
-      <div class="grid gap-5 sm:grid-cols-2">
-        <fieldset>
-          <legend class="text-sm font-semibold text-[#121519]">4. Срок рассмотрения</legend>
-          <div class="mt-2.5 space-y-2">
-            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
-              <input type="radio" name="calc_speed" value="standard" checked class="accent-[#9E1B1E]" />
+      <div class="grid gap-4 sm:grid-cols-2">
+        <fieldset class="flex flex-col">
+          <legend class="text-sm font-semibold text-[#F3F5F8]">4. Срок рассмотрения</legend>
+          <div class="mt-2.5 grid flex-1 gap-2.5">
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+              <input type="radio" name="calc_speed" value="standard" checked class="calc-radio" />
               <span>Стандартный вариант</span>
             </label>
-            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
-              <input type="radio" name="calc_speed" value="accelerated" class="accent-[#9E1B1E]" />
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+              <input type="radio" name="calc_speed" value="accelerated" class="calc-radio" />
               <span>Ускоренный вариант</span>
             </label>
           </div>
         </fieldset>
 
-        <fieldset>
-          <legend class="text-sm font-semibold text-[#121519]">5. Формат свидетельства</legend>
-          <div class="mt-2.5 space-y-2">
-            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
-              <input type="radio" name="calc_cert" value="electronic" checked class="accent-[#9E1B1E]" />
+        <fieldset class="flex flex-col">
+          <legend class="text-sm font-semibold text-[#F3F5F8]">5. Формат свидетельства</legend>
+          <div class="mt-2.5 grid flex-1 gap-2.5">
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+              <input type="radio" name="calc_cert" value="electronic" checked class="calc-radio" />
               <span>Электронное (0 ₽)</span>
             </label>
-            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-sm border border-[#B8B1A3] px-3.5 py-2 text-sm font-medium text-[#121519] has-[:checked]:border-[#9E1B1E] has-[:checked]:bg-[#F9ECEC]">
-              <input type="radio" name="calc_cert" value="paper" class="accent-[#9E1B1E]" />
+            <label class="flex min-h-[48px] cursor-pointer items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-white/85 transition-colors hover:border-white/30 hover:bg-white/[0.07] has-[:checked]:border-[#FFC46B]/55 has-[:checked]:bg-[#9E1B1E]/25 has-[:checked]:text-[#FFC46B]">
+              <input type="radio" name="calc_cert" value="paper" class="calc-radio" />
               <span>Бумажное свидетельство</span>
             </label>
           </div>
@@ -150,29 +150,29 @@ const initial = calculateTrademarkBudget({
     </div>
 
     <!-- Правая панель: смета -->
-    <div class="flex flex-col justify-between border-t border-[#D6DAE2] bg-[#F7F8FA] p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-10">
+    <div class="flex flex-col justify-between border-t border-white/10 p-6 text-white sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:border-white/10 lg:p-9">
       <div>
-        <h3 class="text-lg font-bold text-[#121519]">Предварительная смета бюджета</h3>
-        <dl class="mt-5 divide-y divide-[#D6DAE2] text-sm">
+        <h3 class="text-lg font-semibold text-white">Расчёт госпошлин Роспатента</h3>
+        <dl class="mt-5 divide-y divide-white/10 text-sm">
           <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[#4E5560]">Этап 1: пошлина при подаче</dt>
-            <dd id="out-stage1" class="font-semibold text-[#121519] tabular-nums">{formatRub(initial.stage1Fee)}</dd>
+            <dt class="text-white/75">Этап 1: пошлина при подаче</dt>
+            <dd id="out-stage1" class="shrink-0 font-semibold text-white tabular-nums">{formatRub(initial.stage1Fee)}</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[#4E5560]">Следующий этап пошлины</dt>
-            <dd id="out-stage2" class="font-semibold text-[#121519] tabular-nums">{formatRub(initial.stage2Fee)}</dd>
+            <dt class="text-white/75">Этап 2: регистрация и свидетельство</dt>
+            <dd id="out-stage2" class="shrink-0 font-semibold text-white tabular-nums">{formatRub(initial.stage2Fee)}</dd>
           </div>
           <div id="row-fips" hidden class="flex items-baseline justify-between gap-4 py-3">
-            <dt class="text-[#4E5560]">Тариф за ускоренный вариант</dt>
-            <dd id="out-fips" class="font-semibold text-[#9E1B1E] tabular-nums">0 ₽</dd>
+            <dt class="text-white/75">Тариф за ускоренный поиск ФИПС</dt>
+            <dd id="out-fips" class="shrink-0 font-semibold text-[#FFC46B] tabular-nums">0 ₽</dd>
           </div>
           <div class="flex items-baseline justify-between gap-4 pt-4">
-            <dt class="text-base font-bold text-[#121519]">Итого госплатежи</dt>
-            <dd id="out-total" class="font-display text-3xl font-bold text-[#9E1B1E] tabular-nums">{formatRub(initial.totalStateFee + initial.fipsAccelerationFee)}</dd>
+            <dt class="text-base font-bold text-white">Итого госпошлины</dt>
+            <dd id="out-total" class="shrink-0 font-sans text-3xl font-bold text-[#FFC46B] tabular-nums">{formatRub(initial.totalStateFee + initial.fipsAccelerationFee)}</dd>
           </div>
         </dl>
-        <p class="mt-4 rounded-sm border border-[#D6DAE2] bg-white px-3.5 py-2.5 text-xs leading-relaxed text-[#4E5560]">
-          Стоимость услуг бюро в этой сумме не учтена. Состав и цену услуги согласуйте отдельно.
+        <p class="mt-5 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-xs leading-relaxed text-white/80">
+          Это сумма государственных пошлин Роспатента. Стоимость услуг бюро в расчёт не входит и фиксируется по договору.
         </p>
       </div>
 
@@ -180,17 +180,103 @@ const initial = calculateTrademarkBudget({
         <button
           type="button"
           id="calc-submit-btn"
-          class="w-full min-h-[48px] rounded-sm bg-[#9E1B1E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7E1417] cursor-pointer"
+          class="btn-sheen inline-flex min-h-[50px] w-full items-center justify-center rounded-xl bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(158,27,30,0.4)] transition-transform duration-150 hover:bg-[#B22226] active:scale-[0.98] cursor-pointer sm:text-base"
         >
           Получить расчёт с подбором классов МКТУ
         </button>
-        <p class="mt-3 text-xs leading-relaxed text-[#4E5560]">
-          Это предварительная оценка. Перед оплатой проверьте актуальные тарифы и параметры; услуги бюро в сумму госпошлин не входят.
+        <p class="mt-3 text-xs leading-relaxed text-white/65">
+          Предварительный расчёт по выбранным параметрам. Перед оплатой проверьте актуальный размер пошлины.
         </p>
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .calc-radio {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    background-color: #141923;
+    transition: border-color 0.15s ease, border-width 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+  }
+
+  .calc-radio:checked {
+    border-width: 5px;
+    border-color: #ffc46b;
+    background-color: #141923;
+  }
+
+  .calc-radio:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 196, 107, 0.3);
+  }
+
+  .calc-range {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+    height: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      #9e1b1e 0%,
+      #ffc46b var(--range-progress, 0%),
+      rgba(255, 255, 255, 0.14) var(--range-progress, 0%)
+    );
+    outline: none;
+  }
+
+  .calc-number {
+    flex: 0 0 5rem;
+    width: 5rem;
+    min-width: 5rem;
+  }
+
+  .calc-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #ffc46b;
+    border: 2px solid #0e1117;
+    box-shadow: 0 0 0 3px rgba(255, 196, 107, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .calc-range::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(255, 196, 107, 0.25);
+  }
+
+  .calc-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: #ffc46b;
+    border: 2px solid #0e1117;
+    box-shadow: 0 0 0 3px rgba(255, 196, 107, 0.2);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .calc-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 5px rgba(255, 196, 107, 0.35);
+  }
+
+  .calc-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 5px rgba(255, 196, 107, 0.35);
+  }
+</style>
 
 <script>
   import { calculateTrademarkBudget, formatRub, type DesignationType, type ReviewSpeed, type CertificateFormat } from '../data/calculator';
@@ -223,7 +309,17 @@ const initial = calculateTrademarkBudget({
       return { designationType, classesCount, extraItemsCount, speed, certificateFormat };
     };
 
+    const updateRangeProgress = (input: HTMLInputElement) => {
+      const min = Number(input.min) || 0;
+      const max = Number(input.max) || 100;
+      const val = Number(input.value) || 0;
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      input.style.setProperty('--range-progress', `${Math.max(0, Math.min(100, pct))}%`);
+    };
+
     const render = () => {
+      updateRangeProgress(classesRange);
+      updateRangeProgress(extraRange);
       const s = getState();
       const res = calculateTrademarkBudget({
         ...s,
@@ -243,6 +339,9 @@ const initial = calculateTrademarkBudget({
 
       outTotal.textContent = formatRub(res.totalStateFee + res.fipsAccelerationFee);
     };
+
+    updateRangeProgress(classesRange);
+    updateRangeProgress(extraRange);
 
     const markInteracted = () => {
       if (!interacted) {
@@ -287,7 +386,7 @@ const initial = calculateTrademarkBudget({
       const res = calculateTrademarkBudget({ ...s, bureauStandardPrice, bureauAcceleratedPrice });
       const speedLabel = s.speed === 'accelerated' ? 'Ускоренный вариант' : 'Стандартный вариант';
       const certLabel = s.certificateFormat === 'paper' ? 'Бумажное' : 'Электронное';
-      const summary = `Расчёт из калькулятора: классов МКТУ — ${s.classesCount}, доп. позиций >10 — ${s.extraItemsCount}, вариант — ${speedLabel}, свидетельство — ${certLabel}. Пошлины: ${formatRub(res.totalStateFee + res.fipsAccelerationFee)}.`;
+      const summary = `Расчёт из калькулятора: классов МКТУ — ${s.classesCount}, позиций сверх 10 в каждом классе — ${s.extraItemsCount}, вариант — ${speedLabel}, свидетельство — ${certLabel}. Пошлины: ${formatRub(res.totalStateFee + res.fipsAccelerationFee)}.`;
 
       window.dispatchEvent(new CustomEvent('open-check-modal', {
         detail: {

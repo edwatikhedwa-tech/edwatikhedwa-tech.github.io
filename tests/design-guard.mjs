@@ -121,7 +121,18 @@ try {
       await tab5.click();
       await page.waitForTimeout(400);
       if ((await tab5.getAttribute('aria-selected')) !== 'true') fail('home: tab 05 not selectable');
-      if (!(await page.locator('#lead-form-section').count())) fail('home: consultation form missing');
+      const brandEntry = page.locator('#lead-form-section [data-focus-brand]');
+      if (!(await page.locator('#lead-form-section').count())) fail('home: shared request entry missing');
+      if (await page.locator('#lead-form-section form').count()) fail('home: duplicate inline form remains');
+      if (!(await brandEntry.count())) fail('home: trademark-check entry missing');
+      else {
+        await brandEntry.click();
+        const modal = page.locator('#check-modal');
+        if (!(await modal.evaluate((el) => el.hasAttribute('open')))) fail('home: shared request modal did not open');
+        if (!(await modal.locator('fieldset[data-brand-fields]:not([hidden])').count())) fail('home: trademark fields not shown');
+        if (!(await modal.locator('[data-task-fields][hidden]').count())) fail('home: generic task field should be hidden for trademark check');
+        if (!(await modal.locator('input[name="direction"][value="Товарный знак"]').isChecked())) fail('home: trademark direction not preselected');
+      }
       if (!(await page.locator('canvas, [data-side-rays], .side-rays').count())) fail('home: SideRays missing');
     }
     if (name === 'tseny') {

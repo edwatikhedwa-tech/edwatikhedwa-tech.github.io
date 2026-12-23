@@ -1,0 +1,184 @@
+---
+import siteConfig from '../data/site-config.json';
+import FeeCalculator from './FeeCalculator.astro';
+---
+
+<div class="uq" data-unified-quiz>
+  <div class="uq-panel" role="region" aria-labelledby="uq-title">
+    <div class="uq-topline"></div>
+    <div class="uq-header">
+      <p class="uq-eyebrow">BeBrand · защита бизнеса</p>
+      <h2 id="uq-title">Найдём следующий шаг для защиты вашего бизнеса</h2>
+      <p>Расскажите о задаче — специалист предложит порядок действий и рассчитает стоимость работ. Госпошлины отдельно.</p>
+    </div>
+    <ol class="uq-progress" aria-label="Шаги">
+      <li data-progress="1" aria-current="step"><span>01</span> Задача</li><li data-progress="2"><span>02</span> Детали</li><li data-progress="3"><span>03</span> Контакт</li>
+    </ol>
+    <form id="unified-quiz-form" data-submission-ready={Boolean(siteConfig.leadEndpoint?.trim()) ? 'true' : 'false'} action={siteConfig.leadEndpoint} method="POST" data-lead-form data-goal-id="goal_form_main_submit" novalidate>
+      <input type="hidden" name="direction" value=""><input type="hidden" name="task" id="uq-task-payload">
+      <div class="uq-honeypot" aria-hidden="true"><label for="uq-hp">Оставьте поле пустым</label><input id="uq-hp" name="website_hp" tabindex="-1" autocomplete="off"></div>
+      <section class="uq-step" data-quiz-panel="1" aria-labelledby="uq-step1-title">
+        <h3 id="uq-step1-title">С чем помочь?</h3><p class="uq-hint">Выберите направление — специалист уточнит детали.</p>
+        <div class="uq-directions" role="group" aria-label="Направление">
+          <button type="button" class="uq-choice" data-quiz-direction="Товарный знак" aria-pressed="false"><strong>Защитить название или логотип</strong><small>Проверка и оформление товарного знака</small></button>
+          <button type="button" class="uq-choice" data-quiz-direction="Патентование" aria-pressed="false"><strong>Защитить изобретение или дизайн</strong><small>Патентование разработки или внешнего вида</small></button>
+          <button type="button" class="uq-choice" data-quiz-direction="ПО / Реестр Минцифры" aria-pressed="false"><strong>Оформить права на программу</strong><small>Программное обеспечение и реестр Минцифры</small></button>
+          <button type="button" class="uq-choice" data-quiz-direction="Договор / Франшиза" aria-pressed="false"><strong>Подготовить договор или франшизу</strong><small>Документы для партнёров и развития бизнеса</small></button>
+          <button type="button" class="uq-choice" data-quiz-direction="Спор / Маркетплейсы" aria-pressed="false"><strong>Решить спор или вопрос с площадкой</strong><small>Защита интересов бренда и работа с маркетплейсами</small></button>
+          <button type="button" class="uq-choice" data-quiz-direction="Помогите выбрать" aria-pressed="false"><strong>Пока не знаю, что выбрать</strong><small>Опишите ситуацию — поможем определить следующий шаг</small></button>
+        </div>
+        <div class="uq-error" id="uq-direction-error" role="alert">Выберите направление, чтобы продолжить.</div>
+        <button type="button" class="premium-button uq-next" data-quiz-next>Далее <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="uq-step" data-quiz-panel="2" aria-labelledby="uq-step2-title" hidden>
+        <h3 id="uq-step2-title">Несколько деталей</h3>
+        <div class="uq-brand-fields" data-brand-fields hidden>
+          <div class="uq-field"><label for="uq-brand">Название бренда <span>*</span></label><input id="uq-brand" name="brand" required disabled data-error="uq-brand-error" aria-describedby="uq-brand-error" autocomplete="off" placeholder="Например, Северная роза"><div class="error-msg" id="uq-brand-error">Укажите название бренда для предварительной оценки.</div></div>
+          <div class="uq-field"><label for="uq-activity">Чем занимается бизнес <span>*</span></label><input id="uq-activity" name="activity" required disabled data-error="uq-activity-error" aria-describedby="uq-activity-error" autocomplete="off" placeholder="Например, кофейня или производство одежды"><div class="error-msg" id="uq-activity-error">Укажите сферу деятельности.</div></div>
+        </div>
+        <div class="uq-field"><label for="uq-objective">Что хотите получить?</label><select id="uq-objective" name="objective"></select></div>
+        <div class="uq-field"><label for="uq-task" id="uq-task-label">Что важно учесть? <span class="uq-optional">Необязательно</span></label><textarea id="uq-task" rows="3" placeholder="Коротко опишите ситуацию или вопрос"></textarea></div>
+        <details class="uq-calculator" data-quiz-calculator hidden><summary>Посчитать госпошлину за товарный знак</summary><p>Расчёт ориентировочный; услуги бюро рассчитываются отдельно.</p><FeeCalculator headingId="uq-calc-heading" /></details>
+        <div class="uq-actions"><button type="button" class="uq-back" data-quiz-back>← Назад</button><button type="button" class="premium-button uq-next" data-quiz-next>К контактам <span aria-hidden="true">→</span></button></div>
+      </section>
+      <section class="uq-step" data-quiz-panel="3" aria-labelledby="uq-step3-title" hidden>
+        <h3 id="uq-step3-title">Обсудим ваш следующий шаг</h3><div class="uq-summary" aria-live="polite"></div>
+        <div class="uq-field"><label for="uq-name">Ваше имя <span>*</span></label><input id="uq-name" name="name" type="text" required autocomplete="name" data-error="uq-name-error" aria-describedby="uq-name-error"><div class="error-msg" id="uq-name-error">Укажите, как к вам обращаться.</div></div>
+        <div class="uq-field"><label for="uq-contact">Телефон или Telegram <span>*</span></label><input id="uq-contact" name="contact" type="text" required autocomplete="tel" autocorrect="off" autocapitalize="none" data-error="uq-contact-error" aria-describedby="uq-contact-error"><div class="error-msg" id="uq-contact-error">Укажите номер телефона или @ник в Telegram.</div></div>
+        <div class="uq-consent"><input id="uq-consent" name="consent" type="checkbox" required data-error="uq-consent-error" aria-describedby="uq-consent-error"><label for="uq-consent">Соглашаюсь с <a href="/privacy/">Политикой обработки персональных данных</a> (152-ФЗ).</label></div><div class="error-msg" id="uq-consent-error">Необходимо согласие на обработку персональных данных.</div>
+        <div class="uq-actions"><button type="button" class="uq-back" data-quiz-back>← Назад</button><button type="submit" class="premium-button">Отправить заявку специалисту</button></div>
+        <div data-form-success hidden role="status" class="uq-success">Запрос принят. Специалист свяжется с вами по указанным контактам.</div>
+      </section>
+    </form>
+  </div>
+</div>
+
+<style>
+.uq [hidden]{display:none!important}
+.uq-panel{max-height:none!important;overflow:visible!important;border:0!important}
+.uq-header{padding-inline:24px}
+.uq-step>.uq-next{display:flex!important;margin:24px 0 0 auto!important}
+.uq-next:disabled{opacity:.45;filter:saturate(.25);cursor:not-allowed}
+[data-quiz-panel="1"]>.uq-next{display:flex;margin-left:auto}
+.uq-choice:active{border-color:#ffe1a6}
+.uq-header h2{font-family:var(--font-display),serif!important}
+
+.uq{color:#f5f1e9;font-family:inherit}.uq-panel{position:relative;max-height:88vh;overflow:auto;background:#141923;border:1px solid #b98b4d;border-radius:22px;box-shadow:0 28px 90px #0009,inset 0 0 0 1px #ffc46b22;padding:clamp(22px,4vw,48px)}.uq-topline{position:absolute;inset:0 12% auto;height:2px;background:linear-gradient(90deg,transparent,#ffc46b,transparent)}.uq-header{max-width:760px;margin:0 auto 28px;text-align:center}.uq-eyebrow{margin:0 0 12px;color:#ffc46b;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:700}.uq-header h2{margin:0;font-family:Georgia,serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.08;letter-spacing:-.035em;color:#fff8ea}.uq-header>p:last-child{margin:14px auto 0;max-width:650px;color:#c5c6c8;line-height:1.6}.uq-progress{display:flex;justify-content:center;gap:clamp(12px,4vw,48px);list-style:none;padding:0;margin:0 auto 28px;color:#888d96;font-size:.86rem}.uq-progress li{display:flex;align-items:center;gap:8px}.uq-progress li span{display:grid;place-items:center;width:28px;height:28px;border:1px solid #555b64;border-radius:50%;font-size:.72rem}.uq-progress li[aria-current=step]{color:#ffe0a6}.uq-progress li[aria-current=step] span{border-color:#ffc46b;background:#ffc46b;color:#141923}.uq-step{max-width:900px;margin:auto}.uq-step[hidden]{display:none}.uq-step h3{margin:0 0 6px;font-size:1.35rem;color:#fff8ea}.uq-hint{margin:0 0 18px;color:#b8bbc1}.uq-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.uq-choice{min-height:96px;text-align:left;padding:17px 18px;background:#1b222d;color:#f5f1e9;border:1px solid #39414d;border-radius:12px;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}.uq-choice strong,.uq-choice small{display:block}.uq-choice strong{font-size:.98rem}.uq-choice small{margin-top:7px;color:#b7bbc3;line-height:1.4}.uq-choice:hover{border-color:#d4a45e;background:#202936}.uq-choice:focus-visible,.uq-back:focus-visible{outline:2px solid #ffc46b;outline-offset:3px}.uq-choice[aria-pressed=true]{border-color:#ffc46b;background:#342c20;box-shadow:inset 0 0 0 1px #ffc46b55}.uq-error,.error-msg{display:none;color:#ffb5a9;font-size:.82rem;margin-top:6px}.uq-error.show{display:block}
+.uq-field [aria-invalid="true"]+.error-msg,.uq-consent:has(input[aria-invalid="true"])+.error-msg{display:block}.uq-field{margin:16px 0}.uq-field label{display:block;margin-bottom:7px;font-size:.9rem;font-weight:650}.uq-field label>span:not(.uq-optional){color:#ffc46b}.uq-optional{float:right;color:#9da3ad;font-size:.78rem;font-weight:400}.uq-field input,.uq-field textarea,.uq-field select{box-sizing:border-box;width:100%;border:1px solid #515966;border-radius:9px;background:#10151d;color:#f5f1e9;padding:12px 13px;font:inherit}.uq-field textarea{resize:vertical}.uq-field input:focus,.uq-field textarea:focus{outline:2px solid #ffc46b;outline-offset:1px}.uq-field input[aria-invalid=true],.uq-field textarea[aria-invalid=true]{border-color:#ff8c7b}.uq-consent{display:flex;align-items:flex-start;gap:10px;margin:17px 0 0;color:#c6c8cd;font-size:.83rem;line-height:1.5}.uq-consent input{margin-top:3px;accent-color:#ffc46b}.uq-consent a{color:#ffd18b;text-decoration:underline}.uq-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}.uq-next{min-width:170px}.uq-back{border:0;background:none;color:#e5c998;font:inherit;cursor:pointer;padding:12px 0}.uq-summary{border-left:2px solid #ffc46b;padding:10px 14px;background:#1b222d;color:#d9dce1;line-height:1.5;white-space:pre-line}.uq-brand-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.uq-calculator{margin-top:22px;border-top:1px solid #39414d;padding-top:16px}.uq-calculator summary{color:#ffd18b;cursor:pointer;font-weight:650}.uq-calculator>p{color:#aeb3bd;font-size:.82rem}.uq-calculator :global(#calculator){max-height:none;overflow:visible}.uq-honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.uq-success{margin-top:18px;padding:14px;border:1px solid #64836e;color:#d7f0dc}.uq :global(.premium-button){cursor:pointer}.uq-step [data-submit-error]{margin-top:12px}
+@media (max-width:620px){.uq-panel{padding:22px 18px;border-radius:16px;max-height:92vh}.uq-directions,.uq-brand-fields{grid-template-columns:1fr}.uq-choice{min-height:78px}.uq-progress{gap:12px;font-size:.76rem}.uq-actions{align-items:stretch}.uq-next{min-width:0}.uq-calculator :global(#calculator){max-height:none}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.uq-choice{transform:perspective(900px) rotateX(var(--uq-tilt-x,0deg)) rotateY(var(--uq-tilt-y,0deg));will-change:transform}}
+</style>
+
+<script>
+const root = document.querySelector<HTMLElement>('[data-unified-quiz]');
+if (root) {
+  const form = root.querySelector<HTMLFormElement>('#unified-quiz-form')!;
+  const dialog = root.closest<HTMLDialogElement>('dialog#check-modal');
+  const dirInput = form.elements.namedItem('direction') as HTMLInputElement;
+  const task = root.querySelector<HTMLTextAreaElement>('#uq-task')!;
+  const taskPayload = form.elements.namedItem('task') as HTMLInputElement;
+  const brandFields = root.querySelector<HTMLElement>('[data-brand-fields]')!;
+  const calc = root.querySelector<HTMLDetailsElement>('[data-quiz-calculator]')!;
+  const summary = root.querySelector<HTMLElement>('.uq-summary')!;
+  let step = 1, goalId = form.dataset.goalId || 'goal_form_main_submit', calcSummary = '';
+  const isTrademark = () => dirInput.value === 'Товарный знак';
+  const setStep = (n: number) => {
+    step = Math.max(1, Math.min(3, n));
+    const firstNext = root.querySelector<HTMLButtonElement>('[data-quiz-panel="1"] [data-quiz-next]'); if(firstNext) firstNext.disabled = !dirInput.value;
+    root.querySelectorAll<HTMLElement>('[data-quiz-panel]').forEach(p => { p.hidden = Number(p.dataset.quizPanel) !== step; });
+    root.querySelectorAll<HTMLElement>('[data-progress]').forEach(p => { if (Number(p.dataset.progress) === step) p.setAttribute('aria-current','step'); else p.removeAttribute('aria-current'); });
+    if (step === 3) updateSummary();
+    if(dialog?.open) {
+      root.querySelector<HTMLElement>('.uq-panel')?.scrollTo({top:0});
+      const heading = root.querySelector<HTMLElement>(`[data-quiz-panel="${step}"] h3`);
+      heading?.setAttribute('tabindex','-1'); heading?.focus({preventScroll:true});
+    }
+  };
+  const updateSummary = () => {
+    const lines = [dirInput.value ? `Направление: ${dirInput.value}` : ''];
+    if (isTrademark()) { const b=(form.elements.namedItem('brand') as HTMLInputElement).value, a=(form.elements.namedItem('activity') as HTMLInputElement).value; if(b) lines.push(`Бренд: ${b}`); if(a) lines.push(`Сфера: ${a}`); }
+    const objective = (form.elements.namedItem('objective') as HTMLSelectElement).value;
+    if(objective) lines.push(`Цель: ${objective}`);
+    if(task.value.trim()) lines.push(task.value.trim()); if(calcSummary) lines.push(calcSummary);
+    summary.textContent = lines.filter(Boolean).join('\n') || 'Детали не добавлены.';
+    taskPayload.value = [objective ? `Цель: ${objective}` : '', task.value.trim(), calcSummary].filter(Boolean).join('\n');
+  };
+  const selectDirection = (direction: string) => {
+    const changed = dirInput.value !== direction;
+    dirInput.value = direction;
+    const firstNext = root.querySelector<HTMLButtonElement>('[data-quiz-panel="1"] [data-quiz-next]'); if(firstNext) firstNext.disabled = !direction;
+    root.querySelectorAll<HTMLButtonElement>('[data-quiz-direction]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizDirection===direction)));
+    if(changed){
+      calcSummary=''; if(!isTrademark()) calc.open=false;
+      const goals: Record<string,string[]> = {
+        'Товарный знак':['Проверить название до подачи','Зарегистрировать название или логотип','Разобраться с отказом или рисками'],
+        'Патентование':['Оценить возможность патентования','Защитить техническое решение','Защитить внешний вид изделия'],
+        'ПО / Реестр Минцифры':['Зарегистрировать программу в Роспатенте','Подготовить включение в реестр Минцифры','Разобраться с правами на программу'],
+        'Договор / Франшиза':['Подготовить договор','Проверить условия и права','Оформить франшизу или лицензию'],
+        'Спор / Маркетплейсы':['Защититься от претензии','Остановить использование моего бренда','Разобраться с вопросом маркетплейса'],
+      };
+      const objective = form.elements.namedItem('objective') as HTMLSelectElement;
+      objective.replaceChildren(...['Пока не определился', ...(goals[direction] || ['Обсудить ситуацию со специалистом'])].map(value=>new Option(value, value)));
+      const labels: Record<string,string> = {'Патентование':'Что вы разработали?', 'ПО / Реестр Минцифры':'Опишите программу и ваш вопрос', 'Договор / Франшиза':'Какие права и условия важно учесть?', 'Спор / Маркетплейсы':'Что произошло и чего хотите добиться?'};
+      const label = root.querySelector<HTMLElement>('#uq-task-label')!;
+      label.replaceChildren(document.createTextNode(labels[direction] || 'Что важно учесть? '));
+      const optional = document.createElement('span'); optional.className='uq-optional'; optional.textContent=' Необязательно'; label.append(optional);
+      const placeholders: Record<string,string> = {'Патентование':'Изделие, технология или внешний вид. Что отличает вашу разработку?', 'ПО / Реестр Минцифры':'Для чего нужна программа и что нужно оформить?', 'Договор / Франшиза':'С кем планируете работать и какие права передавать?', 'Спор / Маркетплейсы':'Претензия, копирование бренда, блокировка карточки или другая ситуация'};
+      task.placeholder=placeholders[direction] || 'Коротко опишите ситуацию или вопрос';
+    }
+    brandFields.hidden=!isTrademark();
+    calc.hidden=!isTrademark();
+    ['brand','activity'].forEach(name=>{const el=form.elements.namedItem(name) as HTMLInputElement;el.disabled=!isTrademark();el.required=isTrademark();});
+    root.querySelector('#uq-direction-error')?.classList.remove('show');
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-quiz-direction]').forEach(button=>button.addEventListener('click',()=>selectDirection(button.dataset.quizDirection||'')));
+  const nextStep = () => {
+    if(step===1&&!dirInput.value){root.querySelector('#uq-direction-error')?.classList.add('show');return;}
+    if(step===2&&isTrademark()){const bad=['brand','activity'].map(n=>form.elements.namedItem(n) as HTMLInputElement).find(x=>!x.value.trim());if(bad){bad.focus();bad.reportValidity();return;}}
+    setStep(step+1);
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-quiz-next]').forEach(button => button.addEventListener('click', nextStep));
+  root.querySelectorAll<HTMLButtonElement>('[data-quiz-back]').forEach(button=>button.addEventListener('click',()=>setStep(step-1)));
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&step<3&&!(e.target instanceof HTMLTextAreaElement)&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();e.stopImmediatePropagation();nextStep();}},true);
+  const contact = form.elements.namedItem('contact') as HTMLInputElement;
+  const validateContact = () => {
+    const value = contact.value.trim();
+    const isTelegram = /^@[a-zA-Z0-9_]{5,32}$/.test(value);
+    const digits = value.replace(/\D/g, '');
+    const isPhone = /^[+\d\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+    contact.setCustomValidity(!value || isTelegram || isPhone ? '' : 'Укажите номер телефона или @ник в Telegram.');
+  };
+  contact.addEventListener('input', validateContact);
+  form.addEventListener('submit', event => {
+    if(step < 3) { event.preventDefault(); event.stopImmediatePropagation(); nextStep(); return; }
+    updateSummary(); validateContact();
+    const missingBrand = isTrademark() && ['brand', 'activity'].some(name => !(form.elements.namedItem(name) as HTMLInputElement).value.trim());
+    if(missingBrand) { event.preventDefault(); event.stopImmediatePropagation(); setStep(2); nextStep(); }
+  }, true);
+  form.addEventListener('reset',()=>{const wasSuccess = !form.querySelector<HTMLElement>('[data-form-success]')!.hidden; window.setTimeout(()=>{step=1;calcSummary='';goalId='goal_form_main_submit';form.dataset.goalId=goalId;selectDirection('');root.querySelectorAll<HTMLInputElement>('[name="brand"],[name="activity"]').forEach(x=>{x.disabled=true;x.required=false;});root.querySelectorAll<HTMLButtonElement>('[data-quiz-direction]').forEach(b=>b.setAttribute('aria-pressed','false'));calc.open=false;summary.textContent='';root.querySelectorAll<HTMLElement>('[data-submit-error]').forEach(x=>x.remove());setStep(wasSuccess ? 3 : 1); if(wasSuccess) { root.querySelectorAll<HTMLElement>('[data-quiz-panel="3"] > :not([data-form-success])').forEach(el => el.hidden = true); }},0);});
+  window.addEventListener('open-check-modal', (event) => {
+    const success = form.querySelector<HTMLElement>('[data-form-success]')!;
+    if(!success.hidden) { success.hidden=true; root.querySelectorAll<HTMLElement>('[data-quiz-panel="3"] > [hidden]').forEach(el => {if(!el.hasAttribute('data-form-success')) el.hidden=false;}); setStep(1); }
+    const detail=(event as CustomEvent<{direction?:string;source?:string;goalId?:string;prefillTask?:string}>).detail||{};
+    const goals: Record<string,string> = {'Товарный знак':'goal_form_tm_submit','Патентование':'goal_form_patent_submit','ПО / Реестр Минцифры':'goal_form_software_submit','Договор / Франшиза':'goal_form_contracts_submit','Спор / Маркетплейсы':'goal_form_dispute_submit'};
+    if(detail.goalId){goalId = detail.goalId === 'goal_open_check_modal' ? (goals[detail.direction || ''] || 'goal_form_main_submit') : detail.goalId; form.dataset.goalId=goalId;}
+    if(detail.direction && detail.direction !== dirInput.value){selectDirection(detail.direction);setStep(1);}
+    if(detail.source === 'calculator-entry') { selectDirection('Товарный знак'); setStep(2); calc.open = true; }
+    if(detail.prefillTask){calcSummary=detail.prefillTask; const needsBrand=['brand','activity'].some(name=>!(form.elements.namedItem(name) as HTMLInputElement).value.trim()); setStep(needsBrand ? 2 : 3); if(needsBrand) { calc.open=false; (form.elements.namedItem('brand') as HTMLInputElement).focus(); }}
+    if(dialog&&!dialog.open) { dialog.showModal(); window.dispatchEvent(new CustomEvent('ym-goal', {detail:{goalId:'goal_open_check_modal'}})); }
+  });
+  document.addEventListener('click', event => {
+    const opener = (event.target as Element)?.closest<HTMLElement>('[data-open-check-modal], [data-focus-brand]');
+    if (!opener) return;
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent('open-check-modal', { detail: {
+      direction: opener.dataset.direction || (opener.hasAttribute('data-focus-brand') ? 'Товарный знак' : ''),
+      goalId: opener.dataset.goalId || 'goal_form_main_submit', source: opener.hasAttribute('data-quiz-calc-entry') ? 'calculator-entry' : 'quiz-entry',
+    } }));
+  });
+  if(dialog){dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=[...dialog.querySelectorAll<HTMLElement>('button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.closest('[hidden]')&&x.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}
+  if(window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){root.querySelectorAll<HTMLElement>('.uq-choice').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),p=e as PointerEvent;card.style.setProperty('--uq-tilt-x',`${(((p.clientY-r.top)/r.height)-.5)*-4}deg`);card.style.setProperty('--uq-tilt-y',`${(((p.clientX-r.left)/r.width)-.5)*4}deg`);});card.addEventListener('pointerleave',()=>{card.style.setProperty('--uq-tilt-x','0deg');card.style.setProperty('--uq-tilt-y','0deg');});});}
+  root.querySelector('#calculator')?.addEventListener('click',()=>{ /* FeeCalculator dispatches the shared event with its calculated summary. */ });
+  setStep(1);
+}
+</script>

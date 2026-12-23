@@ -1,28 +1,20 @@
 ---
 import siteConfig from '../data/site-config.json';
+import BrandLockup from './BrandLockup.astro';
 ---
 
 <footer class="border-t border-[#121519] bg-[#121519] text-[#D6DAE2]">
   <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       <div>
-        <div class="flex items-center gap-3">
-          <svg class="h-8 w-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M5 4.5h26v15.4c0 6.8-5.4 11.7-13 14.1C10.4 31.6 5 26.7 5 19.9V4.5Z" fill="#9E1B1E" />
-            <path d="M12.5 10.5h7.2a3.8 3.8 0 0 1 0 7.6H12.5v-7.6Zm0 7.6h5.6l4.4 6.4h-3.1l-4.1-6h-2.8v6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <div>
-            <p class="text-sm font-bold tracking-[0.12em] text-white uppercase">BEBRAND</p>
-            <p class="text-xs text-[#9CA3AF]">Санкт-Петербург</p>
-          </div>
-        </div>
+        <BrandLockup variant="footer" />
         <p class="mt-4 text-sm leading-relaxed text-[#B8BFC9]">
           BeBrand в Санкт-Петербурге. Работаем дистанционно.
         </p>
         <dl class="mt-4 space-y-1.5 text-xs text-[#9CA3AF]">
           <div>
             <dt class="inline font-medium text-[#D6DAE2]">Организация:</dt>
-            <dd class="inline"> {siteConfig.legal.entityName}</dd>
+            <dd class="inline"> {siteConfig.legal.shortName}</dd>
           </div>
           <div>
             <dt class="inline font-medium text-[#D6DAE2]">ИНН:</dt>
@@ -50,7 +42,7 @@ import siteConfig from '../data/site-config.json';
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-white">Информация</p>
         <ul class="mt-4 space-y-2.5 text-sm">
           <li><a href="/tseny-i-poshliny/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Условия и пошлины</a></li>
-          <li><a href="/o-kompanii/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">О компании и поверенных</a></li>
+          <li><a href="/o-kompanii/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">О компании</a></li>
           <li><a href="/kontakty/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Контакты СПб</a></li>
           <li><a href="/privacy/" class="text-[#D6DAE2] hover:text-white transition-colors no-underline">Политика обработки ПДн</a></li>
         </ul>
@@ -59,7 +51,7 @@ import siteConfig from '../data/site-config.json';
       <div>
         <p class="text-xs font-semibold uppercase tracking-[0.14em] text-white">Контакты</p>
         <address class="mt-4 space-y-2.5 text-sm not-italic text-[#D6DAE2]">
-          <p>г. {siteConfig.contacts.city}, {siteConfig.contacts.streetAddress}</p>
+          <p>г. {siteConfig.contacts.city}</p>
           {siteConfig.contacts.phones.map((phone) => (
             <p>
               <a href={`tel:${phone.href}`} data-ym-goal="goal_click_phone" class="font-semibold text-white hover:underline no-underline tabular-nums">
@@ -72,7 +64,6 @@ import siteConfig from '../data/site-config.json';
               {siteConfig.contacts.email}
             </a>
           </p>
-          <p class="text-xs text-[#9CA3AF]">Формат встречи уточните при обращении</p>
         </address>
       </div>
     </div>

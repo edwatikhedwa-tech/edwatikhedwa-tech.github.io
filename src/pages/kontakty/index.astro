@@ -1,26 +1,20 @@
 ---
 import BaseLayoutDark from '../../layouts/BaseLayoutDark.astro';
 import PageHero from '../../components/PageHero.astro';
-import YandexMapLazy from '../../components/YandexMapLazy.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
 import siteConfig from '../../data/site-config.json';
 
 const faqItems: FaqItem[] = [
   {
-    question: 'Как обратиться с задачей?',
+    question: 'Что нужно для первого обращения?',
     answer:
-      'Позвоните или напишите на email. Укажите, что нужно решить и о каком объекте идёт речь.',
+      'Позвоните, напишите на почту или оставьте заявку. Кратко опишите задачу — мы подскажем, какие сведения понадобятся для старта.',
   },
   {
-    question: 'Что подготовить к первому разговору?',
+    question: 'Нужно ли приезжать в офис лично?',
     answer:
-      'Достаточно кратко описать задачу. Не отправляйте конфиденциальные документы и персональные данные, пока не согласуете способ их передачи.',
-  },
-  {
-    question: 'Нужно ли приезжать лично?',
-    answer:
-      'Подходящий формат общения уточните при обращении. Адрес и контакты указаны выше.',
+      'Нет, все этапы можно вести дистанционно. Встреча в офисе в Санкт-Петербурге возможна по предварительной записи.',
   },
 ];
 
@@ -55,64 +49,38 @@ const jsonLd = {
 
 <BaseLayoutDark
   title="Контакты BeBrand в Санкт-Петербурге — телефон и email"
-  description="Телефоны, email и адрес BeBrand в Санкт-Петербурге. Выберите удобный способ связи и опишите задачу."
+  description="Телефоны, email и мессенджер BeBrand в Санкт-Петербурге. Выберите удобный способ связи и опишите задачу."
   canonicalPath="/kontakty/"
   jsonLd={jsonLd}
 >
   <PageHero
     breadcrumbLabel="Контакты"
     title="Контакты BeBrand в Санкт-Петербурге"
-    lead="Опишите задачу и выберите способ связи. Сначала можно обсудить, какой информации достаточно для первого разговора."
-    ctaLabel="Обсудить задачу"
-    direction="Товарный знак"
-  />
-
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid items-start gap-8 lg:grid-cols-12">
-      <div class="border border-[#D6DAE2] bg-white p-6 sm:p-8 lg:col-span-5">
-        <address class="space-y-4 text-base not-italic text-[#121519]">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Телефоны</p>
-            <div class="mt-1 space-y-1">
-              {siteConfig.contacts.phones.map((phone) => (
-                <p>
-                  <a href={`tel:${phone.href}`} data-ym-goal="goal_click_phone" class="text-lg font-bold text-[#9E1B1E] hover:underline no-underline tabular-nums">
-                    {phone.display}
-                  </a>
-                </p>
-              ))}
-            </div>
-          </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Email</p>
-            <p class="mt-1">
-              <a href={`mailto:${siteConfig.contacts.email}`} data-ym-goal="goal_click_email" class="text-[#9E1B1E] hover:underline no-underline">
-                {siteConfig.contacts.email}
-              </a>
-            </p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Мессенджер</p>
-            <p class="mt-1">
-              <a href={siteConfig.contacts.telegramUrl} target="_blank" rel="noopener noreferrer" data-ym-goal="goal_click_messenger" class="font-medium text-[#9E1B1E] hover:underline no-underline">
-                Telegram
-              </a>
-            </p>
-          </div>
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-[#4E5560]">Формат работы</p>
-            <p class="mt-1 text-sm">Формат личной встречи уточните при обращении.</p>
-          </div>
-        </address>
+    lead="Свяжитесь по телефону, в Telegram, по электронной почте или через форму заявки ниже."
+    showCta={false}
+    direction=""
+    showQuizCta={false}
+  >
+    <div slot="content" class="mt-8 space-y-5 text-sm text-white/85">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFC46B]">Свяжитесь с нами</p>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/65">Телефоны</p>
+        <div class="mt-1 space-y-1">
+          {siteConfig.contacts.phones.map((phone) => (
+            <p><a href={`tel:${phone.href}`} data-ym-goal="goal_click_phone" class="text-base font-semibold text-white/90 hover:text-[#FFC46B] hover:underline no-underline tabular-nums">{phone.display}</a></p>
+          ))}
+        </div>
       </div>
-
-      <div class="lg:col-span-7">
-        <YandexMapLazy />
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/65">Email</p>
+        <p class="mt-1"><a href={`mailto:${siteConfig.contacts.email}`} data-ym-goal="goal_click_email" class="font-medium text-[#FFC46B] hover:underline no-underline">{siteConfig.contacts.email}</a></p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-white/65">Мессенджер</p>
+        <p class="mt-1"><a href={siteConfig.contacts.telegramUrl} target="_blank" rel="noopener noreferrer" data-ym-goal="goal_click_messenger" class="font-medium text-[#FFC46B] hover:underline no-underline">Telegram</a></p>
       </div>
     </div>
-
-    <section class="mt-12 grid gap-8 lg:grid-cols-12">
-      <div class="border border-[#D6DAE2] bg-white p-6 sm:p-8 lg:col-span-7">
+    <div slot="aside">
         <LeadForm
           formId="contacts-lead-form"
           goalId="goal_form_contacts_submit"
@@ -120,14 +88,16 @@ const jsonLd = {
           showMeetingFormat={false}
           submitLabel="Отправить запрос"
         />
-      </div>
+    </div>
+  </PageHero>
 
-      <div class="border border-[#D6DAE2] bg-white p-6 sm:p-8 lg:col-span-5">
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <section class="contact-card p-6 sm:p-8">
         <h2 class="text-xl font-bold text-[#121519]">Реквизиты для договора</h2>
-        <dl class="mt-4 divide-y divide-[#D6DAE2] text-sm text-[#4E5560]">
+        <dl class="contact-details mt-4 divide-y divide-[#D6DAE2] text-sm text-[#4E5560]">
           <div class="py-2.5">
             <dt class="text-xs text-[#4E5560]">Наименование</dt>
-            <dd class="font-medium text-[#121519]">{siteConfig.legal.entityName}</dd>
+            <dd class="font-medium text-[#121519]">{siteConfig.legal.shortName}</dd>
           </div>
           <div class="py-2.5">
             <dt class="text-xs text-[#4E5560]">ИНН</dt>
@@ -142,11 +112,56 @@ const jsonLd = {
             <dd class="text-[#121519]">{siteConfig.legal.contractModel}</dd>
           </div>
         </dl>
-      </div>
     </section>
 
-    <div class="mt-12">
+    <div class="contacts-faq mt-12">
       <FaqAccordion items={faqItems} />
     </div>
   </div>
 </BaseLayoutDark>
+
+<style>
+  @media (min-width: 1024px) {
+    :global(#contacts-lead-form) { scroll-margin-top: 2rem; }
+    .contact-card { padding: 2rem; }
+    .contact-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+    .contact-details > div { border: 0; padding-block: 0.75rem 0; }
+    .contact-details dd { margin-top: 0.5rem; }
+    .contact-card h2 { font-family: var(--font-sans); font-size: 1.25rem; line-height: 1.4; }
+  }
+
+  .contact-card {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+  }
+  :global(.contacts-faq .faq-accordion) {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(24px);
+  }
+
+  .contact-card :global(address) {
+    min-width: 0;
+  }
+
+  .contact-card :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  :global(html.bebrand-dark main .contacts-faq .faq-accordion) {
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #f3f5f8;
+    }
+
+  @media (max-width: 639px) {
+    .contact-card {
+      padding: 1.25rem;
+    }
+  }
+</style>

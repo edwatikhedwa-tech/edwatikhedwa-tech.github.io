@@ -1,6 +1,7 @@
 ---
 import BaseLayoutDark from '../../layouts/BaseLayoutDark.astro';
 import PageHero from '../../components/PageHero.astro';
+import DataTable from '../../components/DataTable.astro';
 import FaqAccordion, { type FaqItem } from '../../components/FaqAccordion.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import siteConfig from '../../data/site-config.json';
@@ -9,22 +10,22 @@ const faqItems: FaqItem[] = [
   {
     question: 'Что делать, если пришла претензия?',
     answer:
-      'Сохраните документ и отметьте дату получения и срок, указанный в нём. Не отправляйте ответ, пока не оцените содержание и возможные последствия.',
+      'Зафиксируйте дату получения документа и срок ответа. Не отправляйте ответ до правовой оценки — мы проанализируем требования, проверим права заявителя и подготовим позицию.',
   },
   {
     question: 'Что подготовить для разбора ситуации?',
     answer:
-      'Кратко опишите событие, стороны и ожидаемый результат. Сохраните документы и ссылки; конфиденциальные материалы передавайте только после согласования порядка обмена.',
+      'Достаточно кратко описать суть спора и приложить ссылки на карточки товаров или номер заявки. Конфиденциальные документы передаются после согласования формата работы.',
   },
   {
-    question: 'Можно ли заранее назвать результат и стоимость?',
+    question: 'Можно ли заранее назвать исход и стоимость спора?',
     answer:
-      'Нет, без изучения материалов это нельзя определить. Объём услуги, стоимость и возможные пошлины обсуждаются отдельно после оценки задачи.',
+      'До изучения материалов нельзя гарантировать конкретный исход или точную сумму расходов: объём работы зависит от стадии спора и позиции второй стороны.',
   },
   {
-    question: 'Что делать при споре на маркетплейсе?',
+    question: 'Как вы помогаете при блокировке на маркетплейсе?',
     answer:
-      'Сохраните ссылку, сведения о товаре и переписку с площадкой. Возможные дальнейшие действия зависят от ситуации и документов.',
+      'Мы проверяем законность жалобы или факт нарушения, готовим ответ площадке, досудебную претензию или возражения для снятия ограничений.',
   },
 ];
 
@@ -58,73 +59,61 @@ const jsonLd = {
 
 <BaseLayoutDark
   title="Защита интеллектуальных прав: разбор ситуации | BeBrand СПб"
-  description="Получили претензию, отказ или столкнулись с копированием? Опишите ситуацию. Возможные действия, состав услуги и расходы уточняются отдельно."
+  description="Защита интеллектуальных прав в Санкт-Петербурге: досудебные претензии, споры на маркетплейсах, ответы на отказы Роспатента и Палата по патентным спорам."
   canonicalPath="/zashchita-i-spory/"
   jsonLd={jsonLd}
 >
   <PageHero
     breadcrumbLabel="Защита и споры"
-    title="Разбор споров и претензий по интеллектуальным правам"
-    lead="Сохраните документы и опишите ситуацию. До изучения материалов нельзя определить подходящий маршрут, сроки или результат."
+    title="Защита интеллектуальных прав: споры, претензии и отказы Роспатента"
+    lead="Мы анализируем документы, оцениваем риски и готовим правовую позицию: от досудебной претензии и ответа на жалобу маркетплейса до возражений в Палату по патентным спорам."
     ctaLabel="Описать ситуацию"
     direction="Спор / Маркетплейсы"
+    asideTitle="Чем помогают специалисты"
+    asidePoints={[
+      'Оцениваем обоснованность претензии или жалобы на маркетплейсе',
+      'Готовим досудебные требования, ответы на претензии и возражения на отказ',
+      'Сопровождаем споры в Палате по патентным спорам и суде',
+    ]}
   />
 
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <section>
-      <h2 class="text-2xl font-bold text-[#121519]">Ситуации, с которыми можно обратиться</h2>
-      <div tabindex="0" role="region" aria-label="Что собрать для разбора ситуации" class="table-wrapper mt-5">
-        <table class="data-table data-table--stack">
-          <thead>
-            <tr>
-              <th>Что произошло</th>
-              <th>Что сохранить</th>
-              <th>Что уточнить</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Проблема на маркетплейсе</th>
-              <td data-label="Что сохранить">Ссылку на карточку, сведения о товаре и переписку с площадкой.</td>
-              <td data-label="Что уточнить">Какие права и документы относятся к товару.</td>
-            </tr>
-            <tr>
-              <th scope="row">Копирование названия, дизайна или материалов</th>
-              <td data-label="Что сохранить">Примеры использования, адрес страницы и дату обнаружения.</td>
-              <td data-label="Что уточнить">Какой объект затронут и чем подтверждаются права.</td>
-            </tr>
-            <tr>
-              <th scope="row">Получена претензия или иск</th>
-              <td data-label="Что сохранить">Полный документ, приложения, дату получения и срок ответа из документа.</td>
-              <td data-label="Что уточнить">Кто направил обращение и какие действия уже предпринимались.</td>
-            </tr>
-            <tr>
-              <th scope="row">Получен запрос или отказ ведомства</th>
-              <td data-label="Что сохранить">Текст уведомления, приложения и сведения о сроке ответа.</td>
-              <td data-label="Что уточнить">К какой заявке относится документ и что было подано ранее.</td>
-            </tr>
-            <tr>
-              <th scope="row">Появился вопрос о чужом знаке</th>
-              <td data-label="Что сохранить">Обозначение, ссылку на реестр или страницу и примеры использования.</td>
-              <td data-label="Что уточнить">Как знак связан с вашей задачей и какими материалами это подтверждается.</td>
-            </tr>
-          </tbody>
-        </table>
+      <h2 class="text-2xl font-bold text-[#121519]">Три основных сценария защиты</h2>
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        <article class="border border-[#D6DAE2] bg-white p-6">
+          <h3 class="text-lg font-semibold text-[#121519]">1. Нарушают ваши права</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5560]">
+            Конкуренты копируют название, логотип, упаковку или карточки на маркетплейсах. Мы фиксируем нарушение, готовим претензию и направляем жалобу площадке.
+          </p>
+        </article>
+        <article class="border border-[#D6DAE2] bg-white p-6">
+          <h3 class="text-lg font-semibold text-[#121519]">2. Вам пришла претензия или иск</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5560]">
+            Проверяем права заявителя, оцениваем реальные риски и готовим мотивированный ответ, чтобы снизить требования или урегулировать спор.
+          </p>
+        </article>
+        <article class="border border-[#D6DAE2] bg-white p-6">
+          <h3 class="text-lg font-semibold text-[#121519]">3. Уведомление или отказ Роспатента</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5560]">
+            Разбираем доводы экспертизы, готовим аргументированный ответ на предварительный отказ или подаём возражение в Палату по патентным спорам.
+          </p>
+        </article>
       </div>
     </section>
 
     <section class="mt-12 border border-[#D6DAE2] bg-white p-6 sm:p-8">
-      <h2 class="text-2xl font-semibold text-[#121519] sm:text-3xl">Как подготовить ситуацию к разбору</h2>
+      <h2 class="text-2xl font-semibold text-[#121519] sm:text-3xl">Как мы начинаем работу по спору</h2>
       <p class="mt-3 text-sm leading-relaxed text-[#4E5560]">
-        Соберите документы и факты, которые уже есть. Не публикуйте материалы спора и не передавайте конфиденциальные данные через форму сайта.
+        Чтобы не пропустить процессуальные сроки, начните с краткого описания ситуации — мы подскажем, какие документы понадобятся для оценки.
       </p>
       <hr class="my-6 border-[#D6DAE2]" />
-      <ol class="grid divide-y divide-[#D6DAE2] text-sm sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5">
-        <li class="py-4 lg:pr-4"><strong class="mb-1 block text-[#9E1B1E]">1. Сохраните документы</strong>Претензию, уведомление, ответ площадки или ведомства.</li>
-        <li class="py-4 sm:border-l sm:border-[#D6DAE2] sm:px-4"><strong class="mb-1 block text-[#9E1B1E]">2. Запишите даты</strong>Отметьте, когда получили документ и какой срок указан в нём.</li>
-        <li class="py-4 lg:border-l lg:border-[#D6DAE2] lg:px-4"><strong class="mb-1 block text-[#9E1B1E]">3. Соберите примеры</strong>Ссылки, страницы и сведения о товарах, если они относятся к ситуации.</li>
-        <li class="py-4 lg:border-l lg:border-[#D6DAE2] lg:px-4"><strong class="mb-1 block text-[#9E1B1E]">4. Кратко опишите цель</strong>Укажите, чего хотите добиться и что уже предпринимали.</li>
-        <li class="py-4 lg:border-l lg:border-[#D6DAE2] lg:pl-4"><strong class="mb-1 block text-[#9E1B1E]">5. Согласуйте следующий шаг</strong>После оценки уточните состав услуги, сроки и расходы отдельно.</li>
+      <ol class="grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+        <li class="rounded-lg border border-white/10 p-4"><strong class="mb-1.5 block text-base text-[#9E1B1E]">1. Фиксируем документы</strong>Изучаем претензию, иск, уведомление Роспатента или переписку с маркетплейсом.</li>
+        <li class="rounded-lg border border-white/10 p-4"><strong class="mb-1.5 block text-base text-[#9E1B1E]">2. Проверяем сроки</strong>Отмечаем дату получения и крайний день для ответа или подачи возражений.</li>
+        <li class="rounded-lg border border-white/10 p-4"><strong class="mb-1.5 block text-base text-[#9E1B1E]">3. Собираем доказательства</strong>Фиксируем карточки товаров, страницы сайтов и подтверждения ваших прав.</li>
+        <li class="rounded-lg border border-white/10 p-4"><strong class="mb-1.5 block text-base text-[#9E1B1E]">4. Определяем стратегию</strong>Формулируем правовую позицию и перечень действий для защиты.</li>
+        <li class="rounded-lg border border-white/10 p-4"><strong class="mb-1.5 block text-base text-[#9E1B1E]">5. Согласуем план работы</strong>Фиксируем объём услуг, сроки и возможные пошлины до начала действий.</li>
       </ol>
     </section>
 
@@ -144,10 +133,10 @@ const jsonLd = {
       />
       <hr class="my-6 border-[#D6DAE2]" />
       <div class="flex flex-wrap gap-4 text-sm">
-        <a href="/tovarnye-znaki/" class="font-semibold text-[#9E1B1E] hover:underline">Товарные знаки →</a>
-        <a href="/patentovanie/" class="font-semibold text-[#9E1B1E] hover:underline">Патентование →</a>
-        <a href="/dogovory-i-franshiza/" class="font-semibold text-[#9E1B1E] hover:underline">Договоры и франшиза →</a>
-        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline">Условия и пошлины →</a>
+        <a href="/tovarnye-znaki/" class="font-semibold text-[#9E1B1E] hover:underline">Товарные знаки</a>
+        <a href="/patentovanie/" class="font-semibold text-[#9E1B1E] hover:underline">Патентование</a>
+        <a href="/dogovory-i-franshiza/" class="font-semibold text-[#9E1B1E] hover:underline">Договоры и франшиза</a>
+        <a href="/tseny-i-poshliny/" class="font-semibold text-[#9E1B1E] hover:underline">Условия и пошлины</a>
       </div>
     </section>
   </div>

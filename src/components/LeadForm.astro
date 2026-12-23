@@ -1,202 +1,27 @@
 ---
-import siteConfig from '../data/site-config.json';
-
 interface Props {
-  formId: string;
-  goalId: string;
-  title?: string;
-  subtitle?: string;
-  submitLabel?: string;
-  showDirectionSelector?: boolean;
-  directions?: string[];
-  defaultDirection?: string;
-  showMeetingFormat?: boolean;
-  taskLabel?: string;
-  taskPlaceholder?: string;
+  formId: string; goalId: string; title?: string; subtitle?: string; submitLabel?: string;
+  showDirectionSelector?: boolean; directions?: string[]; defaultDirection?: string;
+  showMeetingFormat?: boolean; taskLabel?: string; taskPlaceholder?: string; allowTrademarkFields?: boolean;
 }
-
-const {
-  formId,
-  goalId,
-  title,
-  subtitle,
-  submitLabel = 'Отправить запрос',
-  showDirectionSelector = false,
-  directions = [
-    'Товарный знак',
-    'Патентование',
-    'ПО / Реестр Минцифры',
-    'Договор / Франшиза',
-    'Спор / Маркетплейсы',
-  ],
-  defaultDirection = directions[0],
-  showMeetingFormat = false,
-  taskLabel = 'Краткое описание задачи',
-  taskPlaceholder = 'Кратко опишите, что нужно решить',
-} = Astro.props;
-
-const leadReady = Boolean(siteConfig.leadEndpoint?.trim());
+const { formId, goalId, title = 'С чего начать защиту бизнеса?', subtitle = 'Несколько вопросов — и у специалиста будет контекст вашей задачи.', defaultDirection = '' } = Astro.props;
+const inferredDirection = ({
+  'tm-lead-form': 'Товарный знак', 'patent-lead-form': 'Патентование',
+  'software-lead-form': 'ПО / Реестр Минцифры', 'contracts-lead-form': 'Договор / Франшиза',
+  'dispute-lead-form': 'Спор / Маркетплейсы', 'prices-lead-form': 'Товарный знак',
+} as Record<string, string>)[formId] || '';
 ---
-
-<form
-  id={formId}
-  action={siteConfig.leadEndpoint || '#lead-submit'}
-  method="POST"
-  data-goal-id={goalId}
-  data-lead-form
-  data-submission-ready={leadReady ? 'true' : 'false'}
-  novalidate
-  class="space-y-4"
->
-  {title && <h3 class="text-xl font-bold text-[#121519]">{title}</h3>}
-  {subtitle && <p class="text-sm text-[#4E5560]">{subtitle}</p>}
-
-  <div class="visually-hidden" aria-hidden="true">
-    <label for={`${formId}-company-site`}>Оставьте это поле пустым</label>
-    <input type="text" id={`${formId}-company-site`} name="website_hp" tabindex="-1" autocomplete="off" />
-  </div>
-
-  {!leadReady && (
-    <div data-form-unavailable role="status" class="border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-      Форма пока не подключена: обращения не отправляются. Не вводите здесь личные данные.
-    </div>
-  )}
-
-  {leadReady && (
-    <fieldset class="min-w-0 space-y-4 border-0 p-0">
-
-  {showDirectionSelector && (
-    <fieldset>
-      <legend class="block text-sm font-semibold text-[#121519]">Направление задачи</legend>
-      <div class="mt-2 flex flex-wrap gap-2">
-        {directions.map((dir) => (
-          <label class="cursor-pointer">
-            <input
-              type="radio"
-              name="direction"
-              value={dir}
-              checked={dir === defaultDirection}
-              class="peer sr-only"
-            />
-            <span class="pill-radio-label">
-              {dir}
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )}
-
-  {showMeetingFormat && (
-    <fieldset>
-      <legend class="block text-sm font-semibold text-[#121519]">Формат консультации</legend>
-      <div class="mt-2 flex flex-wrap gap-2">
-        {['Видеозвонок', 'Телефон'].map((fmt, idx) => (
-          <label class="cursor-pointer">
-            <input type="radio" name="meeting_format" value={fmt} checked={idx === 0} class="peer sr-only" />
-            <span class="pill-radio-label">
-              {fmt}
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  )}
-
-  <div>
-    <label for={`${formId}-task`} class="block text-sm font-semibold text-[#121519]">
-      {taskLabel}
-    </label>
-    <textarea
-      id={`${formId}-task`}
-      name="task"
-      rows="2"
-      placeholder={taskPlaceholder}
-      class="field-input mt-1.5 resize-y"
-    ></textarea>
-  </div>
-
-  <div class="grid gap-4 sm:grid-cols-2">
-    <div>
-      <label for={`${formId}-name`} class="block text-sm font-semibold text-[#121519]">
-        Ваше имя <span class="text-[#9E1B1E]" aria-hidden="true">*</span>
-      </label>
-      <input
-        id={`${formId}-name`}
-        name="name"
-        type="text"
-        required
-        autocomplete="name"
-        data-error={`${formId}-name-error`}
-        class="field-input mt-1.5"
-      />
-      <div id={`${formId}-name-error`} class="error-msg">
-        <span role="img" aria-label="Ошибка">✕</span> Укажите, как к вам обращаться.
-      </div>
-    </div>
-
-    <div>
-      <label for={`${formId}-contact`} class="block text-sm font-semibold text-[#121519]">
-        Телефон или Telegram <span class="text-[#9E1B1E]" aria-hidden="true">*</span>
-      </label>
-      <input
-        id={`${formId}-contact`}
-        name="contact"
-        type="text"
-        required
-        autocomplete="tel"
-        autocorrect="off"
-        autocapitalize="none"
-        data-error={`${formId}-contact-error`}
-        class="field-input mt-1.5"
-      />
-      <div id={`${formId}-contact-error`} class="error-msg">
-        <span role="img" aria-label="Ошибка">✕</span> Укажите номер телефона или @ник в Telegram.
-      </div>
-    </div>
-  </div>
-
-  <div>
-    <div class="flex items-start gap-2.5">
-      <input
-        id={`${formId}-consent`}
-        name="consent"
-        type="checkbox"
-        required
-        data-error={`${formId}-consent-error`}
-        class="mt-1 h-5 w-5 shrink-0 rounded-sm border-[#B8B1A3] accent-[#9E1B1E] cursor-pointer"
-      />
-      <label for={`${formId}-consent`} class="text-xs leading-relaxed text-[#4E5560] cursor-pointer">
-        Соглашаюсь с <a href="/privacy/" class="text-[#9E1B1E] underline hover:text-[#7E1417]">Политикой обработки персональных данных</a> (152-ФЗ)
-      </label>
-    </div>
-    <div id={`${formId}-consent-error`} class="error-msg">
-      <span role="img" aria-label="Ошибка">✕</span> Необходимо согласие на обработку персональных данных.
-    </div>
-  </div>
-
-  <button
-    type="submit"
-    class="w-full min-h-[48px] rounded-sm bg-[#9E1B1E] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#7E1417] disabled:opacity-60 cursor-pointer"
-  >
-    {submitLabel}
+<div id={formId} class="gold-entry" data-gold-entry>
+  <span class="gold-entry__eyebrow">BEBRAND · НАЧНЁМ С ВАШЕЙ ЗАДАЧИ</span>
+  <h3>{title}</h3>
+  <p>{subtitle}</p>
+  <ol class="gold-entry__steps" aria-label="Как это работает">
+    <li><span>01</span> Выберите задачу</li>
+    <li><span>02</span> Добавьте детали</li>
+    <li><span>03</span> Оставьте контакт</li>
+  </ol>
+  <button type="button" class="premium-button" data-open-check-modal data-direction={defaultDirection || inferredDirection} data-goal-id={goalId} aria-haspopup="dialog" aria-controls="check-modal">
+    Подобрать решение <span aria-hidden="true">↗</span>
   </button>
-    </fieldset>
-  )}
-
-  <div
-    data-form-success
-    hidden
-    role="status"
-    class="border border-emerald-700/30 bg-emerald-50 p-4 text-sm text-emerald-950"
-  >
-    <p class="font-semibold">Запрос принят.</p>
-    <p class="mt-1">
-      Специалист BeBrand свяжется с вами по указанным контактам. Если вопрос срочный,
-      позвоните нам по номеру{' '}
-      <a href={`tel:${siteConfig.contacts.phones[0].href}`} class="font-semibold underline">
-        {siteConfig.contacts.phones[0].display}
-      </a>.
-    </p>
-  </div>
-</form>
+  <small>Без повторных анкет. Стоимость работ согласуем до начала.</small>
+</div>

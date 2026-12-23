@@ -3,6 +3,7 @@ import '../styles/global.css';
 import siteConfig from '../data/site-config.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import BrandLockup from '../components/BrandLockup.astro';
 import CheckModal from '../components/CheckModal.astro';
 import CookieNotice from '../components/CookieNotice.astro';
 
@@ -77,18 +78,9 @@ const ogImageUrl = new URL('/og-image.png', siteConfig.siteUrl).toString();
     </a>
 
     {minimalChrome ? (
-      <header class="border-b border-white/10 bg-[#0E1117] text-white">
+      <header class="bg-[#0E1117]/90 backdrop-blur-md text-white">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-          <a href="/" class="flex items-center gap-3 text-white no-underline shrink-0">
-            <svg class="h-8 w-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-              <path d="M5 4.5h26v15.4c0 6.8-5.4 11.7-13 14.1C10.4 31.6 5 26.7 5 19.9V4.5Z" fill="#9E1B1E" />
-              <path d="M12.5 10.5h7.2a3.8 3.8 0 0 1 0 7.6H12.5v-7.6Zm0 7.6h5.6l4.4 6.4h-3.1l-4.1-6h-2.8v6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <div class="leading-none">
-              <span class="block text-sm font-bold tracking-[0.12em] text-white uppercase">BEBRAND</span>
-              <span class="mt-0.5 block text-[11px] font-medium text-white/65">Санкт-Петербург</span>
-            </div>
-          </a>
+          <BrandLockup variant="minimal" />
           <a
             href={`tel:${siteConfig.contacts.phones[0].href}`}
             data-ym-goal="goal_click_phone"
