@@ -230,3 +230,77 @@ html.bebrand-dark #check-modal #modal-lead-form label:has(> input[type=radio]){m
   max-width: 54ch;
   margin-inline: auto;
 }
+
+/* FAQ on warm-paper contrast (#F6F4EF) against the dark Spravochnik & service pages */
+html.bebrand-dark main .faq-accordion.faq-contrast {
+  background-color: #F6F4EF !important;
+  border: 1px solid #D6DAE2 !important;
+  border-radius: 16px !important;
+  color: #121519 !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34) !important;
+  backdrop-filter: none !important;
+}
+html.bebrand-dark main .faq-accordion.faq-contrast h2,
+html.bebrand-dark main .faq-accordion.faq-contrast .site-section-title {
+  color: #121519 !important;
+}
+html.bebrand-dark main .faq-accordion.faq-contrast hr {
+  border-color: #D6DAE2 !important;
+}
+html.bebrand-dark main .faq-accordion.faq-contrast details {
+  border-bottom-color: #D6DAE2 !important;
+}
+html.bebrand-dark main .faq-accordion.faq-contrast summary {
+  color: #121519 !important;
+}
+html.bebrand-dark main .faq-accordion.faq-contrast summary:hover,
+html.bebrand-dark main .faq-accordion.faq-contrast details[open] > summary {
+  color: #9E1B1E !important;
+}
+html.bebrand-dark main .faq-accordion.faq-contrast details > div {
+  color: #374151 !important;
+}
+.faq-contrast-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq-contrast-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9E1B1E;
+  margin-bottom: 0.4rem;
+}
+.faq-contrast-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #9E1B1E;
+  text-decoration: none;
+}
+.faq-contrast-all:hover { text-decoration: underline; }
+.faq-more-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #9E1B1E;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq-more-link:hover { color: #781216; }
+
+html.bebrand-dark main .faq-accordion:not(.faq-contrast) .faq-contrast-all,
+html.bebrand-dark main .faq-accordion:not(.faq-contrast) .faq-more-link {
+  color: #ffc46b;
+}
+html.bebrand-dark main .faq-accordion:not(.faq-contrast) .faq-contrast-all:hover,
+html.bebrand-dark main .faq-accordion:not(.faq-contrast) .faq-more-link:hover {
+  color: #ffe0ad;
+}

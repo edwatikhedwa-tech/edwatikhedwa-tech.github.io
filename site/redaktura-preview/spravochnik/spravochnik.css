@@ -1,0 +1,373 @@
+/* Справочник BeBrand СПб — редакционная тёмная база + контрастный FAQ (#F6F4EF) */
+.sprav-shell {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4.5rem;
+}
+@media (min-width: 640px) {
+  .sprav-shell { padding: 3rem 1.5rem 5rem; }
+}
+@media (min-width: 1024px) {
+  .sprav-shell { padding: 3.5rem 2rem 5.5rem; }
+}
+
+.sprav-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: rgba(243, 245, 248, 0.64);
+  margin-bottom: 1.5rem;
+}
+.sprav-breadcrumbs a {
+  color: rgba(243, 245, 248, 0.78);
+  text-decoration: none;
+  transition: color 0.16s ease;
+}
+.sprav-breadcrumbs a:hover { color: #ffc46b; }
+.sprav-breadcrumbs span[aria-hidden="true"] { opacity: 0.45; }
+
+.sprav-hero {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+.sprav-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc46b;
+  margin-bottom: 0.875rem;
+}
+.sprav-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: #f3f5f8;
+  max-width: 24ch;
+}
+.sprav-lead {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: rgba(243, 245, 248, 0.82);
+  max-width: 68ch;
+}
+
+/* Фильтры и поиск на индексной странице */
+.sprav-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.sprav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sprav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141923;
+  color: rgba(243, 245, 248, 0.85);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.sprav-tab:hover {
+  border-color: rgba(255, 196, 107, 0.5);
+  color: #ffffff;
+}
+.sprav-tab[aria-pressed="true"] {
+  background: #9e1b35;
+  border-color: #9e1b35;
+  color: #ffffff;
+}
+.sprav-tab-count {
+  font-size: 0.78rem;
+  opacity: 0.78;
+}
+
+.sprav-search {
+  position: relative;
+  width: 100%;
+  max-width: 21rem;
+}
+.sprav-search input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141923;
+  color: #f3f5f8;
+  font-size: 0.9375rem;
+}
+.sprav-search input::placeholder { color: rgba(243, 245, 248, 0.45); }
+.sprav-search input:focus {
+  outline: 2px solid #f0b66b;
+  outline-offset: 2px;
+  border-color: rgba(240, 182, 107, 0.65);
+}
+
+/* Сетка карточек статей */
+.sprav-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .sprav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1120px) {
+  .sprav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.sprav-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: #141923;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+}
+.sprav-card:hover {
+  border-color: rgba(255, 196, 107, 0.45);
+  background: #171d29;
+  transform: translateY(-2px);
+}
+.sprav-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: rgba(243, 245, 248, 0.6);
+}
+.sprav-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: rgba(158, 27, 53, 0.22);
+  border: 1px solid rgba(255, 130, 152, 0.28);
+  color: #ffd7de;
+}
+.sprav-badge--patent {
+  background: rgba(240, 182, 107, 0.14);
+  border-color: rgba(240, 182, 107, 0.34);
+  color: #ffe0ad;
+}
+.sprav-card-title {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f3f5f8;
+}
+.sprav-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.sprav-card-title a:hover { color: #ffc46b; }
+.sprav-card-desc {
+  margin-top: 0.625rem;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: rgba(243, 245, 248, 0.72);
+}
+.sprav-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffc46b;
+  text-decoration: none;
+}
+.sprav-card-link:hover { text-decoration: underline; }
+
+.sprav-empty {
+  padding: 2.5rem 1.5rem;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  text-align: center;
+  color: rgba(243, 245, 248, 0.72);
+}
+
+/* Двухколоночная страница статьи */
+.sprav-article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .sprav-article-layout {
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+.sprav-toc {
+  padding: 1.25rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #141923;
+}
+@media (min-width: 1024px) {
+  .sprav-toc {
+    position: sticky;
+    top: 6rem;
+  }
+}
+.sprav-toc-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc46b;
+  margin-bottom: 0.75rem;
+}
+.sprav-toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.sprav-toc a {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: rgba(243, 245, 248, 0.78);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-left: 2px solid transparent;
+  padding-left: 0.625rem;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.sprav-toc a:hover {
+  color: #ffffff;
+  border-left-color: #ffc46b;
+}
+
+.sprav-prose {
+  max-width: 72ch;
+  color: rgba(243, 245, 248, 0.88);
+  font-size: 1.03125rem;
+  line-height: 1.72;
+}
+.sprav-prose h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.875rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f3f5f8;
+  scroll-margin-top: 6rem;
+}
+.sprav-prose h2:first-child { margin-top: 0; }
+.sprav-prose h3 {
+  margin-top: 1.6rem;
+  margin-bottom: 0.625rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffffff;
+}
+.sprav-prose h4 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffc46b;
+}
+.sprav-prose p { margin-bottom: 1rem; }
+.sprav-prose ul, .sprav-prose ol {
+  margin: 0.75rem 0 1.25rem;
+  padding-left: 1.4rem;
+}
+.sprav-prose ul { list-style: disc; }
+.sprav-prose ol { list-style: decimal; }
+.sprav-prose li { margin-bottom: 0.45rem; }
+.sprav-prose li::marker { color: #ffc46b; }
+.sprav-prose strong, .sprav-prose b { color: #ffffff; font-weight: 600; }
+.sprav-prose a {
+  color: #ffc46b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sprav-prose a:hover { color: #ffe0ad; }
+
+.sprav-spb-note {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 196, 107, 0.28);
+  background: rgba(255, 196, 107, 0.06);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(243, 245, 248, 0.9);
+}
+.sprav-spb-note strong { color: #ffc46b; }
+
+.sprav-cta-box {
+  margin-top: 2.5rem;
+  padding: 1.75rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, #171d29 0%, #141923 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.sprav-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 12px;
+  background: #9e1b35;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.16s ease;
+}
+.sprav-cta-btn:hover { background: #b8213f; }
+
+.sprav-related {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
